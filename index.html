@@ -3,24 +3,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Service Hub</title>
+  <title>Sofra · AI Service Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ibrahim.css">
 </head>
-<body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="pages/services.html">Services</a>
-    <a href="pages/demo.html">Demo</a>
-    <a href="pages/pricing-contact.html">Pricing & Contact</a>
-    <a href="pages/login.html">Login</a>
-  </nav>
+<body class="home">
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Sofra</a>
+      <a href="index.html">Home</a>
+      <a href="pages/services.html">Services</a>
+      <a href="pages/demo.html">Demo</a>
+      <a href="pages/pricing-contact.html">Pricing & Contact</a>
+      <a href="pages/login.html">Login</a>
+    </nav>
+  </header>
 
   <main>
-    <h1>AI Service Hub</h1>
-    <p>AI assistants for restaurants and businesses.</p>
-    <a href="pages/demo.html" class="btn">Try the Demo</a>
+    <section class="hero">
+      <div class="voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="container">
+        <h1>An AI agent that answers your phone. Another that takes your orders.</h1>
+        <p class="lead">Sofra gives restaurants two ready-to-use AI agents. Each restaurant gets its own private dashboard to review every call and every order.</p>
+        <div class="actions">
+          <a href="#call-center" class="btn btn-lg">See the AI Call Center</a>
+          <a href="#waiter" class="btn btn-lg btn-outline">See the AI Waiter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product 1: AI Call Center -->
+    <section class="product dark" id="call-center">
+      <div class="container product-grid">
+        <div class="copy">
+          <h2>AI Call Center</h2>
+          <p>Answers every call in Lebanese Arabic, understands the order, asks for what is missing, and sends a clean ticket to your kitchen.</p>
+          <ul class="points">
+            <li>Live transcript of every call</li>
+            <li>Order and delivery area extracted automatically</li>
+            <li>Your team can step in at any moment</li>
+          </ul>
+          <a href="pages/ai-call-center.html" class="btn">Learn more</a>
+        </div>
+
+        <div class="app dash" role="img" aria-label="Preview of the AI Call Center dashboard showing a live call, transcript and extracted order">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Call Center · Live calls</b><span class="live">Live</span></div>
+          <div class="dash-body">
+            <div class="panel phone">
+              <p class="mute">Incoming call</p>
+              <h4>Sample Customer</h4>
+              <p class="mute">+961 7X XXX XXX</p>
+              <p class="timer">01:24 <span class="pill">In progress</span></p>
+              <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="mute">AI agent is speaking</p>
+              <div class="ctrl"><span>Mute</span><span>Take over</span><span class="end">End</span></div>
+            </div>
+
+            <div class="panel transcript" lang="ar" dir="rtl">
+              <h4 dir="ltr" lang="en">Live transcript</h4>
+              <p class="msg cust"><small dir="ltr" lang="en">Customer</small>مرحبا، بدي أطلب بيتزا كبيرة ومشروب.</p>
+              <p class="msg ai"><small dir="ltr" lang="en">AI Agent</small>أهلا وسهلا! أكيد، بتحب البيتزا مارغريتا أو بيبروني؟</p>
+              <p class="msg cust"><small dir="ltr" lang="en">Customer</small>بيبروني، والتوصيل على صيدا.</p>
+              <p class="msg ai"><small dir="ltr" lang="en">AI Agent</small>تمام، طلبك صار جاهز للتأكيد!</p>
+            </div>
+
+            <div class="panel extract">
+              <h4>Order details</h4>
+              <dl>
+                <dt>Item</dt><dd>Large pepperoni pizza</dd>
+                <dt>Drink</dt><dd>Soft drink</dd>
+                <dt>Delivery</dt><dd>Saida</dd>
+                <dt>Language</dt><dd>Lebanese Arabic</dd>
+              </dl>
+              <p class="status-line">Status <b>Ready to confirm</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product 2: AI Waiter -->
+    <section class="product" id="waiter">
+      <div class="container product-grid flip">
+        <div class="copy">
+          <h2>AI Waiter</h2>
+          <p>A real ordering screen with a built-in assistant. Customers browse the menu, customize their dish, and the AI Waiter confirms the order with them.</p>
+          <ul class="points">
+            <li>Menu with categories and prices</li>
+            <li>Customizations like no mayo or extra cheese</li>
+            <li>Cart, confirmation and kitchen status</li>
+          </ul>
+          <a href="pages/ai-waiter.html" class="btn">Learn more</a>
+        </div>
+
+        <div class="app shop" role="img" aria-label="Preview of the AI Waiter ordering screen with menu, assistant chat and cart">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Order · Table 4</b><span class="pill">Dine-in</span></div>
+          <div class="shop-body">
+            <div class="menu">
+              <ul class="cats"><li class="on">Burgers</li><li>Sides</li><li>Drinks</li><li>Pizza</li></ul>
+              <div class="items">
+                <article class="item sel"><h5>Chicken Burger</h5><p>$6.00</p></article>
+                <article class="item"><h5>Fries</h5><p>$2.50</p></article>
+                <article class="item"><h5>Lemonade</h5><p>$2.00</p></article>
+              </div>
+              <div class="custom">
+                <h5>Customize: Chicken Burger</h5>
+                <span class="chip on">No mayo</span><span class="chip on">Add cheese +$1.00</span><span class="chip">No onions</span><span class="chip">Extra pickles</span>
+              </div>
+            </div>
+
+            <div class="chat" lang="ar" dir="rtl">
+              <h4 dir="ltr" lang="en">AI Waiter</h4>
+              <p class="msg cust">بدي برغر دجاج، بس بلا مايونيز.</p>
+              <p class="msg ai">أكيد! بتحب تضيف جبنة؟</p>
+              <p class="msg cust">إيه، ومعها بطاطا.</p>
+              <p class="msg ai">تمام، صار طلبك برغر دجاج مع جبنة وبلا مايونيز، وبطاطا على جنب.</p>
+            </div>
+
+            <div class="cart">
+              <h4>Your order</h4>
+              <ul>
+                <li><span>Chicken Burger<small>No mayo, with cheese</small></span><b>$7.00</b></li>
+                <li><span>Fries<small>On the side</small></span><b>$2.50</b></li>
+              </ul>
+              <p class="total">Total <b>$9.50</b></p>
+              <span class="btn btn-block">Confirm order</span>
+              <ol class="steps-mini"><li class="done">Received</li><li class="on">Preparing</li><li>Ready</li></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why we built this -->
+    <section class="light">
+      <div class="container story">
+        <div class="story-text">
+          <h2>Why we built this</h2>
+          <p>Today, a restaurant order still goes through a person. In the dining room, the waiter writes it on paper and walks it to the kitchen. For delivery, someone has to answer the phone or reply on WhatsApp, and write down the address at the same time as everything else.</p>
+          <p>We spoke with a restaurant owner to understand where things slow down, and we wanted to solve that real problem.</p>
+          <p>We named it Sofra, the Arabic word for the table where people gather to eat. That is where our agents work: on the phone before the meal, and at the table during it.</p>
+          <blockquote class="quote">
+            "إنّي كون عم حاسِب زبون عالصندوق ويرنّ التلفون. بردّ، وبكون بعدني عم سجّل العنوان، بيطلع طلب من المطبخ وبيسألني الدليفري: هيدا لوين؟ هون ببلّش التأخير."
+            <cite>Restaurant owner, Saida</cite>
+          </blockquote>
+        </div>
+        <aside class="menu-card" aria-label="Sample menu">
+          <h3>Sample menu</h3>
+          <ul>
+            <li><span>Crispy Meal (3 pcs)</span><span>$9.50</span></li>
+            <li><span>Family Crispy (10 pcs)</span><span>$21.80</span></li>
+            <li><span>Curly Fries</span><span>$4.80</span></li>
+            <li><span>Onion Rings</span><span>$4.00</span></li>
+            <li><span>Mozzarella Sticks</span><span>$4.50</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="dark">
+      <div class="container">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><h3>We create your account</h3><p>Our team sets up your restaurant and assigns the agents you need.</p></li>
+          <li><h3>You set up your agents</h3><p>Log in to your dashboard and add your menu, delivery areas and common answers.</p></li>
+          <li><h3>Customers talk, you review</h3><p>See every call and order in one place, and step in when a customer needs a person.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="container cta">
+        <h2>See both agents at work</h2>
+        <p>Try the demo, or get in touch to set up your restaurant.</p>
+        <div class="actions">
+          <a href="pages/demo.html" class="btn btn-lg">Try the Demo</a>
+          <a href="pages/pricing-contact.html" class="btn btn-lg btn-outline-dark">Contact Us</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>© 2026 AI Service Hub</footer>
+  <footer>© 2026 Sofra · AI Service Hub </footer>
 </body>
 </html>
