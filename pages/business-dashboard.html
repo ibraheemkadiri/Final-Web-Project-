@@ -2,23 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Business Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business dashboard | AI Service Hub</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/bilal.css">
 </head>
-<body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="demo.html">Demo</a>
-    <a href="pricing-contact.html">Pricing & Contact</a>
-    <a href="login.html">Login</a>
-  </nav>
-
+<body hidden>
+  <nav><a class="brand" href="../index.html">AI Service Hub</a><div class="links"><a href="services.html">Services</a><a href="demo.html">Demo</a><a href="pricing-contact.html">Pricing &amp; Contact</a><button id="logout">Log out</button></div></nav>
   <main>
-    <h1>Business Dashboard</h1>
+    <header><p>Business dashboard</p><h1 id="business-name"></h1></header>
+    <p id="subscribe-next" class="card" hidden>Ready to subscribe? <a href="pricing-contact.html">Continue to Pricing &amp; Contact</a> to request your service.</p>
+    <div class="tabs" aria-label="Dashboard sections">
+      <button data-panel="overview" aria-pressed="true">Overview</button>
+      <button data-panel="settings" aria-pressed="false">Agent Settings &amp; Knowledge Base</button>
+      <button data-panel="activity" aria-pressed="false">Orders &amp; Conversations</button>
+    </div>
+    <section id="overview" class="panel">
+      <h2>Your subscriptions</h2>
+      <div class="grid">
+        <article class="card" data-service="waiter"><h3>AI Waiter</h3><p>Sample usage · 42 orders this month</p></article>
+        <article class="card" data-service="callcenter"><h3>AI Call Center</h3><p>Sample usage · 28 calls this month</p></article>
+      </div>
+      <div class="card"><h3>Monthly subscription cost</h3><p id="cost"></p>
+        <a href="pricing-contact.html">View pricing &amp; contact the team</a></div>
+    </section>
+    <section id="settings" class="panel" hidden>
+      <form id="menu-form" class="card" data-service="waiter">
+        <h2>Waiter menu</h2><p>Add a name and price in USD for each item.</p>
+        <div id="menu"></div>
+        <button type="button" id="add-item">Add item</button> <button class="btn">Save menu</button>
+      </form>
+      <form id="faq-form" class="card" data-service="callcenter">
+        <h2>Call center knowledge base</h2><label for="faqs">Frequently asked questions and answers</label>
+        <textarea id="faqs" rows="6"></textarea><button class="btn">Save FAQs</button>
+      </form>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section id="activity" class="panel" hidden>
+      <div class="card" data-service="waiter"><h2>Orders</h2><ul id="orders"></ul></div>
+      <div class="card" data-service="callcenter"><h2>Requests</h2><ul id="requests"></ul></div>
+      <div class="card" data-service="waiter"><h3>Sample waiter conversation</h3><p>Guest: One lemonade, please.</p><p>Waiter: One lemonade coming up!</p></div>
+      <div class="card" data-service="callcenter"><h3>Sample call conversation</h3><p>Caller: Can I book a visit?</p><p>Agent: What day would you prefer?</p></div>
+    </section>
+    <p id="empty-services" hidden>No active services. <a href="pricing-contact.html">Contact the team</a> to subscribe.</p>
   </main>
-
   <footer>© 2026 AI Service Hub</footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/dashboard.js"></script>
 </body>
 </html>

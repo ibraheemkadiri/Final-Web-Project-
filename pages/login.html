@@ -2,23 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | AI Service Hub</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/bilal.css">
 </head>
 <body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="demo.html">Demo</a>
-    <a href="pricing-contact.html">Pricing & Contact</a>
-    <a href="login.html">Login</a>
-  </nav>
-
+  <nav><a class="brand" href="../index.html">AI Service Hub</a><div class="links"><a href="services.html">Services</a><a href="demo.html">Demo</a><a href="pricing-contact.html">Pricing &amp; Contact</a><a href="login.html">Login</a></div></nav>
   <main>
-    <h1>Login</h1>
+    <section class="login-box card">
+      <h1>Welcome back</h1>
+      <p>Sign in to your AI Service Hub account.</p>
+      <form id="login-form">
+        <label for="email">Email address</label>
+        <input type="email" id="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" required>
+        <p id="error" role="alert"></p>
+        <button class="btn">Log in</button>
+      </form>
+      <p class="note">Need a business account? <a href="pricing-contact.html">Contact our team</a>.</p>
+    </section>
   </main>
-
   <footer>© 2026 AI Service Hub</footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/login.js"></script>
 </body>
 </html>
