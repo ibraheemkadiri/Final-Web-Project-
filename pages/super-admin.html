@@ -1,24 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Super Admin</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sofra | Admin Console</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <script defer src="../js/data.js"></script>
+    <script defer src="../js/admin.js"></script>
 </head>
-<body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="demo.html">Demo</a>
-    <a href="pricing-contact.html">Pricing & Contact</a>
-    <a href="login.html">Login</a>
-  </nav>
 
-  <main>
-    <h1>Super Admin</h1>
-  </main>
+<body class="sofra-admin">
 
-  <footer>© 2026 AI Service Hub</footer>
+    <!-- Sidebar -->
+    <aside class="sa-sidebar">
+
+        <a class="sa-logo" href="../index.html">
+            Sofra<span>.</span>
+            <small>ADMIN CONSOLE</small>
+        </a>
+
+        <p class="sa-nav-label">WORKSPACE</p>
+
+        <nav aria-label="Admin navigation">
+
+            <button data-panel="overview" class="on">
+                <span>◫</span> Overview
+            </button>
+
+            <button data-panel="subs">
+                <span>▤</span> Subscriptions
+            </button>
+
+            <button data-panel="restaurants">
+                <span>⌂</span> Restaurants
+            </button>
+
+            <button data-panel="activity">
+                <span>↗</span> Activity
+            </button>
+
+            <button data-panel="plans">
+                <span>⚙</span> Plans & Pricing
+            </button>
+
+        </nav>
+
+        <p class="sa-nav-label">PLATFORM</p>
+
+        <a class="sa-link" href="../index.html">
+            ↗ &nbsp; View website
+        </a>
+
+        <a class="sa-link" href="pricing-contact.html">
+            ↗ &nbsp; Pricing page
+        </a>
+
+        <a class="sa-link" href="services.html">
+            ↗ &nbsp; Services
+        </a>
+
+        <a class="sa-link" href="demo.html">
+            ↗ &nbsp; Demo
+        </a>
+
+        <div class="sa-profile">
+            <div class="sa-avatar">SA</div>
+
+            <div>
+                <b>Super Admin</b>
+                <small>Platform administrator</small>
+            </div>
+        </div>
+
+        <button id="logout" class="sa-logout">
+            ↪ &nbsp; Log out
+        </button>
+
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="sa-main">
+
+        <header class="sa-top">
+
+            <div>
+                <small>
+                    WORKSPACE / <span id="breadcrumb">Overview</span>
+                </small>
+
+                <h1 id="page-title">Overview</h1>
+            </div>
+
+            <div class="sa-top-right">
+                <span id="mode-label"></span>
+
+                <button class="sa-button secondary" id="refresh">
+                    ↻ Refresh
+                </button>
+            </div>
+
+        </header>
+
+        <div id="notice" role="status" hidden></div>
+        <div id="fatal" role="alert" hidden></div>
+
+        <!-- OVERVIEW -->
+        <section id="panel-overview" class="sa-panel">
+
+            <div class="sa-intro">
+
+                <div>
+                    <h2>Platform performance</h2>
+                    <p>
+                        Monitor your restaurant accounts and AI agent subscriptions.
+                    </p>
+                </div>
+
+                <button class="sa-button" data-go="restaurants">
+                    + New restaurant
+                </button>
+
+            </div>
+
+            <div id="summary" class="sa-metrics"></div>
+
+            <div class="sa-grid">
+
+                <article class="sa-card">
+                    <h3>Subscription health</h3>
+                    <p>Current status across all services</p>
+
+                    <div id="health"></div>
+                </article>
+
+                <article class="sa-card">
+                    <h3>Agent portfolio</h3>
+                    <p>Paid and active AI agents</p>
+
+                    <div id="portfolio"></div>
+                </article>
+
+            </div>
+
+            <article class="sa-card">
+
+                <div class="sa-card-head">
+
+                    <div>
+                        <h3>Needs attention</h3>
+                        <p>
+                            Upcoming renewals, expired plans and pending payments.
+                        </p>
+                    </div>
+
+                    <button class="sa-button secondary" data-go="subs">
+                        All subscriptions →
+                    </button>
+
+                </div>
+
+                <div class="sa-table">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Restaurant</th>
+                                <th>Agent</th>
+                                <th>Status</th>
+                                <th>Days left</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="attention-body"></tbody>
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- SUBSCRIPTIONS -->
+        <section id="panel-subs" class="sa-panel" hidden>
+
+            <div class="sa-intro">
+                <div>
+                    <h2>Manage subscriptions</h2>
+                    <p>Track payments and service access.</p>
+                </div>
+            </div>
+
+            <article class="sa-card">
+
+                <div class="sa-toolbar">
+
+                    <input
+                        id="sub-search"
+                        type="search"
+                        placeholder="Search restaurant or agent..."
+                        aria-label="Search subscriptions"
+                    >
+
+                    <select id="sub-filter" aria-label="Subscription status">
+                        <option>All</option>
+                        <option>Active</option>
+                        <option>Expiring soon</option>
+                        <option>Expired</option>
+                        <option>Pending payment</option>
+                    </select>
+
+                </div>
+
+                <div class="sa-table">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Restaurant</th>
+                                <th>Agent</th>
+                                <th>Price</th>
+                                <th>Payment</th>
+                                <th>Renews on</th>
+                                <th>Days left</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="subs-body"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- RESTAURANTS -->
+        <section id="panel-restaurants" class="sa-panel" hidden>
+
+            <div class="sa-intro">
+
+                <div>
+                    <h2>Restaurant management</h2>
+                    <p>Create accounts and manage AI service access.</p>
+                </div>
+
+            </div>
+
+            <article class="sa-card">
+
+                <h3>Create restaurant account</h3>
+
+                <form id="create-form" class="sa-form">
+
+                    <label>
+                        Restaurant name
+
+                        <input
+                            name="name"
+                            placeholder="Restaurant name"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Email address
+
+                        <input
+                            name="email"
+                            type="email"
+                            placeholder="restaurant@example.com"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Password
+
+                        <input
+                            name="password"
+                            type="password"
+                            minlength="4"
+                            placeholder="Minimum 4 characters"
+                            required
+                        >
+                    </label>
+
+                    <fieldset>
+
+                        <legend>Initial services — 30 days</legend>
+
+                        <label>
+                            <input type="checkbox" name="waiter">
+                            AI Waiter
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="callcenter">
+                            AI Call Center
+                        </label>
+
+                        <small>Selected subscriptions are marked as paid.</small>
+
+                    </fieldset>
+
+                    <button class="sa-button" type="submit">
+                        + Create account
+                    </button>
+
+                </form>
+
+            </article>
+
+            <article class="sa-card">
+
+                <h3>All restaurants</h3>
+
+                <div class="sa-toolbar">
+
+                    <input
+                        id="account-search"
+                        type="search"
+                        placeholder="Search name or email..."
+                        aria-label="Search restaurants"
+                    >
+
+                </div>
+
+                <div class="sa-table">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Services</th>
+                                <th>Account</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="accounts-body"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- ACTIVITY -->
+        <section id="panel-activity" class="sa-panel" hidden>
+
+            <div class="sa-intro">
+
+                <div>
+                    <h2>Restaurant activity</h2>
+                    <p>Monitor orders and customer requests.</p>
+                </div>
+
+            </div>
+
+            <article class="sa-card">
+
+                <h3>Business performance</h3>
+
+                <div class="sa-table">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Restaurant</th>
+                                <th>Orders</th>
+                                <th>Order value</th>
+                                <th>Requests</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activity-body"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- PLANS AND PRICING -->
+        <section id="panel-plans" class="sa-panel" hidden>
+
+            <div class="sa-intro">
+
+                <div>
+                    <h2>Plans & Pricing</h2>
+                    <p>Manage your AI agent subscription prices.</p>
+                </div>
+
+            </div>
+
+            <article class="sa-card">
+
+                <form id="plans-form" class="sa-form">
+
+                    <fieldset>
+
+                        <legend>AI Waiter</legend>
+
+                        <label>
+                            Monthly price ($)
+
+                            <input
+                                type="number"
+                                name="waiter-price"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Description
+
+                            <input
+                                name="waiter-description"
+                                required
+                            >
+                        </label>
+
+                    </fieldset>
+
+                    <fieldset>
+
+                        <legend>AI Call Center</legend>
+
+                        <label>
+                            Monthly price ($)
+
+                            <input
+                                type="number"
+                                name="callcenter-price"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Description
+
+                            <input
+                                name="callcenter-description"
+                                required
+                            >
+                        </label>
+
+                    </fieldset>
+
+                    <button type="submit" class="sa-button">
+                        Save plans
+                    </button>
+
+                </form>
+
+            </article>
+
+        </section>
+
+        <footer class="sa-footer">
+            Sofra © 2026  · Admin workspace
+        </footer>
+
+    </main>
+
 </body>
 </html>

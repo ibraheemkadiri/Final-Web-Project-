@@ -1,0 +1,660 @@
+/* ========================================
+   SOFRA - PROFESSIONAL ADMIN DASHBOARD
+======================================== */
+
+.sofra-admin {
+    --ink: #14213d;
+    --muted: #64748b;
+    --line: #e5e9ef;
+    --accent: #ff6b58;
+
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+
+    min-height: 100vh;
+    background: #f6f7fa;
+    color: var(--ink);
+
+    font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+}
+
+.sofra-admin * {
+    box-sizing: border-box;
+}
+
+/* Sidebar */
+
+.sofra-admin .sa-sidebar {
+    background: #14213d;
+    color: #f4ede0;
+
+    padding: 30px 18px;
+
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    overflow: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sofra-admin .sa-logo {
+    font: 700 36px Georgia, serif;
+    color: #f4ede0;
+    text-decoration: none;
+
+    padding: 0 12px 24px;
+}
+
+.sa-logo span {
+    color: var(--accent);
+}
+
+.sa-logo small,
+.sa-profile small {
+    display: block;
+    font: 11px/1.5 "Segoe UI", sans-serif;
+
+    letter-spacing: 1.2px;
+    color: #a8b4ca;
+}
+
+.sa-nav-label {
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.7px;
+    color: #a8b4ca;
+
+    padding: 12px 12px 2px;
+}
+
+.sofra-admin .sa-sidebar nav {
+    display: grid;
+    gap: 5px;
+    padding: 0;
+    background: none;
+}
+
+.sa-sidebar nav button,
+.sa-link,
+.sa-logout {
+    border: 0;
+    background: transparent;
+
+    color: #dce4f2;
+    text-align: left;
+
+    padding: 12px;
+    border-radius: 8px;
+
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+
+    display: block;
+    transition: 0.2s;
+}
+
+.sa-sidebar nav button span {
+    display: inline-block;
+    width: 26px;
+    font-size: 19px;
+}
+
+.sa-sidebar nav button:hover,
+.sa-link:hover,
+.sa-logout:hover {
+    background: #243452;
+    color: white;
+}
+
+.sa-sidebar nav button.on {
+    background: #33415d;
+    color: white;
+
+    box-shadow: inset 3px 0 var(--accent);
+}
+
+.sa-profile {
+    margin-top: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 18px 4px 8px;
+
+    border-top: 1px solid #35425a;
+}
+
+.sa-profile small {
+    letter-spacing: 0;
+}
+
+.sa-avatar {
+    background: #ff6b58;
+    color: #14213d;
+
+    border-radius: 12px;
+    padding: 10px;
+
+    font-weight: 800;
+}
+
+/* Main workspace */
+
+.sofra-admin .sa-main {
+    max-width: none;
+    width: 100%;
+
+    padding: 30px clamp(16px, 3vw, 48px);
+    min-width: 0;
+}
+
+.sa-top,
+.sa-intro,
+.sa-card-head,
+.sa-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.sa-top {
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 26px;
+}
+
+.sa-top small {
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.sofra-admin h1 {
+    font-size: 30px;
+    margin: 3px 0 0;
+
+    letter-spacing: -1px;
+}
+
+.sofra-admin h2 {
+    font-size: 22px;
+    margin: 0 0 4px;
+}
+
+.sofra-admin h3 {
+    font-size: 17px;
+    margin: 0 0 4px;
+}
+
+.sa-intro {
+    margin-bottom: 20px;
+}
+
+.sa-intro p,
+.sa-card p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.sa-top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sa-top-right span {
+    font-size: 12px;
+
+    color: #805400;
+    background: #fff0d6;
+
+    padding: 5px 9px;
+    border-radius: 6px;
+}
+
+/* Buttons */
+
+.sa-button {
+    border: 1px solid transparent;
+
+    background: var(--ink);
+    color: white;
+
+    border-radius: 8px;
+    padding: 10px 14px;
+
+    font: 600 13px "Segoe UI", sans-serif;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: all 0.2s;
+}
+
+.sa-button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+.sa-button.secondary {
+    background: white;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.sa-button.secondary:hover {
+    background: #edf2f7;
+}
+
+.sa-button.danger {
+    color: #b42318;
+    background: #fff2f0;
+    border-color: #ffd9d5;
+}
+
+.sa-button.danger:hover {
+    background: #ffd9d5;
+}
+
+.sa-button.small {
+    padding: 6px 9px;
+    font-size: 12px;
+}
+
+/* Statistics cards */
+
+.sa-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.sa-metric,
+.sa-card {
+    background: white;
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    padding: 20px;
+
+    box-shadow: 0 3px 12px #14213d08;
+}
+
+.sa-metric {
+    transition: 0.2s;
+    border-top: 3px solid var(--accent);
+}
+
+.sa-metric:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #14213d12;
+}
+
+.sa-metric small {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.sa-metric strong {
+    display: block;
+
+    font-size: 32px;
+    letter-spacing: -1px;
+
+    margin: 10px 0 4px;
+}
+
+.sa-metric em {
+    font-style: normal;
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+/* Cards and grids */
+
+.sa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 16px;
+}
+
+.sa-card {
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.sa-card-head {
+    margin-bottom: 16px;
+}
+
+/* Tables */
+
+.sa-table {
+    overflow: auto;
+    margin-top: 14px;
+}
+
+.sofra-admin table {
+    border-collapse: collapse;
+    width: 100%;
+
+    font-size: 13px;
+    text-align: left;
+}
+
+.sofra-admin th {
+    color: var(--muted);
+    background: #f8fafc;
+
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+
+    white-space: nowrap;
+}
+
+.sofra-admin td,
+.sofra-admin th {
+    padding: 13px 10px;
+
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+
+.sofra-admin tbody tr:hover {
+    background: #fafbfc;
+}
+
+.sofra-admin td:last-child {
+    min-width: 110px;
+}
+
+.sa-actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+/* Status badges */
+
+.sa-status {
+    display: inline-block;
+
+    padding: 4px 8px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    background: #eef2f7;
+    color: #475569;
+}
+
+.sa-status.active {
+    background: #e5f6ed;
+    color: #176b43;
+}
+
+.sa-status.expiring-soon,
+.sa-status.pending-payment {
+    background: #fff0d6;
+    color: #8b5600;
+}
+
+.sa-status.expired,
+.sa-status.disabled {
+    background: #fde8e7;
+    color: #a62620;
+}
+
+/* Search and filters */
+
+.sa-toolbar {
+    margin: 12px 0;
+    justify-content: flex-start;
+}
+
+.sofra-admin input:not([type="checkbox"]),
+.sofra-admin select {
+    padding: 10px 12px;
+
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+
+    font: inherit;
+
+    background: white;
+    color: var(--ink);
+
+    min-width: 0;
+}
+
+.sofra-admin input:focus,
+.sofra-admin select:focus {
+    border-color: var(--accent);
+    outline: none;
+
+    box-shadow: 0 0 0 3px #ff6b5820;
+}
+
+.sa-toolbar input {
+    width: min(100%, 340px);
+}
+
+/* Forms */
+
+.sa-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.sa-form label {
+    display: grid;
+    gap: 5px;
+
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.sa-form fieldset {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    padding: 14px;
+
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.sa-form legend {
+    font-weight: 600;
+    padding: 0 6px;
+}
+
+.sa-form label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sa-form input[type="checkbox"] {
+    accent-color: var(--accent);
+
+    width: 16px;
+    height: 16px;
+}
+
+.sa-form > button {
+    justify-self: start;
+    align-self: end;
+}
+
+/* Dashboard charts */
+
+.sa-bar-row {
+    margin-top: 16px;
+}
+
+.sa-bar-label {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.sa-track {
+    height: 8px;
+    background: #edf0f5;
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.sa-fill {
+    height: 100%;
+
+    background: #ff6b58;
+    border-radius: 10px;
+
+    transition: width 0.4s ease;
+}
+
+.sa-fill.active {
+    background: #16a34a;
+}
+
+.sa-fill.expiring-soon {
+    background: #f59e0b;
+}
+
+.sa-fill.expired {
+    background: #ef4444;
+}
+
+.sa-fill.pending-payment {
+    background: #94a3b8;
+}
+
+/* Notifications */
+
+.sofra-admin [hidden] {
+    display: none !important;
+}
+
+#notice,
+#fatal {
+    padding: 12px 16px;
+    border-radius: 8px;
+
+    margin-bottom: 16px;
+
+    background: #e5f6ed;
+    color: #176b43;
+}
+
+#notice.error,
+#fatal {
+    background: #fde8e7;
+    color: #a62620;
+}
+
+.sofra-admin :focus-visible {
+    outline: 3px solid #ff6b58;
+    outline-offset: 2px;
+}
+
+/* Footer */
+
+.sa-footer {
+    background: transparent !important;
+    color: var(--muted) !important;
+
+    text-align: left !important;
+    padding: 12px 0 !important;
+
+    font-size: 12px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+
+    .sa-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .sofra-admin {
+        display: block;
+    }
+
+    .sofra-admin .sa-sidebar {
+        position: static;
+        height: auto;
+        padding: 16px;
+    }
+
+    .sofra-admin .sa-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sa-profile {
+        margin-top: 12px;
+    }
+
+    .sa-grid,
+    .sa-form {
+        grid-template-columns: 1fr;
+    }
+
+    .sa-top-right {
+        flex-wrap: wrap;
+    }
+
+    .sa-metric,
+    .sa-card {
+        padding: 14px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .sa-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .sofra-admin .sa-main {
+        padding: 16px;
+    }
+
+}
