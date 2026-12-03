@@ -1,24 +1,682 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pricing & Contact</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Discover Sofra AI Waiter and AI Call Center plans for restaurants.">
+
+    <title>Sofra · Pricing & Contact</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ibrahim.css">
+    <link rel="stylesheet" href="../css/pricing.css">
+
+    <script defer src="../js/data.js"></script>
+    <script defer src="../js/pricing.js"></script>
 </head>
-<body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="demo.html">Demo</a>
-    <a href="pricing-contact.html">Pricing & Contact</a>
-    <a href="login.html">Login</a>
-  </nav>
 
-  <main>
-    <h1>Pricing & Contact</h1>
-  </main>
+<body class="pricing-page">
 
-  <footer>© 2026 AI Service Hub</footer>
+    <!-- NAVIGATION -->
+
+    <header class="pc-header">
+        <nav>
+            <a href="../index.html" class="logo">Sofra</a>
+
+            <a href="../index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="demo.html">Demo</a>
+
+            <a href="pricing-contact.html"
+                class="pc-current"
+                aria-current="page">
+                Pricing & Contact
+            </a>
+
+            <a href="login.html" class="pc-login">Login</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="pc-hero">
+
+            <div class="pc-glow"></div>
+
+            <div class="pc-container pc-hero-content">
+
+                <span class="pc-eyebrow">
+                    INTELLIGENT SOLUTIONS. SIMPLE PRICING.
+                </span>
+
+                <h1>
+                    Less work. More orders.
+                    <span>One smart investment.</span>
+                </h1>
+
+                <p>
+                    Give your restaurant the power of artificial intelligence.
+                    Choose the right agent for your business and manage
+                    everything from one private dashboard.
+                </p>
+
+                <div class="pc-hero-actions">
+
+                    <a href="#plans" class="pc-btn">
+                        Explore our plans ↓
+                    </a>
+
+                    <a href="#contact" class="pc-btn pc-outline">
+                        Talk to us
+                    </a>
+
+                </div>
+
+                <div class="pc-trust">
+                    <span>✓ Simple monthly plans</span>
+                    <span>✓ Private dashboard</span>
+                    <span>✓ Built for restaurants</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRICING SECTION -->
+
+        <section class="pc-plans" id="plans">
+
+            <div class="pc-container">
+
+                <div class="pc-section-heading">
+
+                    <span class="pc-eyebrow">
+                        OUR AI AGENTS
+                    </span>
+
+                    <h2>Choose your competitive advantage.</h2>
+
+                    <p>
+                        Two specialized AI agents designed to simplify
+                        your restaurant operations.
+                    </p>
+
+                </div>
+
+                <p id="pricing-error" class="pc-error" hidden></p>
+
+                <div class="pc-pricing-grid">
+
+                    <!-- AI WAITER -->
+
+                    <article class="pc-price-card">
+
+                        <div class="pc-card-top">
+
+                            <div class="pc-service-icon">
+
+                                <svg viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round">
+
+                                    <path d="M4 3v6a3 3 0 0 0 6 0V3"/>
+                                    <path d="M7 3v19"/>
+                                    <path d="M20 3c-4 2-5 6-5 10h5"/>
+                                    <path d="M20 3v19"/>
+
+                                </svg>
+
+                            </div>
+
+                            <span class="pc-tag">DIGITAL ORDERING</span>
+
+                        </div>
+
+                        <h3 id="waiter-name">AI Waiter</h3>
+
+                        <p id="waiter-description"
+                            class="pc-description">
+                            Loading plan details...
+                        </p>
+
+                        <div class="pc-price">
+                            <strong id="waiter-price">—</strong>
+                            <span>/ month</span>
+                        </div>
+
+                        <div class="pc-divider"></div>
+
+                        <h4>What's included</h4>
+
+                        <ul class="pc-features">
+                            <li>Interactive digital menu</li>
+                            <li>AI-powered ordering assistant</li>
+                            <li>Meal and order customization</li>
+                            <li>Dine-in and takeaway orders</li>
+                            <li>Order confirmation and tracking</li>
+                            <li>Private restaurant dashboard</li>
+                        </ul>
+
+                        <button type="button"
+                            class="pc-btn pc-navy pc-full"
+                            data-service="waiter">
+                            Get AI Waiter →
+                        </button>
+
+                        <a href="ai-waiter.html"
+                            class="pc-learn">
+                            Explore AI Waiter
+                        </a>
+
+                    </article>
+
+
+                    <!-- AI CALL CENTER -->
+
+                    <article class="pc-price-card pc-featured">
+
+                        <div class="pc-card-top">
+
+                            <div class="pc-service-icon">
+
+                                <svg viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round">
+
+                                    <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+                                    <rect x="3" y="11" width="4" height="7" rx="2"/>
+                                    <rect x="17" y="11" width="4" height="7" rx="2"/>
+                                    <path d="M19 18c0 3-3 4-7 4"/>
+
+                                </svg>
+
+                            </div>
+
+                            <span class="pc-tag">VOICE INTELLIGENCE</span>
+
+                        </div>
+
+                        <h3 id="callcenter-name">AI Call Center</h3>
+
+                        <p id="callcenter-description"
+                            class="pc-description">
+                            Loading plan details...
+                        </p>
+
+                        <div class="pc-price">
+                            <strong id="callcenter-price">—</strong>
+                            <span>/ month</span>
+                        </div>
+
+                        <div class="pc-divider"></div>
+
+                        <h4>What's included</h4>
+
+                        <ul class="pc-features">
+                            <li>AI-powered phone assistant</li>
+                            <li>Lebanese Arabic conversations</li>
+                            <li>Automated customer inquiries</li>
+                            <li>Call transcripts and summaries</li>
+                            <li>Customer request extraction</li>
+                            <li>Private restaurant dashboard</li>
+                        </ul>
+
+                        <button type="button"
+                            class="pc-btn pc-full"
+                            data-service="callcenter">
+                            Get AI Call Center →
+                        </button>
+
+                        <a href="ai-call-center.html"
+                            class="pc-learn">
+                            Explore AI Call Center
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <!-- COMBINED PLAN -->
+
+                <article class="pc-bundle">
+
+                    <div class="pc-bundle-content">
+
+                        <span class="pc-eyebrow">
+                            THE COMPLETE EXPERIENCE
+                        </span>
+
+                        <h3>Better together.</h3>
+
+                        <p>
+                            Manage customer calls and restaurant orders
+                            with both Sofra AI agents.
+                        </p>
+
+                        <div class="pc-bundle-tags">
+                            <span>✓ AI Waiter</span>
+                            <span>✓ AI Call Center</span>
+                        </div>
+
+                    </div>
+
+                    <div class="pc-bundle-action">
+
+                        <div class="pc-price">
+                            <strong id="bundle-price">—</strong>
+                            <span>/ month</span>
+                        </div>
+
+                        <button type="button"
+                            class="pc-btn pc-navy"
+                            data-service="both">
+                            Get both agents →
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <p class="pc-pricing-note">
+                    Already have a restaurant account?
+                    <a href="login.html">Log in to your dashboard.</a>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="pc-process">
+
+            <div class="pc-container">
+
+                <div class="pc-section-heading">
+
+                    <span class="pc-eyebrow">GETTING STARTED</span>
+
+                    <h2>From introduction to automation.</h2>
+
+                    <p>Three simple steps to get your restaurant started.</p>
+
+                </div>
+
+                <div class="pc-process-grid">
+
+                    <article class="pc-step">
+                        <span class="pc-step-number">01</span>
+
+                        <h3>Choose your agent</h3>
+
+                        <p>
+                            Select the AI solution that fits your
+                            restaurant's daily operations.
+                        </p>
+                    </article>
+
+                    <article class="pc-step">
+                        <span class="pc-step-number">02</span>
+
+                        <h3>Set up your account</h3>
+
+                        <p>
+                            Contact our team to create your restaurant
+                            account and activate your subscription.
+                        </p>
+                    </article>
+
+                    <article class="pc-step">
+                        <span class="pc-step-number">03</span>
+
+                        <h3>Start managing</h3>
+
+                        <p>
+                            Access your private dashboard, configure
+                            your agents and monitor customer activity.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ -->
+
+        <section class="pc-faq" id="faq">
+
+            <div class="pc-container pc-faq-grid">
+
+                <div class="pc-faq-intro">
+
+                    <span class="pc-eyebrow">
+                        EVERYTHING YOU NEED TO KNOW
+                    </span>
+
+                    <h2>Frequently asked questions.</h2>
+
+                    <p>
+                        Have another question?
+                        Our team is here to help.
+                    </p>
+
+                    <a href="#contact" class="pc-btn pc-navy">
+                        Contact us →
+                    </a>
+
+                </div>
+
+                <div class="pc-faq-list">
+
+                    <details>
+                        <summary>
+                            How do I subscribe to an AI agent?
+                        </summary>
+
+                        <p>
+                            Choose your preferred agent and complete
+                            the inquiry form. The Sofra administrator
+                            creates your restaurant account and
+                            activates your subscription.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Can I subscribe to both agents?
+                        </summary>
+
+                        <p>
+                            Yes. Your restaurant can subscribe to
+                            AI Waiter and AI Call Center and manage
+                            both through the same business dashboard.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            How long does a subscription last?
+                        </summary>
+
+                        <p>
+                            Each subscription lasts 30 days.
+                            Your subscription status and renewal
+                            date can be managed through Sofra.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Does Sofra support Lebanese Arabic?
+                        </summary>
+
+                        <p>
+                            Sofra's AI agent experience is designed
+                            around the needs of Lebanese restaurants,
+                            including Lebanese Arabic conversations.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Is my restaurant dashboard private?
+                        </summary>
+
+                        <p>
+                            Each restaurant has its own business
+                            account, service settings and activity
+                            records in the project.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Can I change my subscription later?
+                        </summary>
+
+                        <p>
+                            Yes. Contact the Sofra administrator
+                            to add services, renew or manage your
+                            existing subscriptions.
+                        </p>
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
+        <section class="pc-contact" id="contact">
+
+            <div class="pc-container pc-contact-grid">
+
+                <div class="pc-contact-copy">
+
+                    <span class="pc-eyebrow">LET'S TALK</span>
+
+                    <h2>
+                        Your restaurant.
+                        <span>Our intelligence.</span>
+                    </h2>
+
+                    <p>
+                        Tell us about your business and discover
+                        how Sofra can help simplify your restaurant
+                        operations.
+                    </p>
+
+                    <div class="pc-contact-benefit">
+                        <span>01</span>
+                        <div>
+                            <h4>Personalized solutions</h4>
+                            <p>AI agents adapted to your restaurant.</p>
+                        </div>
+                    </div>
+
+                    <div class="pc-contact-benefit">
+                        <span>02</span>
+                        <div>
+                            <h4>Simple onboarding</h4>
+                            <p>Get started with your own business account.</p>
+                        </div>
+                    </div>
+
+                    <div class="pc-contact-benefit">
+                        <span>03</span>
+                        <div>
+                            <h4>Centralized management</h4>
+                            <p>Manage your AI services from one dashboard.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="pc-contact-card">
+
+                    <h3>Start a conversation.</h3>
+
+                    <p>
+                        Complete the form below to register your interest.
+                    </p>
+
+                    <form id="contact-form">
+
+                        <div class="pc-form-grid">
+
+                            <label>
+                                Full name *
+
+                                <input type="text"
+                                    name="name"
+                                    placeholder="Your full name"
+                                    autocomplete="name"
+                                    required>
+                            </label>
+
+                            <label>
+                                Restaurant name *
+
+                                <input type="text"
+                                    name="restaurant"
+                                    placeholder="Your restaurant"
+                                    required>
+                            </label>
+
+                            <label>
+                                Email address *
+
+                                <input type="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    required>
+                            </label>
+
+                            <label>
+                                Phone number *
+
+                                <input type="tel"
+                                    name="phone"
+                                    placeholder="+961 XX XXX XXX"
+                                    autocomplete="tel"
+                                    required>
+                            </label>
+
+                        </div>
+
+                        <label>
+                            Interested service *
+
+                            <select name="service"
+                                id="contact-service"
+                                required>
+
+                                <option value="">Choose an AI agent</option>
+                                <option value="waiter">AI Waiter</option>
+                                <option value="callcenter">AI Call Center</option>
+                                <option value="both">Both AI agents</option>
+                                <option value="other">General inquiry</option>
+
+                            </select>
+                        </label>
+
+                        <div id="selected-plan"
+                            class="pc-selected-plan"
+                            hidden>
+                        </div>
+
+                        <label>
+                            Tell us about your restaurant
+
+                            <textarea name="message"
+                                rows="4"
+                                maxlength="2000"
+                                placeholder="How can Sofra help your business?"></textarea>
+                        </label>
+
+                        <label class="pc-consent">
+
+                            <input type="checkbox"
+                                name="consent"
+                                required>
+
+                            <span>
+                                I agree to store my contact details
+                                for this Sofra project inquiry.
+                            </span>
+
+                        </label>
+
+                        <button type="submit"
+                            class="pc-btn pc-full">
+                            Submit inquiry →
+                        </button>
+
+                        <p class="pc-form-note">
+                            Student project demo. Inquiries are saved
+                            locally in this browser.
+                        </p>
+
+                        <div id="contact-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="pc-footer">
+
+        <div class="pc-container pc-footer-grid">
+
+            <div>
+
+                <a href="../index.html" class="logo">Sofra</a>
+
+                <p>
+                    Artificial intelligence.
+                    Real restaurant solutions.
+                </p>
+
+            </div>
+
+            <div class="pc-footer-links">
+
+                <a href="../index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="demo.html">Demo</a>
+                <a href="#plans">Pricing</a>
+                <a href="login.html">Login</a>
+
+            </div>
+
+        </div>
+
+        <div class="pc-footer-bottom">
+            © 2026 Sofra · AI Service Hub 
+        </div>
+
+    </footer>
+
 </body>
+
 </html>

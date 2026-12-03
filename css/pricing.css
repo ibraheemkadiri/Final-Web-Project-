@@ -1,0 +1,1067 @@
+/* =========================================
+   SOFRA — PRICING & CONTACT
+========================================= */
+
+.pricing-page {
+    --pc-navy: #14213D;
+    --pc-cream: #F4EDE0;
+    --pc-coral: #FF6B58;
+    --pc-muted: #647084;
+    --pc-line: #dedbd5;
+
+    background: var(--pc-cream);
+    color: var(--pc-navy);
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.pricing-page main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pricing-page h1,
+.pricing-page h2,
+.pricing-page h3,
+.pricing-page h4 {
+    font-family: "Fraunces", Georgia, serif;
+    line-height: 1.15;
+}
+
+.pricing-page [hidden] {
+    display: none !important;
+}
+
+.pricing-page section {
+    scroll-margin-top: 100px;
+}
+
+.pricing-page .pc-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.pricing-page .pc-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: var(--pc-navy);
+    border-bottom: 1px solid #ffffff12;
+}
+
+.pricing-page .pc-header nav {
+    max-width: 1440px;
+    margin: auto;
+    padding: 18px 32px;
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.pricing-page .pc-header .logo {
+    margin-right: auto;
+    font-size: 36px;
+}
+
+.pricing-page .pc-header nav a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pricing-page .pc-header nav .logo {
+    font-size: 36px;
+}
+
+.pricing-page .pc-current {
+    color: var(--pc-coral);
+}
+
+.pricing-page .pc-login {
+    border: 1px solid #ffffff40;
+    border-radius: 8px;
+    padding: 8px 18px;
+}
+
+
+/* =========================================
+   SHARED ELEMENTS
+========================================= */
+
+.pricing-page .pc-eyebrow {
+    display: inline-block;
+
+    color: #b94435;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 16px;
+}
+
+.pricing-page .pc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: var(--pc-coral);
+    color: var(--pc-navy);
+
+    padding: 13px 24px;
+
+    font: 700 14px "DM Sans", sans-serif;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+.pricing-page .pc-btn:hover {
+    transform: translateY(-3px);
+    background: #ff8979;
+    box-shadow: 0 8px 20px #00000015;
+}
+
+.pricing-page .pc-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.pricing-page .pc-navy {
+    background: var(--pc-navy);
+    color: white;
+}
+
+.pricing-page .pc-navy:hover {
+    background: #263b62;
+}
+
+.pricing-page .pc-outline {
+    background: transparent;
+    border-color: #ffffff70;
+    color: var(--pc-cream);
+}
+
+.pricing-page .pc-outline:hover {
+    background: #ffffff10;
+}
+
+.pricing-page .pc-full {
+    width: 100%;
+}
+
+.pricing-page .pc-section-heading {
+    max-width: 740px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.pricing-page .pc-section-heading h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    margin-bottom: 15px;
+}
+
+.pricing-page .pc-section-heading p {
+    color: var(--pc-muted);
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.pricing-page .pc-hero {
+    background: var(--pc-navy);
+    color: var(--pc-cream);
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.pricing-page .pc-glow {
+    position: absolute;
+    z-index: -1;
+
+    width: 600px;
+    height: 600px;
+
+    top: -300px;
+    right: -100px;
+
+    background: radial-gradient(
+        circle,
+        #ff6b5829,
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.pricing-page .pc-hero-content {
+    text-align: center;
+    padding-top: 105px;
+    padding-bottom: 100px;
+}
+
+.pricing-page .pc-hero .pc-eyebrow {
+    color: var(--pc-coral);
+}
+
+.pricing-page .pc-hero h1 {
+    color: var(--pc-cream);
+
+    font-size: clamp(38px, 6vw, 72px);
+    letter-spacing: -2px;
+
+    max-width: 1000px;
+    margin: 0 auto 24px;
+}
+
+.pricing-page .pc-hero h1 span {
+    display: block;
+    color: var(--pc-coral);
+}
+
+.pricing-page .pc-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: #c5cddd;
+    font-size: 17px;
+}
+
+.pricing-page .pc-hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.pricing-page .pc-trust {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 24px;
+    margin-top: 40px;
+
+    color: #c5cddd;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   PRICING CARDS
+========================================= */
+
+.pricing-page .pc-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    max-width: 1000px;
+    margin: auto;
+
+    gap: 24px;
+}
+
+.pricing-page .pc-price-card {
+    background: white;
+    border: 1px solid var(--pc-line);
+    border-radius: 20px;
+
+    padding: 36px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 0 12px 35px #14213d08;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.pricing-page .pc-price-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px #14213d16;
+}
+
+.pricing-page .pc-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.pricing-page .pc-service-icon {
+    width: 58px;
+    height: 58px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--pc-cream);
+    border-radius: 14px;
+}
+
+.pricing-page .pc-service-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+.pricing-page .pc-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    background: var(--pc-cream);
+    color: var(--pc-navy);
+
+    padding: 6px 10px;
+    border-radius: 30px;
+}
+
+.pricing-page .pc-price-card h3 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.pricing-page .pc-description {
+    min-height: 60px;
+    color: var(--pc-muted);
+}
+
+.pricing-page .pc-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.pricing-page .pc-price strong {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(40px, 5vw, 62px);
+
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.pricing-page .pc-price span {
+    color: var(--pc-muted);
+    font-size: 14px;
+}
+
+.pricing-page .pc-divider {
+    height: 1px;
+    background: var(--pc-line);
+
+    margin: 6px 0 24px;
+}
+
+.pricing-page .pc-price-card h4 {
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.pricing-page .pc-features {
+    list-style: none;
+
+    display: grid;
+    gap: 14px;
+
+    margin-bottom: 30px;
+    flex: 1;
+}
+
+.pricing-page .pc-features li {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+    font-size: 14px;
+}
+
+.pricing-page .pc-features li::before {
+    content: "✓";
+
+    color: #17794a;
+    background: #e6f4eb;
+
+    width: 22px;
+    height: 22px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+.pricing-page .pc-learn {
+    display: block;
+    text-align: center;
+
+    margin-top: 15px;
+
+    color: var(--pc-navy);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pricing-page .pc-learn:hover {
+    text-decoration: underline;
+}
+
+
+/* Dark pricing card */
+
+.pricing-page .pc-featured {
+    background: var(--pc-navy);
+    color: var(--pc-cream);
+    border-color: var(--pc-navy);
+}
+
+.pricing-page .pc-featured h3,
+.pricing-page .pc-featured h4,
+.pricing-page .pc-featured .pc-learn {
+    color: var(--pc-cream);
+}
+
+.pricing-page .pc-featured .pc-description,
+.pricing-page .pc-featured .pc-price span {
+    color: #bac5d7;
+}
+
+.pricing-page .pc-featured .pc-service-icon,
+.pricing-page .pc-featured .pc-tag {
+    background: #ffffff12;
+    color: var(--pc-coral);
+}
+
+.pricing-page .pc-featured .pc-divider {
+    background: #ffffff20;
+}
+
+.pricing-page .pc-featured .pc-features li::before {
+    background: #ff6b5820;
+    color: var(--pc-coral);
+}
+
+
+/* =========================================
+   COMBINED PLAN
+========================================= */
+
+.pricing-page .pc-bundle {
+    max-width: 1000px;
+    margin: 24px auto 0;
+
+    padding: 36px;
+
+    background: white;
+    border: 1px solid var(--pc-line);
+    border-radius: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+}
+
+.pricing-page .pc-bundle h3 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.pricing-page .pc-bundle p {
+    color: var(--pc-muted);
+    max-width: 480px;
+}
+
+.pricing-page .pc-bundle-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.pricing-page .pc-bundle-tags span {
+    background: var(--pc-cream);
+
+    border-radius: 20px;
+    padding: 5px 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pricing-page .pc-bundle-action {
+    flex-shrink: 0;
+}
+
+.pricing-page .pc-bundle-action .pc-price {
+    margin-top: 0;
+}
+
+.pricing-page .pc-bundle-action strong {
+    font-size: 48px;
+}
+
+.pricing-page .pc-pricing-note {
+    text-align: center;
+
+    color: var(--pc-muted);
+    font-size: 14px;
+
+    margin-top: 28px;
+}
+
+.pricing-page .pc-pricing-note a {
+    color: var(--pc-navy);
+    font-weight: 700;
+}
+
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.pricing-page .pc-process {
+    background: white;
+}
+
+.pricing-page .pc-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.pricing-page .pc-step {
+    border: 1px solid var(--pc-line);
+    border-radius: 14px;
+
+    padding: 30px;
+}
+
+.pricing-page .pc-step-number {
+    display: block;
+
+    color: var(--pc-coral);
+
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 42px;
+
+    margin-bottom: 20px;
+}
+
+.pricing-page .pc-step h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.pricing-page .pc-step p {
+    color: var(--pc-muted);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   FAQ
+========================================= */
+
+.pricing-page .pc-faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+
+    gap: 60px;
+}
+
+.pricing-page .pc-faq-intro h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 20px;
+}
+
+.pricing-page .pc-faq-intro p {
+    color: var(--pc-muted);
+    margin-bottom: 24px;
+}
+
+.pricing-page .pc-faq-list {
+    display: grid;
+    gap: 12px;
+}
+
+.pricing-page .pc-faq-list details {
+    background: white;
+
+    border: 1px solid var(--pc-line);
+    border-radius: 12px;
+
+    padding: 18px 20px;
+}
+
+.pricing-page .pc-faq-list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    list-style: none;
+    cursor: pointer;
+
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.pricing-page .pc-faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.pricing-page .pc-faq-list summary::after {
+    content: "+";
+
+    font-size: 24px;
+    font-weight: 400;
+    color: #b94435;
+}
+
+.pricing-page .pc-faq-list details[open] summary::after {
+    content: "−";
+}
+
+.pricing-page .pc-faq-list details[open] {
+    border-color: var(--pc-coral);
+}
+
+.pricing-page .pc-faq-list details p {
+    color: var(--pc-muted);
+
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.pricing-page .pc-contact {
+    background: var(--pc-navy);
+    color: var(--pc-cream);
+}
+
+.pricing-page .pc-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+
+    align-items: start;
+    gap: 65px;
+}
+
+.pricing-page .pc-contact-copy {
+    padding-top: 25px;
+}
+
+.pricing-page .pc-contact-copy .pc-eyebrow {
+    color: var(--pc-coral);
+}
+
+.pricing-page .pc-contact-copy h2 {
+    color: var(--pc-cream);
+    font-size: clamp(36px, 5vw, 56px);
+
+    margin-bottom: 22px;
+}
+
+.pricing-page .pc-contact-copy h2 span {
+    display: block;
+    color: var(--pc-coral);
+}
+
+.pricing-page .pc-contact-copy p {
+    color: #b8c5d7;
+}
+
+.pricing-page .pc-contact-benefit {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+    padding: 22px 0;
+
+    border-bottom: 1px solid #ffffff18;
+}
+
+.pricing-page .pc-contact-benefit > span {
+    background: #ffffff10;
+    color: var(--pc-coral);
+
+    border-radius: 10px;
+
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.pricing-page .pc-contact-benefit h4 {
+    color: var(--pc-cream);
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+
+    margin-bottom: 4px;
+}
+
+.pricing-page .pc-contact-benefit p {
+    font-size: 13px;
+}
+
+
+/* Contact form */
+
+.pricing-page .pc-contact-card {
+    background: white;
+    color: var(--pc-navy);
+
+    border-radius: 20px;
+    padding: 35px;
+
+    box-shadow: 0 20px 60px #00000020;
+}
+
+.pricing-page .pc-contact-card h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.pricing-page .pc-contact-card > p {
+    color: var(--pc-muted);
+    font-size: 14px;
+
+    margin-bottom: 24px;
+}
+
+.pricing-page #contact-form {
+    display: grid;
+    gap: 18px;
+}
+
+.pricing-page .pc-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.pricing-page #contact-form label {
+    display: grid;
+    gap: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    min-width: 0;
+}
+
+.pricing-page #contact-form input:not([type="checkbox"]),
+.pricing-page #contact-form select,
+.pricing-page #contact-form textarea {
+    width: 100%;
+
+    padding: 12px 13px;
+
+    border: 1px solid #dce0e6;
+    border-radius: 8px;
+
+    background: #f8f9fb;
+    color: var(--pc-navy);
+
+    font: 400 14px "DM Sans", sans-serif;
+
+    outline: none;
+    transition: .2s;
+}
+
+.pricing-page #contact-form input:focus,
+.pricing-page #contact-form select:focus,
+.pricing-page #contact-form textarea:focus {
+    border-color: var(--pc-coral);
+    box-shadow: 0 0 0 3px #ff6b581c;
+    background: white;
+}
+
+.pricing-page #contact-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.pricing-page #contact-form .pc-consent {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    font-weight: 400;
+    color: var(--pc-muted);
+}
+
+.pricing-page .pc-consent input {
+    accent-color: var(--pc-navy);
+
+    margin-top: 4px;
+
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.pricing-page .pc-selected-plan {
+    background: var(--pc-cream);
+
+    border-left: 3px solid var(--pc-coral);
+    border-radius: 6px;
+
+    padding: 12px 15px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pricing-page .pc-form-note {
+    text-align: center;
+
+    color: var(--pc-muted);
+    font-size: 11px;
+}
+
+.pricing-page #contact-status {
+    background: #e5f5eb;
+    color: #176b43;
+
+    border-radius: 8px;
+    padding: 12px 15px;
+
+    font-size: 13px;
+}
+
+.pricing-page #contact-status.error,
+.pricing-page .pc-error {
+    background: #fde8e7;
+    color: #a62620;
+
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.pricing-page .pc-error {
+    max-width: 1000px;
+    margin: 0 auto 20px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.pricing-page .pc-footer {
+    background: #101a30;
+    color: var(--pc-cream);
+
+    padding: 0;
+    text-align: left;
+}
+
+.pricing-page .pc-footer-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+    flex-wrap: wrap;
+
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+.pricing-page .pc-footer .logo {
+    color: var(--pc-cream);
+
+    text-decoration: none;
+    font-size: 36px;
+}
+
+.pricing-page .pc-footer p {
+    color: #a8b4ca;
+
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.pricing-page .pc-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.pricing-page .pc-footer-links a {
+    color: var(--pc-cream);
+
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.pricing-page .pc-footer-links a:hover {
+    color: var(--pc-coral);
+}
+
+.pricing-page .pc-footer-bottom {
+    text-align: center;
+
+    border-top: 1px solid #ffffff15;
+
+    color: #a8b4ca;
+    font-size: 12px;
+
+    padding: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .pricing-page .pc-contact-grid,
+    .pricing-page .pc-faq-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .pricing-page .pc-price-card {
+        padding: 25px;
+    }
+
+    .pricing-page .pc-process-grid {
+        gap: 12px;
+    }
+
+    .pricing-page .pc-step {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .pricing-page .pc-container {
+        padding: 55px 18px;
+    }
+
+    .pricing-page .pc-header nav {
+        padding: 14px 18px;
+        gap: 12px;
+    }
+
+    .pricing-page .pc-header nav .logo {
+        width: 100%;
+        font-size: 30px;
+    }
+
+    .pricing-page .pc-header nav a {
+        font-size: 12px;
+    }
+
+    .pricing-page .pc-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .pricing-page .pc-hero p {
+        font-size: 15px;
+    }
+
+    .pricing-page .pc-trust {
+        gap: 12px;
+    }
+
+    .pricing-page .pc-pricing-grid,
+    .pricing-page .pc-process-grid,
+    .pricing-page .pc-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-page .pc-bundle {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 24px;
+    }
+
+    .pricing-page .pc-bundle-action {
+        width: 100%;
+    }
+
+    .pricing-page .pc-bundle-action .pc-btn {
+        width: 100%;
+    }
+
+    .pricing-page .pc-contact-card {
+        padding: 22px;
+    }
+
+    .pricing-page .pc-description {
+        min-height: auto;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pricing-page *,
+    .pricing-page *::before,
+    .pricing-page *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

@@ -165,3 +165,53 @@ h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.15; margin-bottom: 14
 @keyframes voice { 0%, 100% { transform: scaleY(.12); } 50% { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .voice i { animation: none; transform: scaleY(.5); } }
 @media (min-width: 1100px) { .voice { right: 3%; width: 560px; opacity: .85; } }
+
+/* Admin pages */
+.admin-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.admin main .card { margin-bottom: 24px; }
+.admin form { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+.admin label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.admin input[type="text"], .admin input[type="email"], .admin input[type="password"] { padding: 10px 12px; border: 1px solid rgba(20, 33, 61, .3); border-radius: 8px; font-size: 1rem; }
+.admin fieldset { padding: 10px 14px; border: 1px solid rgba(20, 33, 61, .2); border-radius: 8px; }
+.admin .check { flex-direction: row; align-items: center; font-weight: 400; }
+.msg-ok { color: #1a7f4b; }
+.msg-error { color: #c0392b; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(20, 33, 61, .12); text-align: left; vertical-align: top; }
+.btn-small { padding: 6px 12px; margin: 0 6px 6px 0; font-size: .8rem; }
+
+/* Admin dashboard v2 */
+.admin main { max-width: 1200px; }
+.admin input[type="number"] { padding: 10px 12px; border: 1px solid rgba(20, 33, 61, .3); border-radius: 8px; font-size: 1rem; }
+.sum-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.sum-card { flex: 1 1 200px; padding: 18px; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(20, 33, 61, .1); }
+.sum-card strong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 2rem; color: var(--coral); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.filter-btn { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
+.filter-btn.on { background: var(--navy); color: var(--cream); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.st-active { background: #e3f4ea; color: #1a7f4b; }
+.st-expiring-soon { background: #fff1d6; color: #a15c00; }
+.st-expired { background: #fde4e1; color: #c0392b; }
+.st-pending-payment { background: #e6e9f2; color: var(--navy); }
+
+
+/* Admin sidebar layout */
+.admin main { max-width: 1400px; }
+.admin-layout { display: flex; flex-direction: column; gap: 24px; }
+.sidebar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px; border-radius: 12px; background: var(--navy); }
+.side-title { width: 100%; margin-top: 6px; color: var(--coral); font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.side-link { display: block; padding: 10px 14px; border: 0; border-left: 3px solid transparent; border-radius: 6px; background: transparent; color: var(--cream); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.side-link:hover { background: rgba(244, 237, 224, .1); }
+.side-link.on { background: rgba(255, 107, 88, .18); border-left-color: var(--coral); }
+.admin-content { flex: 1; min-width: 0; }
+.admin-content h1 { margin-bottom: 6px; }
+.panel p { margin-bottom: 16px; }
+.hidden { display: none; }
+
+@media (min-width: 900px) {
+  .admin-layout { flex-direction: row; align-items: flex-start; }
+  .sidebar { position: sticky; top: 16px; flex: 0 0 230px; flex-direction: column; align-items: stretch; padding: 16px 12px; }
+  .side-title { margin-top: 14px; }
+}
