@@ -1,24 +1,500 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive Demo</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofra · Interactive Demo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ibrahim.css">
+    <link rel="stylesheet" href="../css/demo.css">
+
+    <script defer src="../js/demo.js"></script>
 </head>
-<body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="demo.html">Demo</a>
-    <a href="pricing-contact.html">Pricing & Contact</a>
-    <a href="login.html">Login</a>
-  </nav>
 
-  <main>
-    <h1>Interactive Demo</h1>
-  </main>
+<body class="demo-page">
 
-  <footer>© 2026 AI Service Hub</footer>
+<header>
+    <nav>
+        <a href="../index.html" class="logo">Sofra</a>
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="demo.html" class="dm-current" aria-current="page">Demo</a>
+        <a href="pricing-contact.html">Pricing & Contact</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="dm-hero">
+        <div class="dm-container">
+
+            <span class="dm-eyebrow">THE SOFRA EXPERIENCE</span>
+
+            <h1>
+                Meet your new team.
+                <span>Powered by intelligence.</span>
+            </h1>
+
+            <p>
+                Experience how Sofra handles restaurant orders
+                and customer calls through two interactive AI agent simulations.
+            </p>
+
+            <a href="#playground" class="dm-btn">
+                Launch interactive demo ↓
+            </a>
+
+            <div class="dm-trust">
+                <span>✓ No account required</span>
+                <span>✓ Interactive experience</span>
+                <span>✓ Lebanese Arabic</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PLAYGROUND -->
+
+    <section class="dm-playground" id="playground">
+
+        <div class="dm-container">
+
+            <div class="dm-heading">
+                <span class="dm-eyebrow">AI PLAYGROUND</span>
+                <h2>Choose your experience.</h2>
+                <p>Explore what each Sofra agent can do.</p>
+            </div>
+
+            <div class="dm-tabs">
+
+                <button class="dm-tab active"
+                        data-target="waiter"
+                        aria-pressed="true">
+
+                    <span class="dm-tab-icon">🍽</span>
+
+                    <span>
+                        <strong>AI Waiter</strong>
+                        <small>Interactive restaurant ordering</small>
+                    </span>
+
+                </button>
+
+                <button class="dm-tab"
+                        data-target="callcenter"
+                        aria-pressed="false">
+
+                    <span class="dm-tab-icon">🎧</span>
+
+                    <span>
+                        <strong>AI Call Center</strong>
+                        <small>Intelligent phone conversations</small>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <!-- WAITER DEMO -->
+
+            <section id="demo-waiter" class="dm-panel">
+
+                <div class="dm-window">
+
+                    <div class="dm-window-header">
+                        <div class="dm-dots">
+                            <i></i><i></i><i></i>
+                        </div>
+
+                        <strong>Sofra Restaurant · Table 04</strong>
+
+                        <span class="dm-live">● Demo mode</span>
+                    </div>
+
+                    <div class="dm-waiter-grid">
+
+                        <!-- MENU -->
+
+                        <div class="dm-column">
+
+                            <span class="dm-eyebrow">01 / MENU</span>
+
+                            <h3>Explore our menu</h3>
+
+                            <div id="menu-categories"
+                                 class="dm-categories"></div>
+
+                            <div id="menu-items"
+                                 class="dm-menu-grid"></div>
+
+                            <div id="customization"
+                                 class="dm-customization" hidden>
+
+                                <h4 id="custom-title"></h4>
+
+                                <div id="custom-options"></div>
+
+                                <button id="add-custom-item"
+                                        class="dm-btn dm-full">
+                                    Add to order
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- AI CHAT -->
+
+                        <div class="dm-column dm-assistant">
+
+                            <span class="dm-eyebrow">02 / ASSISTANT</span>
+
+                            <h3>Sofra AI Waiter</h3>
+
+                            <div class="dm-agent-profile">
+                                <div class="dm-avatar">AI</div>
+                                <div>
+                                    <strong>Sofra Assistant</strong>
+                                    <small>● Simulation online</small>
+                                </div>
+                            </div>
+
+                            <div id="chat-messages"
+                                 class="dm-chat"
+                                 aria-live="polite"></div>
+
+                            <div class="dm-suggestions">
+
+                                <button data-message="Show me the menu">
+                                    Show menu
+                                </button>
+
+                                <button data-message="What do you recommend?">
+                                    Recommend
+                                </button>
+
+                                <button data-message="What is my total?">
+                                    My total
+                                </button>
+
+                            </div>
+
+                            <form id="chat-form" class="dm-chat-form">
+
+                                <input id="chat-input"
+                                       type="text"
+                                       maxlength="300"
+                                       placeholder="Ask Sofra..."
+                                       aria-label="Message to AI waiter"
+                                       required>
+
+                                <button type="submit"
+                                        aria-label="Send message">
+                                    ➜
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <!-- CART -->
+
+                        <div class="dm-column">
+
+                            <span class="dm-eyebrow">03 / ORDER</span>
+
+                            <h3>Your order</h3>
+
+                            <label class="dm-label">
+                                Order type
+
+                                <select id="order-type">
+                                    <option>Dine-in</option>
+                                    <option>Takeaway</option>
+                                </select>
+                            </label>
+
+                            <div id="cart-items"
+                                 class="dm-cart"></div>
+
+                            <div class="dm-total">
+                                <span>Total</span>
+                                <strong id="cart-total">$0.00</strong>
+                            </div>
+
+                            <button id="confirm-order"
+                                    class="dm-btn dm-full"
+                                    disabled>
+                                Confirm order →
+                            </button>
+
+                            <div id="order-status"
+                                 class="dm-order-status"
+                                 role="status" hidden>
+
+                                <strong id="order-status-text"></strong>
+
+                                <div class="dm-progress">
+                                    <span data-stage="1">Received</span>
+                                    <span data-stage="2">Preparing</span>
+                                    <span data-stage="3">Ready</span>
+                                </div>
+
+                            </div>
+
+                            <button id="reset-waiter"
+                                    class="dm-reset">
+                                ↻ Reset demo
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CALL CENTER DEMO -->
+
+            <section id="demo-callcenter"
+                     class="dm-panel" hidden>
+
+                <div class="dm-window dm-dark-window">
+
+                    <div class="dm-window-header">
+
+                        <div class="dm-dots">
+                            <i></i><i></i><i></i>
+                        </div>
+
+                        <strong>Sofra · Call Center</strong>
+
+                        <span id="call-indicator"
+                              class="dm-live">● Ready</span>
+
+                    </div>
+
+                    <div class="dm-call-grid">
+
+                        <!-- CALL CONTROL -->
+
+                        <div class="dm-call-column">
+
+                            <span class="dm-eyebrow">01 / LIVE CALL</span>
+
+                            <h3>Incoming customer</h3>
+
+                            <div class="dm-caller-avatar">☎</div>
+
+                            <h4>Demo Customer</h4>
+
+                            <p>Simulated Lebanese caller</p>
+
+                            <div id="call-timer"
+                                 class="dm-timer">00:00</div>
+
+                            <div id="waveform"
+                                 class="dm-waveform"></div>
+
+                            <p id="call-state"
+                               class="dm-call-state">
+                                Waiting to start
+                            </p>
+
+                            <label class="dm-label">
+                                Conversation scenario
+
+                                <select id="call-scenario">
+                                    <option value="delivery">
+                                        Delivery order
+                                    </option>
+
+                                    <option value="reservation">
+                                        Table reservation
+                                    </option>
+
+                                    <option value="hours">
+                                        Opening hours
+                                    </option>
+                                </select>
+                            </label>
+
+                            <div class="dm-call-buttons">
+
+                                <button id="start-call"
+                                        class="dm-btn dm-full">
+                                    Start demo call
+                                </button>
+
+                                <button id="pause-call"
+                                        class="dm-secondary"
+                                        disabled>
+                                    Pause
+                                </button>
+
+                                <button id="end-call"
+                                        class="dm-secondary"
+                                        disabled>
+                                    End call
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- TRANSCRIPT -->
+
+                        <div class="dm-call-column">
+
+                            <span class="dm-eyebrow">02 / TRANSCRIPT</span>
+
+                            <h3>Live conversation</h3>
+
+                            <div id="call-transcript"
+                                 class="dm-transcript"
+                                 aria-live="polite">
+
+                                <p class="dm-empty">
+                                    Start a call to see the conversation.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- EXTRACTED DATA -->
+
+                        <div class="dm-call-column">
+
+                            <span class="dm-eyebrow">03 / INTELLIGENCE</span>
+
+                            <h3>Extracted details</h3>
+
+                            <div id="call-details"
+                                 class="dm-call-details">
+
+                                <p class="dm-empty">
+                                    Customer details will appear here.
+                                </p>
+
+                            </div>
+
+                            <div id="call-result"
+                                 class="dm-call-result"
+                                 role="status" hidden></div>
+
+                            <button id="reset-call"
+                                    class="dm-reset">
+                                ↻ Reset demo
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <p class="dm-demo-note">
+                This interactive demonstration uses simulated AI responses.
+                No real calls, payments or restaurant orders are processed.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- BENEFITS -->
+
+    <section class="dm-benefits">
+
+        <div class="dm-container">
+
+            <div class="dm-heading">
+                <span class="dm-eyebrow">BUILT FOR YOUR BUSINESS</span>
+                <h2>More than just a conversation.</h2>
+            </div>
+
+            <div class="dm-benefit-grid">
+
+                <article>
+                    <span>01</span>
+                    <h3>Understand</h3>
+                    <p>
+                        Explore how an AI assistant can understand
+                        customer requests and ordering preferences.
+                    </p>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <h3>Organize</h3>
+                    <p>
+                        See how conversations become structured
+                        orders and customer requests.
+                    </p>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <h3>Manage</h3>
+                    <p>
+                        Discover a centralized experience for
+                        restaurant orders and customer activity.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="dm-cta">
+
+        <div class="dm-container">
+
+            <span class="dm-eyebrow">READY FOR THE NEXT STEP?</span>
+
+            <h2>
+                Your restaurant deserves
+                <span>smarter solutions.</span>
+            </h2>
+
+            <p>
+                Discover our monthly plans and find the right
+                AI agent for your restaurant.
+            </p>
+
+            <a href="pricing-contact.html" class="dm-btn">
+                Explore pricing →
+            </a>
+
+            <a href="services.html" class="dm-btn dm-outline">
+                View services
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Sofra · AI Service Hub · RHU, COSC 333
+</footer>
+
 </body>
 </html>
