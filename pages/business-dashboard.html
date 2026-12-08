@@ -39,6 +39,9 @@
             <button data-panel="activity" aria-pressed="false">
                 ▤ &nbsp; Orders &amp; Requests
             </button>
+            <button data-panel="payments" aria-pressed="false">
+             $ &nbsp; Payment History
+            </button>
 
         </div>
 
@@ -47,7 +50,7 @@
         <a href="../index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="demo.html">Live Demo</a>
-        <a href="pricing-contact.html#contact">Pricing &amp; Contact</a>
+        <a href="pricing-contact.html">Pricing &amp; Contact</a>
 
         <button id="logout" class="bd-logout">
             Log out
@@ -71,14 +74,14 @@
 
         <p id="subscribe-next" class="card" hidden>
             Ready to subscribe?
-            <a href="pricing-contact.html#contact">Contact our team</a>
-            to request a service.
+            <a href="pricing-contact.html#plans">Choose a plan</a>
+            to activate a service.
         </p>
 
         <div id="empty-services" class="bd-empty" hidden>
             <h3>No active services</h3>
             <p>Subscribe to an AI agent to unlock your workspace.</p>
-            <a href="pricing-contact.html#contact" class="btn">
+            <a href="pricing-contact.html#plans" class="btn">
                 Explore plans
             </a>
         </div>
@@ -165,20 +168,27 @@
 
                     <table>
 
+                        
                         <thead>
-                            <tr>
-                                <th>Service</th>
-                                <th>Monthly price</th>
-                                <th>Expiry date</th>
-                                <th>Status</th>
+                         <tr>
+                             <th>Service</th>
+                            <th>Monthly price</th>
+                            <th>Expiry date</th>
+                            <th>Status</th>
+                            <th>Action</th>
                             </tr>
-                        </thead>
+                         </thead>
 
                         <tbody id="subscription-body"></tbody>
 
                     </table>
 
                 </div>
+                 <div class="subscription-footer">
+                      <a href="pricing-contact.html#plans" class="btn">
+                       Explore more AI agents →
+                       </a>
+                    </div>
 
             </article>
 
@@ -260,8 +270,81 @@
 
         </section>
 
+<section id="payments" class="panel" hidden>
+
+    <h2>Payment History</h2>
+
+    <p class="bd-description">
+        View your transactions and manage your billing.
+    </p>
+
+    <div class="bd-metrics">
+
+        <article class="card">
+            <p>Total paid</p>
+            <strong id="payment-total">$0.00</strong>
+            <small>Completed demo payments</small>
+        </article>
+
+        <article class="card">
+            <p>Pending payments</p>
+            <strong id="payment-pending">$0.00</strong>
+            <small>Awaiting confirmation</small>
+        </article>
+
+        <article class="card">
+            <p>Transactions</p>
+            <strong id="payment-count">0</strong>
+            <small>Total billing records</small>
+        </article>
+
+    </div>
+
+    <article class="card">
+
+        <h3>Transaction history</h3>
+
+        <div class="bd-table">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Method</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="payment-body"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="payment-footer">
+
+            <p>
+                All payments are part of the Sofra
+                demonstration system.
+            </p>
+
+            <a href="pricing-contact.html#plans" class="btn">
+                Explore plans
+            </a>
+
+        </div>
+
+    </article>
+
+</section>
+
         <footer class="bd-footer">
             © 2026 Sofra. All rights reserved.
+
         </footer>
 
     </main>

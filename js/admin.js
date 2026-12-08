@@ -164,13 +164,20 @@ function subscriptionActions(sub, compact) {
 
     if (!sub.paid) {
         buttons.push(actionButton("Mark paid", function() {
-            updateSubscription(sub.id, function(item) {
-                item.paid = true;
-            });
+          updateSubscription(sub.id, function(item) {
+             item.paid = true;
+             item.start = daysFromNow(0);
+             item.end = daysFromNow(30);
+              });
         }));
     }
 
-    if (!compact || sub.paid) {
+    const newer = getSubscriptions().find(function(item) {
+        return !same(item.id, sub.id) && same(item.accountId, sub.accountId) &&
+            item.service === sub.service && (!item.paid || daysLeft(item) >= 0);
+    });
+
+    if (sub.paid && !newer) {
         buttons.push(actionButton("Renew +30d", function() {
             updateSubscription(sub.id, function(item) {
                 const base = daysLeft(item) < 0

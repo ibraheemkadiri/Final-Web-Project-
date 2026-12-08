@@ -155,21 +155,24 @@ function loadPlans() {
     return true;
 }
 
+
 function selectService(service) {
-    serviceSelect.value = service;
+    const user = getCurrentUser();
 
-    updateSelectedPlan();
+    if (!user) {
+        sessionStorage.setItem("checkoutService", service);
+        location.href = "login.html";
+        return;
+    }
 
-    contactStatus.hidden = true;
+    if (user.role !== "business") {
+        alert("Please sign in with a business account.");
+        return;
+    }
 
-    document.getElementById("contact").scrollIntoView({
-        behavior: "smooth"
-    });
-
-    contactForm.elements["name"].focus({
-        preventScroll: true
-    });
+    openCheckout(service);
 }
+
 
 function validPhone(phone) {
     let digits = 0;
@@ -327,6 +330,266 @@ function setupPricingEvents() {
     });
 }
 
+let checkoutServices = [];
+
+function addCheckoutLine(container, label, value) {
+    const row = document.createElement("div");
+    row.className = "checkout-line";
+
+    const name = document.createElement("span");
+    name.textContent = label;
+
+    const amount = document.createElement("strong");
+    amount.textContent = value;
+
+    row.appendChild(name);
+    row.appendChild(amount);
+    container.appendChild(row);
+}
+
+function hasExistingSubscription(accountId, service) {
+    return getSubscriptions().find(function(sub) {
+        return String(sub.accountId) === String(accountId) &&
+            sub.service === service &&
+            (!sub.paid || daysLeft(sub) >= 0);
+    });
+}
+
+function openCheckout(service) {
+    const user = getCurrentUser();
+
+    if (!user || user.role !== "business") {
+        return;
+    }
+
+    const plans = getPlans();
+
+    let requested = [];
+
+    if (service === "both") {
+        requested = ["waiter", "callcenter"];
+    } else if (service === "waiter" || service === "callcenter") {
+        requested = [service];
+    } else {
+        return;
+    }
+
+    checkoutServices = requested.filter(function(item) {
+        return !hasExistingSubscription(user.id, item);
+    });
+
+    const section = document.getElementById("checkout");
+    const items = document.getElementById("checkout-items");
+    const status = document.getElementById("checkout-status");
+    const button = document.getElementById("checkout-submit");
+
+    section.hidden = false;
+
+    document.getElementById("checkout-form").hidden = false;
+    document.getElementById("payment-receipt").hidden = true;
+
+    document.getElementById("checkout-business").textContent =
+        user.name + " · " + user.email;
+
+    items.innerHTML = "";
+    status.textContent = "";
+
+    let total = 0;
+
+    checkoutServices.forEach(function(item) {
+        const plan = plans[item];
+
+        total += Number(plan.price);
+
+        addCheckoutLine(
+            items,
+            plan.name,
+            "$" + Number(plan.price).toFixed(2)
+        );
+    });
+
+    document.getElementById("checkout-total").textContent =
+        "$" + total.toFixed(2);
+
+    button.disabled = checkoutServices.length === 0;
+
+    if (checkoutServices.length === 0) {
+        status.textContent =
+            "You already have an active or pending subscription.";
+    } else if (checkoutServices.length < requested.length) {
+        status.textContent =
+            "Existing subscriptions have been excluded.";
+    }
+
+    section.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function updatePaymentMethod() {
+    const form = document.getElementById("checkout-form");
+    const method = form.elements["payment"].value;
+    const card = method === "card";
+
+    document.getElementById("payment-details").hidden = !card;
+    document.getElementById("cash-details").hidden = card;
+
+    document.getElementById("checkout-submit").textContent =
+        card ? "Simulate Payment" : "Confirm Subscription Request";
+
+    document.getElementById("checkout-status").textContent = "";
+}
+
+function submitCheckout(event) {
+    event.preventDefault();
+
+    const user = getCurrentUser();
+    const status = document.getElementById("checkout-status");
+
+    if (!user || user.role !== "business") {
+        location.href = "login.html";
+        return;
+    }
+
+    if (checkoutServices.length === 0) {
+        return;
+    }
+
+    const method = event.currentTarget.elements["payment"].value;
+
+    if (method === "card" &&
+        document.getElementById("demo-result").value === "failed") {
+        status.textContent =
+            "Payment declined. Please try again.";
+        return;
+    }
+
+    for (let i = 0; i < checkoutServices.length; i++) {
+        if (hasExistingSubscription(user.id, checkoutServices[i])) {
+            status.textContent =
+                "A subscription already exists. Please reload.";
+            return;
+        }
+    }
+
+    const plans = getPlans();
+    const subscriptions = getSubscriptions();
+    const transactionId = "SFR-" + Date.now();
+    const paid = method === "card";
+
+    let total = 0;
+
+    checkoutServices.forEach(function(service, index) {
+        const price = Number(plans[service].price);
+
+        subscriptions.push({
+            id: transactionId + "-" + index,
+            transactionId: transactionId,
+            accountId: user.id,
+            service: service,
+            price: price,
+            method: method,
+            paid: paid,
+            start: daysFromNow(0),
+            end: daysFromNow(30),
+            createdAt: new Date().toISOString()
+        });
+
+        total += price;
+    });
+
+    saveSubscriptions(subscriptions);
+    syncServices();
+
+    showPaymentReceipt(transactionId, total, method, paid);
+
+    checkoutServices = [];
+}
+
+function showPaymentReceipt(transactionId, total, method, paid) {
+    const receipt = document.getElementById("payment-receipt");
+    const details = document.getElementById("receipt-details");
+
+    document.getElementById("checkout-form").hidden = true;
+
+    document.getElementById("receipt-title").textContent =
+        paid ? "Demo Payment Successful!" : "Subscription Request Received!";
+
+    details.innerHTML = "";
+
+    addCheckoutLine(details, "Transaction ID", transactionId);
+
+    checkoutServices.forEach(function(service) {
+        addCheckoutLine(
+            details,
+            getPlans()[service].name,
+            "$" + Number(getPlans()[service].price).toFixed(2)
+        );
+    });
+
+    addCheckoutLine(details, "Total", "$" + total.toFixed(2));
+
+    addCheckoutLine(
+        details,
+        "Payment method",
+        method === "card" ? "Demo Card" : "Cash"
+    );
+
+    addCheckoutLine(
+        details,
+        "Status",
+        paid ? "Paid - Demo" : "Pending payment"
+    );
+
+    addCheckoutLine(details, "Date", daysFromNow(0));
+
+    addCheckoutLine(
+        details,
+        "Expiration",
+        paid ? daysFromNow(30) : "After payment confirmation"
+    );
+
+    receipt.hidden = false;
+}
+
+function setupCheckout() {
+    const form = document.getElementById("checkout-form");
+
+    form.addEventListener("submit", submitCheckout);
+
+    form.querySelectorAll('input[name="payment"]')
+        .forEach(function(input) {
+            input.addEventListener("change", updatePaymentMethod);
+        });
+
+    const params = new URLSearchParams(location.search);
+
+    const requested = params.get("service");
+
+    const pending = sessionStorage.getItem("checkoutService");
+
+    const service = requested || pending;
+
+    const user = getCurrentUser();
+
+    if (service === "waiter" ||
+        service === "callcenter" ||
+        service === "both") {
+
+        if (!user) {
+            sessionStorage.setItem("checkoutService", service);
+            location.href = "login.html";
+            return;
+        }
+
+        if (user.role === "business") {
+            sessionStorage.removeItem("checkoutService");
+            openCheckout(service);
+        }
+    }
+}
+
+
 async function startPricing() {
     setPricingButtons(true);
     submitButton.disabled = true;
@@ -334,13 +597,17 @@ async function startPricing() {
     try {
         await initializeData();
 
-        loadPlans();
+        if (!loadPlans()) {
+            return;
+        }
         fillBusinessInformation();
         setupPricingEvents();
+        setupCheckout();
 
         submitButton.disabled = false;
 
     } catch (error) {
+        console.error(error);
         showPricingError();
 
         showStatus(

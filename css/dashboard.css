@@ -357,3 +357,133 @@
         margin: 12px 0 0;
     }
 }
+
+#payments .bd-table {
+    margin-top: 20px;
+}
+
+#payments table {
+    min-width: 680px;
+}
+
+#payments td {
+    white-space: nowrap;
+}
+
+.payment-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.payment-status.paid {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.payment-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.payment-status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.payment-status.admin-assigned {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.payment-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.payment-footer p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.payment-footer a {
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .payment-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.subscription-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.subscription-status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.subscription-status.expiring-soon {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.subscription-status.expired {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.subscription-status.pending-payment {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.subscription-status.not-subscribed {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.subscription-action {
+    display: inline-block;
+    background: #14213d;
+    color: #f4ede0;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.subscription-action:hover {
+    background: #ff6b58;
+    color: #14213d;
+}
+
+.subscription-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.subscription-footer a {
+    text-decoration: none;
+}
+
+#subscription-body td {
+    white-space: nowrap;
+}

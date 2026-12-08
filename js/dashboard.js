@@ -20,6 +20,7 @@ async function startDashboard() {
         }
 
     } catch (error) {
+        console.error(error);
         document.body.hidden = false;
 
         document.getElementById("business-name").textContent =
@@ -78,6 +79,7 @@ function showDashboard(account) {
         "$" + total.toFixed(2);
 
     renderSubscriptions(subscriptions);
+    renderPaymentHistory(account.id);
 
     const params = new URLSearchParams(location.search);
 
@@ -124,48 +126,56 @@ function showPanel(name) {
         });
 }
 
+
 function renderSubscriptions(subscriptions) {
     const body = document.getElementById("subscription-body");
     const plans = getPlans();
-
     body.innerHTML = "";
 
-    if (subscriptions.length === 0) {
+    Object.keys(plans).forEach(function(service) {
+        const records = subscriptions.filter(function(sub) {
+            return sub.service === service;
+        });
+        records.sort(function(a, b) {
+            return new Date(b.end) - new Date(a.end);
+        });
+        const active = records.find(function(sub) {
+            return sub.paid && daysLeft(sub) >= 0;
+        });
+        const pending = records.find(function(sub) {
+            return !sub.paid;
+        });
+        const sub = active || pending || records[0];
         const row = document.createElement("tr");
-        const cell = document.createElement("td");
-
-        cell.colSpan = 4;
-        cell.textContent = "No subscriptions yet.";
-
-        row.appendChild(cell);
-        body.appendChild(row);
-
-        return;
-    }
-
-    subscriptions.forEach(function(sub) {
-        const row = document.createElement("tr");
-
-        const values = [
-            plans[sub.service]
-                ? plans[sub.service].name
-                : sub.service,
-
-            "$" + Number(sub.price).toFixed(2),
-
-            sub.end,
-
-            subscriptionStatus(sub)
-        ];
-
+        const values = [plans[service].name,
+            "$" + Number(plans[service].price).toFixed(2),
+            sub && sub.paid ? sub.end : "—"];
         values.forEach(function(value) {
             const cell = document.createElement("td");
-
             cell.textContent = value;
-
             row.appendChild(cell);
         });
-
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
+        const label = sub ? subscriptionStatus(sub) : "Not subscribed";
+        status.textContent = label;
+        status.className = "subscription-status " + label.toLowerCase().split(" ").join("-");
+        statusCell.appendChild(status);
+        row.appendChild(statusCell);
+        const action = document.createElement("td");
+        if (!sub || (sub.paid && daysLeft(sub) < 0)) {
+            const link = document.createElement("a");
+            link.className = "subscription-action";
+            link.href = "pricing-contact.html?service=" + service + "#checkout";
+            link.textContent = sub ? "Renew" : "Subscribe";
+            action.appendChild(link);
+        } else if (!sub.paid) {
+            action.textContent = "Awaiting payment";
+        } else {
+            const days = daysLeft(sub);
+            action.textContent = days === 0 ? "Expires today" : days + " days remaining";
+        }
+        row.appendChild(action);
         body.appendChild(row);
     });
 }
@@ -394,12 +404,110 @@ window.addEventListener("storage", function(event) {
         "subscriptions",
         "plans",
         "orders",
-        "requests"
+        "requests",
+        "payments"
     ];
 
     if (keys.includes(event.key) || event.key === null) {
         location.reload();
     }
 });
+
+function paymentMethodName(method) {
+    if (method === "card") {
+        return "Demo Card";
+    }
+
+    if (method === "cash") {
+        return "Cash";
+    }
+
+    if (method === "transfer") {
+        return "Bank Transfer";
+    }
+
+    if (method === "admin") {
+        return "Admin";
+    }
+
+    return method || "Unknown";
+}
+
+function renderPaymentHistory(accountId) {
+    const payments = getPaymentHistory(accountId);
+
+    const body = document.getElementById("payment-body");
+
+    let totalPaid = 0;
+    let totalPending = 0;
+
+    body.innerHTML = "";
+
+    payments.sort(function(a, b) {
+        return new Date(b.date) - new Date(a.date);
+    });
+
+    payments.forEach(function(payment) {
+        if (payment.status === "Paid") {
+            totalPaid += payment.amount;
+        }
+
+        if (payment.status === "Pending") {
+            totalPending += payment.amount;
+        }
+
+        const row = document.createElement("tr");
+
+        const values = [
+            payment.id,
+            payment.serviceName,
+            payment.date,
+            paymentMethodName(payment.method),
+            "$" + payment.amount.toFixed(2)
+        ];
+
+        values.forEach(function(value) {
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+        });
+
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
+
+        status.className = "payment-status " +
+            payment.status.toLowerCase().split(" ").join("-");
+
+        status.textContent = payment.status;
+
+        statusCell.appendChild(status);
+        row.appendChild(statusCell);
+
+        body.appendChild(row);
+    });
+
+    if (payments.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+        cell.textContent = "No transactions yet.";
+
+        row.appendChild(cell);
+        body.appendChild(row);
+    }
+
+    document.getElementById("payment-total").textContent =
+        "$" + totalPaid.toFixed(2);
+
+    document.getElementById("payment-pending").textContent =
+        "$" + totalPending.toFixed(2);
+
+    document.getElementById("payment-count").textContent =
+        payments.length;
+}
+
 
 startDashboard();

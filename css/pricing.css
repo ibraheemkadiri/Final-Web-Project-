@@ -1065,3 +1065,144 @@
     }
 
 }
+
+
+#checkout {
+    padding: 80px 20px;
+    background: #f4ede0;
+    scroll-margin-top: 100px;
+}
+
+#checkout [hidden],
+#checkout[hidden] {
+    display: none;
+}
+
+.checkout-card {
+    max-width: 560px;
+    margin: 30px auto 0;
+    padding: 32px;
+    background: white;
+    color: #14213d;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px #14213d12;
+}
+
+#checkout-form,
+#payment-receipt {
+    display: grid;
+    gap: 18px;
+}
+
+.checkout-card h3 {
+    font-size: 23px;
+    margin: 0;
+}
+
+.checkout-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.checkout-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f4ede0;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.checkout-total strong {
+    font-size: 30px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #dce0e6;
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+}
+
+.payment-option input {
+    accent-color: #14213d;
+}
+
+.demo-credit-card {
+    background: linear-gradient(135deg, #14213d, #30466d);
+    color: #f4ede0;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+
+.demo-credit-card strong {
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.demo-credit-card p {
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin: 25px 0;
+}
+
+.demo-credit-card span {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#demo-result {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #dce0e6;
+    border-radius: 8px;
+    background: #f8f9fb;
+    color: #14213d;
+}
+
+.checkout-note,
+#cash-details {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #68748a;
+    margin-top: 12px;
+}
+
+#checkout-status {
+    font-size: 14px;
+    color: #b42318;
+}
+
+#receipt-title {
+    color: #14213d;
+}
+
+#checkout-business {
+    color: #68748a;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    #checkout {
+        padding: 45px 12px;
+    }
+
+    .checkout-card {
+        padding: 20px;
+    }
+
+    .demo-credit-card p {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+}

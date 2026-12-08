@@ -211,3 +211,58 @@
         width: 100%;
     }
 }
+
+.auth-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    margin-bottom: 28px;
+    background: #F4EDE0;
+    border-radius: 10px;
+}
+
+.login-form-section .auth-tabs button {
+    flex: 1;
+    width: auto;
+    padding: 12px 8px;
+    background: transparent;
+    color: #68748A;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.login-form-section .auth-tabs button.auth-active {
+    background: #14213D;
+    color: #F4EDE0;
+}
+
+.login-form-section .auth-tabs button:not(.auth-active):hover {
+    background: #e8dfd0;
+}
+
+.login-form-section [hidden] {
+    display: none;
+}
+
+.login-form-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#auth-description {
+    margin-top: 10px;
+}
+
+#auth-switch:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .login-form-section h2 {
+        font-size: 30px;
+    }
+
+    .login-form-section .auth-tabs button {
+        font-size: 12px;
+    }
+}

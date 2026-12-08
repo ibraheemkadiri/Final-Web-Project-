@@ -49,6 +49,7 @@ async function updateNavigation() {
 
         sessionStorage.removeItem("currentUser");
         sessionStorage.removeItem("returnTo");
+        sessionStorage.removeItem("checkoutService");
 
         location.replace(loginPath);
     });

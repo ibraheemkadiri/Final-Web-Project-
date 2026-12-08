@@ -340,11 +340,12 @@
 
                         <h3>Set up your account</h3>
 
-                        <p>
-                            Contact our team to create your restaurant
-                            account and activate your subscription.
-                        </p>
-                    </article>
+                     <p>
+                       Create your business account or sign in,
+                         choose your payment method and complete
+                           your subscription.
+                       </p>
+                     </article>
 
                     <article class="pc-step">
                         <span class="pc-step-number">03</span>
@@ -396,12 +397,12 @@
                             How do I subscribe to an AI agent?
                         </summary>
 
-                        <p>
-                            Choose your preferred agent and complete
-                            the inquiry form. The Sofra administrator
-                            creates your restaurant account and
-                            activates your subscription.
-                        </p>
+                       <p>
+                          Choose your preferred AI agent, create an account
+                          or sign in, and complete the checkout process.
+                          Your service becomes available after payment
+                          confirmation.
+                      </p>
                     </details>
 
                     <details>
@@ -470,6 +471,110 @@
 
         </section>
 
+
+<section id="checkout" hidden>
+
+    <div class="pc-container">
+
+        <div class="pc-section-heading">
+            <span class="pc-eyebrow">SUBSCRIPTION</span>
+            <h2>Complete your subscription.</h2>
+            <p>Review your plan and choose your payment method.</p>
+        </div>
+
+        <div class="checkout-card">
+
+            <form id="checkout-form">
+
+                <h3>Order summary</h3>
+
+                <p id="checkout-business"></p>
+
+                <div id="checkout-items"></div>
+
+                <div class="checkout-line">
+                    <span>Subscription duration</span>
+                    <strong>30 days</strong>
+                </div>
+
+                <div class="checkout-total">
+                    <span>Total</span>
+                    <strong id="checkout-total">$0.00</strong>
+                </div>
+
+                <h3>Payment method</h3>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment"
+                        value="card" checked>
+                    <span>Demo Card Payment</span>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment"
+                        value="cash">
+                    <span>Cash Payment</span>
+                </label>
+
+                <div id="payment-details">
+                    <div class="demo-credit-card">
+                        <strong>SOFRA</strong>
+                        <p>4242 4242 4242 4242</p>
+                        <span>DEMO CARD</span>
+                    </div>
+
+                    <label for="demo-result">
+                        Simulated payment result
+                    </label>
+
+                    <select id="demo-result">
+                        <option value="success">
+                            Successful payment
+                        </option>
+                        <option value="failed">
+                            Declined payment
+                        </option>
+                    </select>
+
+                    <p class="checkout-note">
+                        This is a simulation. No real money
+                        or card information is required.
+                    </p>
+                </div>
+
+                <p id="cash-details" hidden>
+                    Your subscription will remain pending
+                    until the administrator confirms payment.
+                </p>
+
+                <button type="submit"
+                    class="pc-btn pc-full"
+                    id="checkout-submit">
+                    Simulate Payment
+                </button>
+
+                <p id="checkout-status" role="status"></p>
+
+            </form>
+
+            <div id="payment-receipt" hidden>
+
+                <h3 id="receipt-title"></h3>
+
+                <div id="receipt-details"></div>
+
+                <a href="business-dashboard.html"
+                    class="pc-btn pc-full">
+                    Go to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
         <!-- CONTACT SECTION -->
 
@@ -670,7 +775,7 @@
         <div class="sf-column">
             <h4>Get Started</h4>
             <a href="login.html">My Account</a>
-            <a href="pricing-contact.html">Contact Us</a>
+            <a href="pricing-contact.html#contact">Contact Us</a>
             <a href="demo.html">Try a Demo</a>
         </div>
 

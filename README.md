@@ -13,8 +13,10 @@ Sofra is a frontend platform that demonstrates AI-powered customer service solut
 - Interactive service demonstrations
 - Business dashboard
 - Super admin dashboard
-- Demo login and logout
-- Subscription management
+- Demo login, self-registration and logout
+- Subscription management and self-service renewal after expiry
+- Simulated card checkout and cash approval
+- Payment history
 - Dynamic pricing
 - Custom restaurant menus
 - Custom knowledge base
@@ -71,7 +73,7 @@ Service availability depends on the subscription status.
 
 Initial data is loaded from JSON files using the Fetch API.
 
-LocalStorage stores accounts, subscriptions, plans, menus, orders, requests and inquiries.
+LocalStorage stores accounts, subscriptions, plans, payments, menus, orders, requests and inquiries.
 
 SessionStorage manages the current login session.
 
@@ -79,7 +81,7 @@ SessionStorage manages the current login session.
 
 Sofra is a frontend demonstration.
 
-AI conversations are simulated using JavaScript.
+AI conversations and card payments are simulated using JavaScript. No real money is collected.
 
 Authentication and data storage are client-side only.
 

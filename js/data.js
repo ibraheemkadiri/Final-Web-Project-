@@ -79,7 +79,7 @@ function saveInquiries(inquiries) {
 
 function addDays(dateString, days) {
     const date = new Date(dateString);
-    date.setDate(date.getDate() + days);
+    date.setUTCDate(date.getUTCDate() + days);
 
     return date.toISOString().slice(0, 10);
 }
@@ -153,12 +153,22 @@ function getSubscriptions() {
     return JSON.parse(saved);
 }
 
+
 function saveSubscriptions(subscriptions) {
+    const previous = JSON.parse(
+        localStorage.getItem("subscriptions")
+    ) || [];
+
+    syncPaymentHistory(previous, false);
+
     localStorage.setItem(
         "subscriptions",
         JSON.stringify(subscriptions)
     );
+
+    syncPaymentHistory(subscriptions, true);
 }
+
 
 function subscriptionStatus(sub) {
     if (!sub.paid) {
@@ -298,6 +308,90 @@ function requireLogin(role) {
 function logoutUser() {
     sessionStorage.removeItem("currentUser");
     sessionStorage.removeItem("returnTo");
+    sessionStorage.removeItem("checkoutService");
 
     location.replace("login.html");
+}
+
+function getPayments() {
+    return JSON.parse(
+        localStorage.getItem("payments")
+    ) || [];
+}
+
+function savePayments(payments) {
+    localStorage.setItem(
+        "payments",
+        JSON.stringify(payments)
+    );
+}
+
+function syncPaymentHistory(subscriptions, checkRemoved) {
+    const payments = getPayments();
+    const plans = getPlans();
+
+    subscriptions.forEach(function(sub) {
+        const existing = payments.find(function(payment) {
+            return String(payment.subscriptionId) ===
+                String(sub.id) &&
+                String(payment.accountId) ===
+                String(sub.accountId);
+        });
+
+        const status = sub.method === "admin"
+            ? "Admin assigned"
+            : sub.paid ? "Paid" : "Pending";
+
+        if (existing) {
+            if (existing.status === "Pending" && sub.paid) {
+                existing.status = status;
+                existing.date = daysFromNow(0);
+            }
+        } else {
+            payments.push({
+                id: sub.transactionId || "SFR-" + sub.id,
+                subscriptionId: sub.id,
+                accountId: sub.accountId,
+                service: sub.service,
+                serviceName: plans[sub.service]
+                    ? plans[sub.service].name
+                    : sub.service,
+                amount: Number(sub.price),
+                method: sub.method,
+                date: sub.createdAt
+                    ? sub.createdAt.slice(0, 10)
+                    : sub.start,
+                status: status
+            });
+        }
+    });
+
+    if (checkRemoved) {
+        payments.forEach(function(payment) {
+            const subscription = subscriptions.find(
+                function(sub) {
+                    return String(sub.id) ===
+                        String(payment.subscriptionId) &&
+                        String(sub.accountId) ===
+                        String(payment.accountId);
+                }
+            );
+
+            if (!subscription &&
+                payment.status === "Pending") {
+                payment.status = "Cancelled";
+            }
+        });
+    }
+
+    savePayments(payments);
+}
+
+function getPaymentHistory(accountId) {
+    syncPaymentHistory(getSubscriptions(), true);
+
+    return getPayments().filter(function(payment) {
+        return String(payment.accountId) ===
+            String(accountId);
+    });
 }

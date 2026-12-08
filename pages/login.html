@@ -69,56 +69,98 @@
 
             </section>
 
-            <section class="login-form-section">
+           
+<section class="login-form-section">
 
-                <span class="login-label">ACCOUNT ACCESS</span>
+    <span class="login-label">ACCOUNT ACCESS</span>
 
-                <h2>Welcome back.</h2>
+    <div class="auth-tabs">
+        <button type="button" id="login-tab" class="auth-active">
+            Login
+        </button>
 
-                <p>Enter your account details to continue.</p>
+        <button type="button" id="signup-tab">
+            Create Account
+        </button>
+    </div>
 
-                <form id="login-form">
+    <h2 id="auth-title">Welcome back.</h2>
 
-                    <label for="email">Email address</label>
+    <p id="auth-description">
+        Enter your account details to continue.
+    </p>
 
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="you@restaurant.com"
-                        autocomplete="username"
-                        required
-                    >
+    <form id="login-form">
 
-                    <label for="password">Password</label>
+        <div id="business-field" hidden>
+            <label for="business-name">Business name</label>
 
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required
-                    >
+            <input
+                type="text"
+                id="business-name"
+                placeholder="Your restaurant name"
+                required
+                disabled
+            >
+        </div>
 
-                    <p id="error" role="alert"></p>
+        <label for="email">Email address</label>
 
-                    <button type="submit">
-                        Sign in to your workspace →
-                    </button>
+        <input
+            type="email"
+            id="email"
+            placeholder="you@restaurant.com"
+            autocomplete="username"
+            required
+        >
 
-                </form>
+        <label for="password">Password</label>
 
-                <div class="login-contact">
-                    <p>Don't have an account?</p>
-                    <a href="pricing-contact.html">
-                        Contact our team →
-                    </a>
-                </div>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+        >
 
-                <a class="login-back" href="../index.html">
-                    ← Back to website
-                </a>
+        <div id="confirm-field" hidden>
+            <label for="confirm-password">
+                Confirm password
+            </label>
 
-            </section>
+            <input
+                type="password"
+                id="confirm-password"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                required
+                disabled
+            >
+        </div>
+
+        <p id="error" role="alert"></p>
+
+        <button type="submit" id="auth-submit">
+            Sign in to your workspace →
+        </button>
+
+    </form>
+
+    <div class="login-contact">
+        <p id="auth-question">Don't have an account?</p>
+
+        <a href="#" id="auth-switch">
+            Create an account →
+        </a>
+    </div>
+
+    <a class="login-back" href="../index.html">
+        ← Back to website
+    </a>
+
+ </section>
+
 
         </div>
 
