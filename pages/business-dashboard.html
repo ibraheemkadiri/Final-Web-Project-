@@ -1,53 +1,270 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business dashboard | AI Service Hub</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/bilal.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sofra | Business Dashboard</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/bilal.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <script defer src="../js/data.js"></script>
+    <script defer src="../js/dashboard.js"></script>
 </head>
-<body hidden>
-  <nav><a class="brand" href="../index.html">AI Service Hub</a><div class="links"><a href="services.html">Services</a><a href="demo.html">Demo</a><a href="pricing-contact.html">Pricing &amp; Contact</a><button id="logout">Log out</button></div></nav>
-  <main>
-    <header><p>Business dashboard</p><h1 id="business-name"></h1></header>
-    <p id="subscribe-next" class="card" hidden>Ready to subscribe? <a href="pricing-contact.html">Continue to Pricing &amp; Contact</a> to request your service.</p>
-    <div class="tabs" aria-label="Dashboard sections">
-      <button data-panel="overview" aria-pressed="true">Overview</button>
-      <button data-panel="settings" aria-pressed="false">Agent Settings &amp; Knowledge Base</button>
-      <button data-panel="activity" aria-pressed="false">Orders &amp; Conversations</button>
-    </div>
-    <section id="overview" class="panel">
-      <h2>Your subscriptions</h2>
-      <div class="grid">
-        <article class="card" data-service="waiter"><h3>AI Waiter</h3><p>Sample usage · 42 orders this month</p></article>
-        <article class="card" data-service="callcenter"><h3>AI Call Center</h3><p>Sample usage · 28 calls this month</p></article>
-      </div>
-      <div class="card"><h3>Monthly subscription cost</h3><p id="cost"></p>
-        <a href="pricing-contact.html">View pricing &amp; contact the team</a></div>
-    </section>
-    <section id="settings" class="panel" hidden>
-      <form id="menu-form" class="card" data-service="waiter">
-        <h2>Waiter menu</h2><p>Add a name and price in USD for each item.</p>
-        <div id="menu"></div>
-        <button type="button" id="add-item">Add item</button> <button class="btn">Save menu</button>
-      </form>
-      <form id="faq-form" class="card" data-service="callcenter">
-        <h2>Call center knowledge base</h2><label for="faqs">Frequently asked questions and answers</label>
-        <textarea id="faqs" rows="6"></textarea><button class="btn">Save FAQs</button>
-      </form>
-      <p id="feedback" role="status"></p>
-    </section>
-    <section id="activity" class="panel" hidden>
-      <div class="card" data-service="waiter"><h2>Orders</h2><ul id="orders"></ul></div>
-      <div class="card" data-service="callcenter"><h2>Requests</h2><ul id="requests"></ul></div>
-      <div class="card" data-service="waiter"><h3>Sample waiter conversation</h3><p>Guest: One lemonade, please.</p><p>Waiter: One lemonade coming up!</p></div>
-      <div class="card" data-service="callcenter"><h3>Sample call conversation</h3><p>Caller: Can I book a visit?</p><p>Agent: What day would you prefer?</p></div>
-    </section>
-    <p id="empty-services" hidden>No active services. <a href="pricing-contact.html">Contact the team</a> to subscribe.</p>
-  </main>
-  <footer>© 2026 AI Service Hub</footer>
-  <script src="../js/data.js"></script>
-  <script src="../js/dashboard.js"></script>
+
+<body class="business-dashboard" hidden>
+
+    <aside class="bd-sidebar">
+
+        <a class="bd-logo" href="../index.html">
+            Sofra<span>.</span>
+            <small>BUSINESS WORKSPACE</small>
+        </a>
+
+        <p class="bd-label">WORKSPACE</p>
+
+        <div class="bd-navigation">
+
+            <button data-panel="overview" aria-pressed="true">
+                ◫ &nbsp; Overview
+            </button>
+
+            <button data-panel="settings" aria-pressed="false">
+                ⚙ &nbsp; Agent Settings
+            </button>
+
+            <button data-panel="activity" aria-pressed="false">
+                ▤ &nbsp; Orders &amp; Requests
+            </button>
+
+        </div>
+
+        <p class="bd-label">PLATFORM</p>
+
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="pricing-contact.html#contact">Pricing &amp; Contact</a>
+
+        <button id="logout" class="bd-logout">
+            Log out
+        </button>
+
+    </aside>
+
+    <main class="bd-main">
+
+        <header class="bd-header">
+
+            <div>
+                <p>BUSINESS WORKSPACE</p>
+                <h1>Welcome, <span id="business-name"></span></h1>
+                <p>Manage your AI agents and restaurant operations.</p>
+            </div>
+
+            <span class="bd-session">Business account</span>
+
+        </header>
+
+        <p id="subscribe-next" class="card" hidden>
+            Ready to subscribe?
+            <a href="pricing-contact.html#contact">Contact our team</a>
+            to request a service.
+        </p>
+
+        <div id="empty-services" class="bd-empty" hidden>
+            <h3>No active services</h3>
+            <p>Subscribe to an AI agent to unlock your workspace.</p>
+            <a href="pricing-contact.html#contact" class="btn">
+                Explore plans
+            </a>
+        </div>
+
+        <section id="overview" class="panel">
+
+            <h2>Business overview</h2>
+
+            <div class="bd-metrics">
+
+                <article class="card">
+                    <p>Active agents</p>
+                    <strong id="agent-count">0</strong>
+                    <small>Available AI services</small>
+                </article>
+
+                <article class="card">
+                    <p>Total orders</p>
+                    <strong id="order-count">0</strong>
+                    <small>Recorded orders</small>
+                </article>
+
+                <article class="card">
+                    <p>Customer requests</p>
+                    <strong id="request-count">0</strong>
+                    <small>Recorded requests</small>
+                </article>
+
+                <article class="card">
+                    <p>Monthly subscription</p>
+                    <strong id="cost">$0.00</strong>
+                    <small>Active subscription cost</small>
+                </article>
+
+            </div>
+
+            <h2>Your AI agents</h2>
+
+            <div class="bd-grid">
+
+                <article class="card bd-agent" data-service="waiter">
+
+                    <span class="bd-active">Active</span>
+
+                    <h3>AI Waiter</h3>
+
+                    <p>
+                        Manage your digital menu and customer orders.
+                    </p>
+
+                    <button class="btn" data-panel="settings">
+                        Manage agent
+                    </button>
+
+                    <a href="ai-waiter.html">Explore service</a>
+
+                </article>
+
+                <article class="card bd-agent" data-service="callcenter">
+
+                    <span class="bd-active">Active</span>
+
+                    <h3>AI Call Center</h3>
+
+                    <p>
+                        Manage customer questions and your agent knowledge base.
+                    </p>
+
+                    <button class="btn" data-panel="settings">
+                        Manage agent
+                    </button>
+
+                    <a href="ai-call-center.html">Explore service</a>
+
+                </article>
+
+            </div>
+
+            <article class="card">
+
+                <h3>Subscription details</h3>
+
+                <div class="bd-table">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Monthly price</th>
+                                <th>Expiry date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="subscription-body"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <section id="settings" class="panel" hidden>
+
+            <h2>Agent settings</h2>
+
+            <p class="bd-description">
+                Customize the information stored for your AI agents.
+            </p>
+
+            <form id="menu-form" class="card" data-service="waiter">
+
+                <h3>Restaurant menu</h3>
+
+                <p>Add your menu items and their prices in USD.</p>
+
+                <div id="menu"></div>
+
+                <div class="bd-actions">
+
+                    <button type="button" id="add-item">
+                        + Add item
+                    </button>
+
+                    <button type="submit" class="btn">
+                        Save menu
+                    </button>
+
+                </div>
+
+            </form>
+
+            <form id="faq-form" class="card" data-service="callcenter">
+
+                <h3>Call center knowledge base</h3>
+
+                <label for="faqs">
+                    Frequently asked questions and answers
+                </label>
+
+                <textarea
+                    id="faqs"
+                    rows="8"
+                    placeholder="Opening hours, reservations, delivery information..."
+                ></textarea>
+
+                <button type="submit" class="btn">
+                    Save knowledge base
+                </button>
+
+            </form>
+
+            <p id="feedback" role="status"></p>
+
+        </section>
+
+        <section id="activity" class="panel" hidden>
+
+            <h2>Orders &amp; customer requests</h2>
+
+            <article class="card" data-service="waiter">
+
+                <h3>Restaurant orders</h3>
+
+                <ul id="orders"></ul>
+
+            </article>
+
+            <article class="card" data-service="callcenter">
+
+                <h3>Customer requests</h3>
+
+                <ul id="requests"></ul>
+
+            </article>
+
+        </section>
+
+        <footer class="bd-footer">
+            © 2026 Sofra. All rights reserved.
+        </footer>
+
+    </main>
+
 </body>
 </html>

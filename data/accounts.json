@@ -1,0 +1,27 @@
+
+[
+    {
+        "id": 1,
+        "role": "superadmin",
+        "email": "admin@hub.com",
+        "password": "admin123"
+    },
+    {
+        "id": 2,
+        "role": "business",
+        "name": "Beirut Grill",
+        "email": "grill@demo.com",
+        "password": "1234",
+        "services": ["waiter"],
+        "active": true
+    },
+    {
+        "id": 3,
+        "role": "business",
+        "name": "Zahle Clinic",
+        "email": "clinic@demo.com",
+        "password": "1234",
+        "services": ["waiter", "callcenter"],
+        "active": true
+    }
+]

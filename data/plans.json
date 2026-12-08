@@ -1,0 +1,13 @@
+
+{
+    "waiter": {
+        "name": "AI Waiter",
+        "price": 49,
+        "description": "Takes dine-in and takeaway orders from your customers."
+    },
+    "callcenter": {
+        "name": "AI Call Center",
+        "price": 79,
+        "description": "Answers phone calls and records customer requests."
+    }
+}

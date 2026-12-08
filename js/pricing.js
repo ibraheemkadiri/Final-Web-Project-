@@ -1,604 +1,353 @@
-(() => {
 
-    "use strict";
+const contactForm = document.getElementById("contact-form");
+const serviceSelect = document.getElementById("contact-service");
+const selectedPlan = document.getElementById("selected-plan");
+const contactStatus = document.getElementById("contact-status");
+const pricingError = document.getElementById("pricing-error");
+const submitButton = contactForm.querySelector('button[type="submit"]');
 
-    // =========================================
-    // 1. CONFIGURATION
-    // =========================================
+let currentPlans = null;
 
-    const $ = id => document.getElementById(id);
+function formatPrice(value) {
+    const price = Number(value);
 
-    const INQUIRIES_KEY = "sofraInquiries";
-
-    const contactForm = $("contact-form");
-
-    const serviceSelect = $("contact-service");
-
-    const selectedPlan = $("selected-plan");
-
-    let currentPlans = null;
-
-
-    // =========================================
-    // 2. FORMAT PRICES
-    // =========================================
-
-    function formatPrice(value) {
-
-        return new Intl.NumberFormat("en-US", {
-
-            style: "currency",
-
-            currency: "USD",
-
-            minimumFractionDigits: 0,
-
-            maximumFractionDigits: 2
-
-        }).format(Number(value));
-
+    if (Number.isInteger(price)) {
+        return "$" + price;
     }
 
-
-    // =========================================
-    // 3. LOAD PLANS FROM DATA.JS
-    // =========================================
-
-    function loadPlans() {
-
-        try {
-
-            const plans = getPlans();
-
-            if (!plans || !plans.waiter || !plans.callcenter) {
-
-                throw new Error("Pricing plans are missing.");
-
-            }
-
-            const waiterPrice = Number(plans.waiter.price);
-
-            const callcenterPrice = Number(plans.callcenter.price);
-
-            if (
-
-                !Number.isFinite(waiterPrice) ||
-
-                !Number.isFinite(callcenterPrice) ||
-
-                waiterPrice < 0 ||
-
-                callcenterPrice < 0
-
-            ) {
-
-                throw new Error("Invalid plan prices.");
-
-            }
-
-
-            currentPlans = plans;
-
-
-            // AI Waiter
-
-            $("waiter-name").textContent =
-                plans.waiter.name;
-
-            $("waiter-price").textContent =
-                formatPrice(waiterPrice);
-
-            $("waiter-description").textContent =
-                plans.waiter.description;
-
-
-            // AI Call Center
-
-            $("callcenter-name").textContent =
-                plans.callcenter.name;
-
-            $("callcenter-price").textContent =
-                formatPrice(callcenterPrice);
-
-            $("callcenter-description").textContent =
-                plans.callcenter.description;
-
-
-            // Combined price
-
-            $("bundle-price").textContent =
-
-                formatPrice(waiterPrice + callcenterPrice);
-
-
-            // Update contact form options
-
-            serviceSelect.options[1].textContent =
-
-                plans.waiter.name + " — " +
-
-                formatPrice(waiterPrice) + "/month";
-
-
-            serviceSelect.options[2].textContent =
-
-                plans.callcenter.name + " — " +
-
-                formatPrice(callcenterPrice) + "/month";
-
-
-            serviceSelect.options[3].textContent =
-
-                "Both AI agents — " +
-
-                formatPrice(waiterPrice + callcenterPrice) +
-
-                "/month";
-
-
-            $("pricing-error").hidden = true;
-
-            document.querySelectorAll("[data-service]")
-                .forEach(button => {
-
-                    button.disabled = false;
-
-                });
-
-            updateSelectedPlan();
-
-        }
-
-        catch (error) {
-
-            console.error("Pricing error:", error);
-
-            currentPlans = null;
-
-            $("waiter-price").textContent = "—";
-
-            $("callcenter-price").textContent = "—";
-
-            $("bundle-price").textContent = "—";
-
-            $("pricing-error").textContent =
-
-                "Pricing is temporarily unavailable. " +
-
-                "Please contact the administrator.";
-
-            $("pricing-error").hidden = false;
-
-            document.querySelectorAll("[data-service]")
-                .forEach(button => {
-
-                    button.disabled = true;
-
-                });
-
-            selectedPlan.hidden = true;
-
-        }
-
+    return "$" + price.toFixed(2);
+}
+
+function showStatus(message, error) {
+    contactStatus.textContent = message;
+    contactStatus.className = error ? "error" : "";
+    contactStatus.hidden = false;
+}
+
+function getSelectedPlan(service) {
+    if (service === "other") {
+        return {
+            name: "General inquiry",
+            price: null
+        };
     }
 
-
-    // =========================================
-    // 4. GET SELECTED PLAN DETAILS
-    // =========================================
-
-    function getSelectedPlan(service) {
-
-        if (service === "other") {
-
-            return {
-
-                name: "General inquiry",
-
-                price: null
-
-            };
-
-        }
-
-        if (!currentPlans) {
-
-            return null;
-
-        }
-
-
-        if (service === "both") {
-
-            return {
-
-                name: "AI Waiter + AI Call Center",
-
-                price:
-
-                    Number(currentPlans.waiter.price) +
-
-                    Number(currentPlans.callcenter.price)
-
-            };
-
-        }
-
-
-        if (service === "waiter" || service === "callcenter") {
-
-            return {
-
-                name: currentPlans[service].name,
-
-                price: Number(currentPlans[service].price)
-
-            };
-
-        }
-
+    if (!currentPlans) {
         return null;
-
     }
 
-
-    // =========================================
-    // 5. DISPLAY SELECTED PLAN
-    // =========================================
-
-    function updateSelectedPlan() {
-
-        const plan = getSelectedPlan(serviceSelect.value);
-
-        if (!plan || plan.price === null) {
-
-            selectedPlan.hidden = true;
-
-            return;
-
-        }
-
-        selectedPlan.textContent =
-
-            plan.name + " · " +
-
-            formatPrice(plan.price) + " / month";
-
-        selectedPlan.hidden = false;
-
+    if (service === "both") {
+        return {
+            name: "AI Waiter + AI Call Center",
+            price: Number(currentPlans.waiter.price) +
+                   Number(currentPlans.callcenter.price)
+        };
     }
 
+    if (service === "waiter" || service === "callcenter") {
+        return {
+            name: currentPlans[service].name,
+            price: Number(currentPlans[service].price)
+        };
+    }
 
-    // =========================================
-    // 6. PRICING BUTTONS
-    // =========================================
+    return null;
+}
 
+function updateSelectedPlan() {
+    const plan = getSelectedPlan(serviceSelect.value);
+
+    if (!plan || plan.price === null) {
+        selectedPlan.hidden = true;
+        return;
+    }
+
+    selectedPlan.textContent =
+        plan.name + " · " +
+        formatPrice(plan.price) + " / month";
+
+    selectedPlan.hidden = false;
+}
+
+function setPricingButtons(disabled) {
     document.querySelectorAll("[data-service]")
-        .forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                serviceSelect.value = button.dataset.service;
-
-                updateSelectedPlan();
-
-                $("contact-status").hidden = true;
-
-                $("contact").scrollIntoView({
-
-                    behavior: "smooth"
-
-                });
-
-                contactForm.elements["name"].focus({
-
-                    preventScroll: true
-
-                });
-
-            });
-
+        .forEach(function(button) {
+            button.disabled = disabled;
         });
+}
 
+function showPricingError() {
+    currentPlans = null;
 
-    serviceSelect.addEventListener(
+    document.getElementById("waiter-price").textContent = "—";
+    document.getElementById("callcenter-price").textContent = "—";
+    document.getElementById("bundle-price").textContent = "—";
 
-        "change",
+    pricingError.textContent =
+        "Pricing is temporarily unavailable.";
 
-        updateSelectedPlan
+    pricingError.hidden = false;
+    selectedPlan.hidden = true;
 
-    );
+    setPricingButtons(true);
+}
 
+function loadPlans() {
+    const plans = getPlans();
 
-    // =========================================
-    // 7. LOCAL STORAGE — CONTACT INQUIRIES
-    // =========================================
-
-    function getInquiries() {
-
-        const stored = localStorage.getItem(INQUIRIES_KEY);
-
-        if (!stored) {
-
-            return [];
-
-        }
-
-        const inquiries = JSON.parse(stored);
-
-        if (!Array.isArray(inquiries)) {
-
-            throw new Error("Invalid inquiry data.");
-
-        }
-
-        return inquiries;
-
+    if (!plans.waiter || !plans.callcenter) {
+        showPricingError();
+        return false;
     }
 
+    const services = ["waiter", "callcenter"];
 
-    function saveInquiries(inquiries) {
+    for (let i = 0; i < services.length; i++) {
+        const service = services[i];
+        const price = Number(plans[service].price);
 
-        localStorage.setItem(
-
-            INQUIRIES_KEY,
-
-            JSON.stringify(inquiries)
-
-        );
-
+        if (!Number.isFinite(price) || price < 0) {
+            showPricingError();
+            return false;
+        }
     }
 
+    currentPlans = plans;
 
-    // =========================================
-    // 8. CONTACT FORM STATUS
-    // =========================================
+    services.forEach(function(service) {
+        const plan = plans[service];
 
-    function showStatus(message, error = false) {
+        document.getElementById(service + "-name")
+            .textContent = plan.name;
 
-        const status = $("contact-status");
+        document.getElementById(service + "-price")
+            .textContent = formatPrice(plan.price);
 
-        status.textContent = message;
+        document.getElementById(service + "-description")
+            .textContent = plan.description;
+    });
 
-        status.className = error ? "error" : "";
+    const bundlePrice =
+        Number(plans.waiter.price) +
+        Number(plans.callcenter.price);
 
-        status.hidden = false;
+    document.getElementById("bundle-price").textContent =
+        formatPrice(bundlePrice);
 
+    serviceSelect.options[1].textContent =
+        plans.waiter.name + " — " +
+        formatPrice(plans.waiter.price) + "/month";
+
+    serviceSelect.options[2].textContent =
+        plans.callcenter.name + " — " +
+        formatPrice(plans.callcenter.price) + "/month";
+
+    serviceSelect.options[3].textContent =
+        "Both AI agents — " +
+        formatPrice(bundlePrice) + "/month";
+
+    pricingError.hidden = true;
+
+    setPricingButtons(false);
+
+    updateSelectedPlan();
+
+    return true;
+}
+
+function selectService(service) {
+    serviceSelect.value = service;
+
+    updateSelectedPlan();
+
+    contactStatus.hidden = true;
+
+    document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    contactForm.elements["name"].focus({
+        preventScroll: true
+    });
+}
+
+function validPhone(phone) {
+    let digits = 0;
+
+    const allowed = "+0123456789 ().-";
+
+    for (let i = 0; i < phone.length; i++) {
+        const character = phone[i];
+
+        if (!allowed.includes(character)) {
+            return false;
+        }
+
+        if ("0123456789".includes(character)) {
+            digits++;
+        }
+
+        if (character === "+" && i !== 0) {
+            return false;
+        }
     }
 
+    return digits >= 7 && digits <= 15;
+}
 
-    // =========================================
-    // 9. CONTACT FORM SUBMISSION
-    // =========================================
+function submitInquiry(event) {
+    event.preventDefault();
 
-    contactForm.addEventListener("submit", event => {
+    const fields = contactForm.elements;
 
-        event.preventDefault();
+    const name = fields["name"].value.trim();
+    const restaurant = fields["restaurant"].value.trim();
+    const email = fields["email"].value.trim().toLowerCase();
+    const phone = fields["phone"].value.trim();
+    const service = fields["service"].value;
+    const message = fields["message"].value.trim();
 
-        const fields = contactForm.elements;
+    if (!name || !restaurant || !email || !phone || !service) {
+        showStatus("Please complete all required fields.", true);
+        return;
+    }
 
+    if (!validPhone(phone)) {
+        showStatus("Please enter a valid phone number.", true);
+        return;
+    }
 
-        const name = fields["name"].value.trim();
+    if (!fields["consent"].checked) {
+        showStatus("Please confirm your consent.", true);
+        return;
+    }
 
-        const restaurant = fields["restaurant"].value.trim();
-
-        const email = fields["email"].value.trim().toLowerCase();
-
-        const phone = fields["phone"].value.trim();
-
-        const service = fields["service"].value;
-
-        const message = fields["message"].value.trim();
-
-
-        // Validate contact details
-
-        if (!name || !restaurant || !email || !phone || !service) {
-
-            showStatus(
-
-                "Please complete all required fields.",
-
-                true
-
-            );
-
-            return;
-
-        }
-
-
-        const phoneDigits = phone.replace(/\D/g, "");
-
-        if (
-
-            !/^[+\d\s().-]+$/.test(phone) ||
-
-            phoneDigits.length < 7 ||
-
-            phoneDigits.length > 15
-
-        ) {
-
-            showStatus(
-
-                "Please enter a valid phone number.",
-
-                true
-
-            );
-
-            return;
-
-        }
-
-
-        if (!fields["consent"].checked) {
-
-            showStatus(
-
-                "Please confirm your consent.",
-
-                true
-
-            );
-
-            return;
-
-        }
-
-
-        // Refresh prices before saving
-
+    try {
         loadPlans();
 
         const plan = getSelectedPlan(service);
 
         if (!plan) {
-
-            showStatus(
-
-                "The selected plan is unavailable.",
-
-                true
-
-            );
-
+            showStatus("The selected plan is unavailable.", true);
             return;
-
         }
 
+        const inquiries = getInquiries();
 
-        try {
+        const inquiry = {
+            id: Date.now() + "-" + Math.random().toString(36).slice(2),
+            name: name,
+            restaurant: restaurant,
+            email: email,
+            phone: phone,
+            service: service,
+            serviceName: plan.name,
+            quotedPrice: plan.price,
+            message: message,
+            status: "New",
+            createdAt: new Date().toISOString()
+        };
 
-            const inquiries = getInquiries();
+        inquiries.push(inquiry);
 
+        saveInquiries(inquiries);
 
-            const inquiry = {
+        contactForm.reset();
 
-                id: typeof crypto.randomUUID === "function"
+        selectedPlan.hidden = true;
 
-                    ? crypto.randomUUID()
+        showStatus(
+            "Thank you, " + name +
+            "! Your inquiry has been saved successfully in this browser.",
+            false
+        );
 
-                    : Date.now() + "-" + Math.random().toString(36).slice(2),
+    } catch (error) {
+        showStatus(
+            "Unable to save your inquiry. Please try again.",
+            true
+        );
+    }
+}
 
-                name: name,
+function fillBusinessInformation() {
+    const user = getCurrentUser();
 
-                restaurant: restaurant,
+    if (!user || user.role !== "business") {
+        return;
+    }
 
-                email: email,
+    contactForm.elements["restaurant"].value = user.name;
+    contactForm.elements["email"].value = user.email;
+}
 
-                phone: phone,
-
-                service: service,
-
-                serviceName: plan.name,
-
-                quotedPrice: plan.price,
-
-                message: message,
-
-                status: "New",
-
-                createdAt: new Date().toISOString()
-
-            };
-
-
-            inquiries.push(inquiry);
-
-            saveInquiries(inquiries);
-
-
-            contactForm.reset();
-
-            selectedPlan.hidden = true;
-
-
-            showStatus(
-
-                "Thank you, " + name + "! " +
-
-                "Your inquiry has been saved successfully " +
-
-                "in this browser for the Sofra project demo."
-
-            );
-
-        }
-
-        catch (error) {
-
-            console.error("Contact form error:", error);
-
-            showStatus(
-
-                "Unable to save your inquiry. Please try again.",
-
-                true
-
-            );
-
-        }
-
-    });
-
-
-    // =========================================
-    // 10. FAQ ACCORDION
-    // =========================================
-
-    const faqItems = document.querySelectorAll(
-
-        ".pc-faq-list details"
-
-    );
-
-
-    faqItems.forEach(item => {
-
-        item.addEventListener("toggle", () => {
-
-            if (!item.open) return;
-
-            faqItems.forEach(other => {
-
-                if (other !== item) {
-
-                    other.open = false;
-
-                }
-
+function setupPricingEvents() {
+    document.querySelectorAll("[data-service]")
+        .forEach(function(button) {
+            button.addEventListener("click", function() {
+                selectService(button.dataset.service);
             });
-
         });
 
+    serviceSelect.addEventListener("change", function() {
+        updateSelectedPlan();
+        contactStatus.hidden = true;
     });
 
+    contactForm.addEventListener("submit", submitInquiry);
 
-    // =========================================
-    // 11. LIVE PRICING UPDATES
-    // =========================================
+    const faqItems = document.querySelectorAll(
+        ".pc-faq-list details"
+    );
 
-    window.addEventListener("storage", event => {
+    faqItems.forEach(function(item) {
+        item.addEventListener("toggle", function() {
+            if (!item.open) {
+                return;
+            }
 
+            faqItems.forEach(function(other) {
+                if (other !== item) {
+                    other.open = false;
+                }
+            });
+        });
+    });
+
+    window.addEventListener("storage", function(event) {
         if (event.key === "plans" || event.key === null) {
-
             loadPlans();
-
         }
-
     });
 
+    window.addEventListener("pageshow", function(event) {
+        if (event.persisted) {
+            loadPlans();
+        }
+    });
+}
 
-    window.addEventListener("pageshow", loadPlans);
+async function startPricing() {
+    setPricingButtons(true);
+    submitButton.disabled = true;
 
+    try {
+        await initializeData();
 
-    // =========================================
-    // 12. INITIALIZE PAGE
-    // =========================================
+        loadPlans();
+        fillBusinessInformation();
+        setupPricingEvents();
 
-    loadPlans();
+        submitButton.disabled = false;
 
+    } catch (error) {
+        showPricingError();
 
-})();
+        showStatus(
+            "Unable to load pricing data. Please reload the page.",
+            true
+        );
+    }
+}
+
+startPricing();

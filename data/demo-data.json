@@ -1,0 +1,218 @@
+
+{
+    "menu": [
+        {
+            "id": 1,
+            "name": "Chicken Burger",
+            "category": "Burgers",
+            "price": 6,
+            "icon": "🍔",
+            "options": [
+                {"name": "No mayonnaise", "price": 0},
+                {"name": "No onions", "price": 0},
+                {"name": "Extra cheese", "price": 1}
+            ]
+        },
+        {
+            "id": 2,
+            "name": "Classic Beef Burger",
+            "category": "Burgers",
+            "price": 8,
+            "icon": "🍔",
+            "options": [
+                {"name": "No onions", "price": 0},
+                {"name": "Extra cheese", "price": 1}
+            ]
+        },
+        {
+            "id": 3,
+            "name": "Margherita Pizza",
+            "category": "Pizza",
+            "price": 9,
+            "icon": "🍕",
+            "options": [
+                {"name": "Extra cheese", "price": 1},
+                {"name": "Extra olives", "price": 0.5}
+            ]
+        },
+        {
+            "id": 4,
+            "name": "Pepperoni Pizza",
+            "category": "Pizza",
+            "price": 11,
+            "icon": "🍕",
+            "options": [
+                {"name": "Extra cheese", "price": 1},
+                {"name": "Extra pepperoni", "price": 2}
+            ]
+        },
+        {
+            "id": 5,
+            "name": "French Fries",
+            "category": "Sides",
+            "price": 2.5,
+            "icon": "🍟",
+            "options": [
+                {"name": "Extra ketchup", "price": 0}
+            ]
+        },
+        {
+            "id": 6,
+            "name": "Mozzarella Sticks",
+            "category": "Sides",
+            "price": 4.5,
+            "icon": "🧀",
+            "options": []
+        },
+        {
+            "id": 7,
+            "name": "Lemonade",
+            "category": "Drinks",
+            "price": 2,
+            "icon": "🍋",
+            "options": [
+                {"name": "No ice", "price": 0}
+            ]
+        },
+        {
+            "id": 8,
+            "name": "Soft Drink",
+            "category": "Drinks",
+            "price": 1.5,
+            "icon": "🥤",
+            "options": [
+                {"name": "No ice", "price": 0}
+            ]
+        }
+    ],
+    "scenarios": {
+        "delivery": [
+            {
+                "speaker": "agent",
+                "text": "أهلا فيك بمطعم سفرة، كيف فيني ساعدك؟",
+                "details": {
+                    "Language": "Lebanese Arabic"
+                }
+            },
+            {
+                "speaker": "customer",
+                "text": "مرحبا، بدي بيتزا بيبروني مع ليموناضة.",
+                "details": {
+                    "Request": "Delivery order",
+                    "Item": "Pepperoni Pizza",
+                    "Drink": "Lemonade"
+                }
+            },
+            {
+                "speaker": "agent",
+                "text": "أكيد! وين عنوان التوصيل؟"
+            },
+            {
+                "speaker": "customer",
+                "text": "بصيدا، بالقرب من وسط البلد.",
+                "details": {
+                    "Delivery": "Saida, city center"
+                }
+            },
+            {
+                "speaker": "agent",
+                "text": "تمام، المجموع 13 دولار. بتأكدلي الطلب؟",
+                "details": {
+                    "Total": "$13.00"
+                }
+            },
+            {
+                "speaker": "customer",
+                "text": "إيه أكيد، شكراً كتير."
+            },
+            {
+                "speaker": "agent",
+                "text": "تم تأكيد طلبك، صحتين وعافية!",
+                "details": {
+                    "Status": "Confirmed"
+                }
+            }
+        ],
+        "reservation": [
+            {
+                "speaker": "agent",
+                "text": "أهلا وسهلا بمطعم سفرة، كيف فيني ساعدك؟",
+                "details": {
+                    "Language": "Lebanese Arabic"
+                }
+            },
+            {
+                "speaker": "customer",
+                "text": "بدي احجز طاولة لأربعة أشخاص.",
+                "details": {
+                    "Request": "Table reservation",
+                    "Guests": "4 people"
+                }
+            },
+            {
+                "speaker": "agent",
+                "text": "أكيد، لأي وقت بتحب الحجز؟"
+            },
+            {
+                "speaker": "customer",
+                "text": "بكرا الساعة تمانية المسا.",
+                "details": {
+                    "Date": "Tomorrow",
+                    "Time": "8:00 PM"
+                }
+            },
+            {
+                "speaker": "agent",
+                "text": "تمام، فيني أعرف الاسم؟"
+            },
+            {
+                "speaker": "customer",
+                "text": "أحمد.",
+                "details": {
+                    "Customer": "Ahmad"
+                }
+            },
+            {
+                "speaker": "agent",
+                "text": "شكراً أحمد، سجلنا طلب الحجز.",
+                "details": {
+                    "Status": "Reservation requested"
+                }
+            }
+        ],
+        "hours": [
+            {
+                "speaker": "agent",
+                "text": "أهلا فيك بمطعم سفرة، كيف فيني ساعدك؟",
+                "details": {
+                    "Language": "Lebanese Arabic"
+                }
+            },
+            {
+                "speaker": "customer",
+                "text": "مرحبا، لأي ساعة بتضلوا فاتحين؟",
+                "details": {
+                    "Request": "Opening hours"
+                }
+            },
+            {
+                "speaker": "agent",
+                "text": "المطعم بيفتح من الساعة 11 الصبح للساعة 11 بالليل.",
+                "details": {
+                    "Opening hours": "11 AM – 11 PM"
+                }
+            },
+            {
+                "speaker": "customer",
+                "text": "تمام، شكراً."
+            },
+            {
+                "speaker": "agent",
+                "text": "أهلا وسهلا فيك بأي وقت!",
+                "details": {
+                    "Status": "Answered"
+                }
+            }
+        ]
+    }
+}

@@ -1,1557 +1,777 @@
-(() => {
 
-    "use strict";
+const adminServices = ["waiter", "callcenter"];
 
-    // ==========================================
-    // 1. CONFIGURATION AND LOGIN
-    // ==========================================
+const adminTitles = {
+    overview: "Overview",
+    subs: "Subscriptions",
+    restaurants: "Restaurants",
+    activity: "Activity",
+    plans: "Plans & Pricing"
+};
 
-    const TEST_MODE = true;
+function $(id) {
+    return document.getElementById(id);
+}
 
-    const $ = id => document.getElementById(id);
+function money(value) {
+    return "$" + Number(value || 0).toFixed(2);
+}
 
-    const services = ["waiter", "callcenter"];
+function same(a, b) {
+    return String(a) === String(b);
+}
 
-    const titles = {
-        overview: "Overview",
-        subs: "Subscriptions",
-        restaurants: "Restaurants",
-        activity: "Activity",
-        plans: "Plans & Pricing"
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+
+    if (text !== undefined) {
+        node.textContent = text;
+    }
+
+    if (className) {
+        node.className = className;
+    }
+
+    return node;
+}
+
+function notice(text, error) {
+    $("notice").textContent = text;
+    $("notice").className = error ? "error" : "";
+    $("notice").hidden = false;
+}
+
+function showPanel(name) {
+    if (!adminTitles[name]) {
+        name = "overview";
+    }
+
+    document.querySelectorAll(".sa-panel").forEach(function(panel) {
+        panel.hidden = panel.id !== "panel-" + name;
+    });
+
+    document.querySelectorAll("[data-panel]").forEach(function(button) {
+        button.classList.toggle("on", button.dataset.panel === name);
+    });
+
+    $("page-title").textContent = adminTitles[name];
+    $("breadcrumb").textContent = adminTitles[name];
+
+    if (location.hash !== "#" + name) {
+        location.hash = name;
+    }
+}
+
+function restaurants() {
+    return getAccounts().filter(function(account) {
+        return account.role === "business";
+    });
+}
+
+function planName(service) {
+    const plan = getPlans()[service];
+    return plan ? plan.name : service;
+}
+
+function createRow(body, values) {
+    const tr = element("tr");
+
+    values.forEach(function(value) {
+        const td = element("td");
+
+        if (value instanceof Node) {
+            td.appendChild(value);
+        } else {
+            td.textContent = value == null ? "—" : value;
+        }
+
+        tr.appendChild(td);
+    });
+
+    body.appendChild(tr);
+}
+
+function emptyTable(body, columns, message) {
+    if (body.children.length === 0) {
+        const tr = element("tr");
+        const td = element("td", message);
+
+        td.colSpan = columns;
+
+        tr.appendChild(td);
+        body.appendChild(tr);
+    }
+}
+
+function badge(status) {
+    const className = status.toLowerCase().split(" ").join("-");
+
+    return element("span", status, "sa-status " + className);
+}
+
+function actionButton(label, action, danger) {
+    const className = danger
+        ? "sa-button small danger"
+        : "sa-button small secondary";
+
+    const button = element("button", label, className);
+
+    button.type = "button";
+
+    button.addEventListener("click", function() {
+        if (requireLogin("superadmin")) {
+            action();
+        }
+    });
+
+    return button;
+}
+
+function actionGroup(buttons) {
+    const div = element("div", "", "sa-actions");
+
+    buttons.forEach(function(button) {
+        div.appendChild(button);
+    });
+
+    return div;
+}
+
+function saveAndRefresh(subscriptions) {
+    saveSubscriptions(subscriptions);
+    syncServices();
+    renderAdmin();
+}
+
+function updateSubscription(id, action) {
+    const subscriptions = getSubscriptions();
+
+    const sub = subscriptions.find(function(item) {
+        return same(item.id, id);
+    });
+
+    if (!sub) {
+        return;
+    }
+
+    action(sub);
+    saveAndRefresh(subscriptions);
+    notice("Subscription updated successfully.");
+}
+
+function subscriptionActions(sub, compact) {
+    const buttons = [];
+
+    if (!sub.paid) {
+        buttons.push(actionButton("Mark paid", function() {
+            updateSubscription(sub.id, function(item) {
+                item.paid = true;
+            });
+        }));
+    }
+
+    if (!compact || sub.paid) {
+        buttons.push(actionButton("Renew +30d", function() {
+            updateSubscription(sub.id, function(item) {
+                const base = daysLeft(item) < 0
+                    ? daysFromNow(0)
+                    : item.end;
+
+                item.end = addDays(base, 30);
+                item.paid = true;
+            });
+        }));
+    }
+
+    if (!compact) {
+        buttons.push(actionButton("Remove", function() {
+            if (!confirm("Remove this subscription?")) {
+                return;
+            }
+
+            const updated = getSubscriptions().filter(function(item) {
+                return !same(item.id, sub.id);
+            });
+
+            saveAndRefresh(updated);
+            notice("Subscription removed.");
+        }, true));
+    }
+
+    return actionGroup(buttons);
+}
+
+function metric(label, value, description) {
+    const card = element("div", "", "sa-metric");
+
+    card.appendChild(element("small", label));
+    card.appendChild(element("strong", value));
+    card.appendChild(element("em", description));
+
+    $("summary").appendChild(card);
+}
+
+function createBar(container, label, count, total) {
+    const wrapper = element("div", "", "sa-bar-row");
+    const labelRow = element("div", "", "sa-bar-label");
+    const track = element("div", "", "sa-track");
+
+    const className = label.toLowerCase().split(" ").join("-");
+    const fill = element("div", "", "sa-fill " + className);
+
+    labelRow.appendChild(element("span", label));
+    labelRow.appendChild(element("b", count));
+
+    const percentage = total > 0 ? count / total * 100 : 0;
+
+    fill.style.width = percentage + "%";
+
+    track.appendChild(fill);
+    wrapper.appendChild(labelRow);
+    wrapper.appendChild(track);
+
+    container.appendChild(wrapper);
+}
+
+function renderOverview() {
+    const subscriptions = getSubscriptions();
+
+    const active = subscriptions.filter(function(sub) {
+        return sub.paid && daysLeft(sub) >= 0;
+    });
+
+    const attention = subscriptions.filter(function(sub) {
+        return subscriptionStatus(sub) !== "Active";
+    });
+
+    let revenue = 0;
+
+    active.forEach(function(sub) {
+        revenue += Number(sub.price) || 0;
+    });
+
+    $("summary").innerHTML = "";
+
+    metric("Restaurants", restaurants().length,
+        "Registered business accounts");
+
+    metric("Active subscriptions", active.length,
+        "Paid and not expired");
+
+    metric("Active monthly plan value", money(revenue),
+        "Current subscription value");
+
+    metric("Needs attention", attention.length,
+        "Expiring, expired or unpaid");
+
+    $("health").innerHTML = "";
+
+    const statuses = [
+        "Active",
+        "Expiring soon",
+        "Expired",
+        "Pending payment"
+    ];
+
+    statuses.forEach(function(status) {
+        const count = subscriptions.filter(function(sub) {
+            return subscriptionStatus(sub) === status;
+        }).length;
+
+        createBar($("health"), status, count, subscriptions.length);
+    });
+
+    $("portfolio").innerHTML = "";
+
+    adminServices.forEach(function(service) {
+        const count = active.filter(function(sub) {
+            return sub.service === service;
+        }).length;
+
+        createBar($("portfolio"), planName(service), count, active.length);
+    });
+
+    const body = $("attention-body");
+    body.innerHTML = "";
+
+    attention.forEach(function(sub) {
+        createRow(body, [
+            getAccountName(sub.accountId),
+            planName(sub.service),
+            badge(subscriptionStatus(sub)),
+            daysLeft(sub),
+            subscriptionActions(sub, true)
+        ]);
+    });
+
+    emptyTable(body, 5, "Everything is up to date.");
+}
+
+function renderSubscriptions() {
+    const body = $("subs-body");
+
+    body.innerHTML = "";
+
+    const query = $("sub-search").value.trim().toLowerCase();
+    const filter = $("sub-filter").value;
+
+    getSubscriptions().forEach(function(sub) {
+        const name = getAccountName(sub.accountId);
+        const service = planName(sub.service);
+        const status = subscriptionStatus(sub);
+
+        const searchText = (name + " " + service).toLowerCase();
+
+        if (!searchText.includes(query)) {
+            return;
+        }
+
+        if (filter !== "All" && status !== filter) {
+            return;
+        }
+
+        createRow(body, [
+            name,
+            service,
+            money(sub.price),
+            (sub.method || "—") + " · " +
+                (sub.paid ? "Paid" : "Unpaid"),
+            sub.end,
+            daysLeft(sub),
+            badge(status),
+            subscriptionActions(sub, false)
+        ]);
+    });
+
+    emptyTable(body, 8, "No matching subscriptions.");
+}
+
+function updateAccount(id, action) {
+    const accounts = getAccounts();
+
+    const account = accounts.find(function(item) {
+        return same(item.id, id);
+    });
+
+    if (!account) {
+        return;
+    }
+
+    action(account);
+
+    saveAccounts(accounts);
+    renderAdmin();
+
+    notice("Account updated successfully.");
+}
+
+function newSubscription(accountId, service, id) {
+    return {
+        id: id,
+        accountId: accountId,
+        service: service,
+        price: getPlans()[service].price,
+        method: "admin",
+        paid: true,
+        start: daysFromNow(0),
+        end: daysFromNow(30)
     };
+}
 
-    const money = number => {
+function addService(account) {
+    const subscriptions = getSubscriptions();
 
-        return new Intl.NumberFormat("en-US", {
-            style: "currency",
-            currency: "USD"
-        }).format(Number(number) || 0);
-
-    };
-
-    const same = (a, b) => String(a) === String(b);
-
-
-    // ==========================================
-    // 2. HELPER FUNCTIONS
-    // ==========================================
-
-    function el(tag, text, className) {
-
-        const node = document.createElement(tag);
-
-        if (text !== undefined) {
-            node.textContent = text;
-        }
-
-        if (className) {
-            node.className = className;
-        }
-
-        return node;
-
-    }
-
-
-    function notice(text, error = false) {
-
-        $("notice").textContent = text;
-
-        $("notice").className = error ? "error" : "";
-
-        $("notice").hidden = false;
-
-    }
-
-
-    function fail(error) {
-
-        console.error(error);
-
-        $("fatal").textContent =
-            "Dashboard error: " + error.message;
-
-        $("fatal").hidden = false;
-
-    }
-
-
-    function safe(fn) {
-
-        return (...args) => {
-
-            try {
-                fn(...args);
-            }
-
-            catch (error) {
-                fail(error);
-            }
-
-        };
-
-    }
-
-
-    // ==========================================
-    // 3. SIDEBAR NAVIGATION
-    // ==========================================
-
-    function showPanel(name) {
-
-        if (!Object.prototype.hasOwnProperty.call(titles, name)) {
-            name = "overview";
-        }
-
-        document.querySelectorAll(".sa-panel").forEach(panel => {
-
-            panel.hidden = panel.id !== "panel-" + name;
-
+    const available = adminServices.filter(function(service) {
+        const existing = subscriptions.find(function(sub) {
+            return same(sub.accountId, account.id) &&
+                sub.service === service;
         });
 
+        return !existing;
+    });
 
-        document.querySelectorAll("[data-panel]").forEach(button => {
+    if (available.length === 0) {
+        notice("Manage existing services from Subscriptions.", true);
+        return;
+    }
 
-            const active = button.dataset.panel === name;
+    const service = prompt(
+        "Enter a service: " + available.join(" or "),
+        available[0]
+    );
 
-            button.classList.toggle("on", active);
+    if (service === null) {
+        return;
+    }
 
-            if (active) {
-                button.setAttribute("aria-current", "page");
-            }
+    if (!available.includes(service)) {
+        notice("Invalid or existing service.", true);
+        return;
+    }
 
-            else {
-                button.removeAttribute("aria-current");
-            }
+    subscriptions.push(
+        newSubscription(account.id, service, Date.now())
+    );
 
-        });
+    saveAndRefresh(subscriptions);
+    notice("Service added for 30 days.");
+}
 
+function resetPassword(account) {
+    const password = prompt("New password for " + account.name);
 
-        $("page-title").textContent = titles[name];
+    if (password === null) {
+        return;
+    }
 
-        $("breadcrumb").textContent = titles[name];
+    if (password.length < 4) {
+        notice("Password must have at least 4 characters.", true);
+        return;
+    }
 
-        if (location.hash !== "#" + name) {
-            location.hash = name;
+    updateAccount(account.id, function(item) {
+        item.password = password;
+    });
+}
+
+function deleteRestaurant(account) {
+    if (!confirm("Delete " + account.name + " and its subscriptions?")) {
+        return;
+    }
+
+    const accounts = getAccounts().filter(function(item) {
+        return !same(item.id, account.id);
+    });
+
+    const subscriptions = getSubscriptions().filter(function(sub) {
+        return !same(sub.accountId, account.id);
+    });
+
+    saveAccounts(accounts);
+    saveAndRefresh(subscriptions);
+
+    notice("Restaurant deleted successfully.");
+}
+
+function renderAccounts() {
+    const body = $("accounts-body");
+    const query = $("account-search").value.trim().toLowerCase();
+
+    body.innerHTML = "";
+
+    restaurants().forEach(function(account) {
+        const searchText = (
+            account.name + " " + account.email
+        ).toLowerCase();
+
+        if (!searchText.includes(query)) {
+            return;
         }
 
-    }
-
-
-    // ==========================================
-    // 4. DATA HELPERS
-    // ==========================================
-
-    function accounts() {
-
-        return getAccounts().filter(account => {
-
-            return account.role === "business";
-
+        const names = (account.services || []).map(function(service) {
+            return planName(service);
         });
 
+        const buttons = [
+            actionButton(
+                account.active === false ? "Enable" : "Disable",
+                function() {
+                    updateAccount(account.id, function(item) {
+                        item.active = item.active === false;
+                    });
+                }
+            ),
+
+            actionButton("Add service", function() {
+                addService(account);
+            }),
+
+            actionButton("Reset password", function() {
+                resetPassword(account);
+            }),
+
+            actionButton("Delete", function() {
+                deleteRestaurant(account);
+            }, true)
+        ];
+
+        createRow(body, [
+            account.name,
+            account.email,
+            names.join(", ") || "None",
+            badge(account.active === false ? "Disabled" : "Active"),
+            actionGroup(buttons)
+        ]);
+    });
+
+    emptyTable(body, 5, "No matching restaurants.");
+}
+
+function createRestaurant(event) {
+    event.preventDefault();
+
+    if (!requireLogin("superadmin")) {
+        return;
     }
 
+    const form = event.currentTarget;
+    const fields = form.elements;
 
-    function nameOf(id) {
+    const name = fields["name"].value.trim();
+    const email = fields["email"].value.trim().toLowerCase();
+    const password = fields["password"].value;
 
-        const account = accounts().find(account => {
+    if (!name || !email || password.length < 4) {
+        notice("Enter valid account information.", true);
+        return;
+    }
 
-            return same(account.id, id);
+    const accounts = getAccounts();
 
+    const existing = accounts.find(function(account) {
+        return account.email.toLowerCase() === email;
+    });
+
+    if (existing) {
+        notice("This email already has an account.", true);
+        return;
+    }
+
+    const id = Date.now();
+
+    accounts.push({
+        id: id,
+        role: "business",
+        name: name,
+        email: email,
+        password: password,
+        services: [],
+        active: true
+    });
+
+    saveAccounts(accounts);
+
+    const subscriptions = getSubscriptions();
+
+    adminServices.forEach(function(service, index) {
+        if (fields[service].checked) {
+            subscriptions.push(
+                newSubscription(id, service, id + index + 1)
+            );
+        }
+    });
+
+    saveAndRefresh(subscriptions);
+
+    form.reset();
+
+    notice("Account created successfully for " + name + ".");
+}
+
+function renderActivity() {
+    const body = $("activity-body");
+    const orders = getOrders();
+    const requests = getRequests();
+
+    body.innerHTML = "";
+
+    restaurants().forEach(function(account) {
+        const restaurantOrders = orders.filter(function(order) {
+            return same(order.businessId, account.id);
         });
 
-        return account?.name || "Unknown restaurant";
+        const restaurantRequests = requests.filter(function(request) {
+            return same(request.businessId, account.id);
+        });
 
-    }
+        let total = 0;
 
+        restaurantOrders.forEach(function(order) {
+            total += Number(order.total) || 0;
+        });
 
-    function planName(key) {
+        createRow(body, [
+            account.name,
+            restaurantOrders.length,
+            money(total),
+            restaurantRequests.length
+        ]);
+    });
 
-        return getPlans()[key]?.name ||
-            String(key || "Unknown service");
+    emptyTable(body, 4, "No restaurant accounts yet.");
+}
 
-    }
+function renderInquiries() {
+    const body = $("inquiries-body");
 
+    body.innerHTML = "";
 
-    function status(subscription) {
+    getInquiries().forEach(function(inquiry) {
+        const button = actionButton("Mark contacted", function() {
+            const inquiries = getInquiries();
 
-        return subscriptionStatus(subscription);
+            const selected = inquiries.find(function(item) {
+                return same(item.id, inquiry.id);
+            });
 
-    }
+            if (selected) {
+                selected.status = "Contacted";
 
+                saveInquiries(inquiries);
+                renderInquiries();
 
-    function nextId() {
-
-        const ids = [
-
-            ...getAccounts(),
-            ...getSubscriptions()
-
-        ].map(item => Number(item.id) || 0);
-
-        return Math.max(Date.now(), ...ids) + 1;
-
-    }
-
-
-    // ==========================================
-    // 5. TABLE AND BUTTON HELPERS
-    // ==========================================
-
-    function row(body, values) {
-
-        const tr = el("tr");
-
-        values.forEach(value => {
-
-            const td = el("td");
-
-            if (value instanceof Node) {
-
-                td.append(value);
-
+                notice("Inquiry updated successfully.");
             }
-
-            else {
-
-                td.textContent = value ?? "—";
-
-            }
-
-            tr.append(td);
-
         });
 
-        body.append(tr);
+        button.disabled = inquiry.status === "Contacted";
 
-        return tr;
+        createRow(body, [
+            inquiry.restaurant,
+            inquiry.name,
+            inquiry.email,
+            inquiry.phone,
+            inquiry.serviceName || planName(inquiry.service),
+            inquiry.message || "—",
+            badge(inquiry.status || "New"),
+            button
+        ]);
+    });
 
+    emptyTable(body, 8, "No subscription inquiries yet.");
+}
+
+function fillPlans() {
+    const plans = getPlans();
+    const fields = $("plans-form").elements;
+
+    adminServices.forEach(function(service) {
+        fields[service + "-price"].value = plans[service].price;
+
+        fields[service + "-description"].value =
+            plans[service].description;
+    });
+}
+
+function updatePlans(event) {
+    event.preventDefault();
+
+    if (!requireLogin("superadmin")) {
+        return;
     }
 
+    const fields = event.currentTarget.elements;
+    const plans = getPlans();
 
-    function empty(body, columns, text) {
+    for (let i = 0; i < adminServices.length; i++) {
+        const service = adminServices[i];
 
-        if (!body.children.length) {
+        const price = Number(fields[service + "-price"].value);
 
-            const tr = row(body, [text]);
+        const description =
+            fields[service + "-description"].value.trim();
 
-            tr.firstChild.colSpan = columns;
-
+        if (!Number.isFinite(price) || price < 0 || !description) {
+            notice("Enter valid prices and descriptions.", true);
+            return;
         }
 
+        plans[service].price = price;
+        plans[service].description = description;
     }
 
+    savePlans(plans);
+    renderAdmin();
 
-    function badge(value) {
+    notice("Plans saved successfully.");
+}
 
-        const className = value
-            .toLowerCase()
-            .replace(/\s+/g, "-");
+function renderAdmin() {
+    renderOverview();
+    renderSubscriptions();
+    renderAccounts();
+    renderActivity();
+    renderInquiries();
+}
 
-        return el(
-            "span",
-            value,
-            "sa-status " + className
-        );
+async function startAdmin() {
+    try {
+        await initializeData();
 
-    }
+        const user = requireLogin("superadmin");
 
-
-    function button(label, fn, danger = false) {
-
-        const className = danger
-            ? "sa-button small danger"
-            : "sa-button small secondary";
-
-        const btn = el("button", label, className);
-
-        btn.type = "button";
-
-        btn.addEventListener("click", safe(fn));
-
-        return btn;
-
-    }
-
-
-    function actions(...buttons) {
-
-        const div = el(
-            "div",
-            undefined,
-            "sa-actions"
-        );
-
-        div.append(...buttons);
-
-        return div;
-
-    }
-
-
-    // ==========================================
-    // 6. SUBSCRIPTION MANAGEMENT
-    // ==========================================
-
-    function commitSubs(subscriptions) {
-
-        saveSubscriptions(subscriptions);
+        if (!user) {
+            return;
+        }
 
         syncServices();
 
-        render();
+        document.body.hidden = false;
 
-    }
+        $("mode-label").textContent = "Admin session";
+        $("mode-label").hidden = false;
 
-
-    function changeSub(id, fn) {
-
-        const subscriptions = getSubscriptions();
-
-        const subscription = subscriptions.find(item => {
-
-            return same(item.id, id);
-
-        });
-
-        if (!subscription) {
-
-            throw new Error("Subscription no longer exists.");
-
-        }
-
-        fn(subscription);
-
-        commitSubs(subscriptions);
-
-        notice("Subscription updated successfully.");
-
-    }
-
-
-    function renew(subscription) {
-
-        const base = daysLeft(subscription) < 0
-            ? daysFromNow(0)
-            : subscription.end;
-
-        subscription.end = addDays(base, 30);
-
-        subscription.paid = true;
-
-    }
-
-
-    function subActions(subscription, compact = false) {
-
-        const list = [];
-
-
-        // Mark subscription as paid
-
-        if (!subscription.paid) {
-
-            list.push(
-
-                button("Mark paid", () => {
-
-                    changeSub(subscription.id, item => {
-
-                        item.paid = true;
-
-                    });
-
-                })
-
-            );
-
-        }
-
-
-        // Renew subscription
-
-        if (!compact || subscription.paid) {
-
-            list.push(
-
-                button("Renew +30d", () => {
-
-                    changeSub(subscription.id, renew);
-
-                })
-
-            );
-
-        }
-
-
-        // Remove subscription
-
-        if (!compact) {
-
-            list.push(
-
-                button("Remove", () => {
-
-                    const confirmed = confirm(
-                        "Remove this subscription?"
+        document.querySelectorAll("[data-panel], [data-go]")
+            .forEach(function(button) {
+                button.addEventListener("click", function() {
+                    showPanel(
+                        button.dataset.panel || button.dataset.go
                     );
-
-                    if (!confirmed) return;
-
-                    const updated = getSubscriptions().filter(item => {
-
-                        return !same(item.id, subscription.id);
-
-                    });
-
-                    commitSubs(updated);
-
-                    notice("Subscription removed.");
-
-                }, true)
-
-            );
-
-        }
-
-        return actions(...list);
-
-    }
-
-
-    // ==========================================
-    // 7. DASHBOARD CHARTS
-    // ==========================================
-
-    function bar(container, label, count, total) {
-
-        const wrapper = el(
-            "div",
-            undefined,
-            "sa-bar-row"
-        );
-
-        const labelRow = el(
-            "div",
-            undefined,
-            "sa-bar-label"
-        );
-
-        labelRow.append(
-
-            el("span", label),
-            el("b", count)
-
-        );
-
-        const track = el(
-            "div",
-            undefined,
-            "sa-track"
-        );
-
-        const colorClass = label
-            .toLowerCase()
-            .replace(/\s+/g, "-");
-
-        const fill = el(
-            "div",
-            undefined,
-            "sa-fill " + colorClass
-        );
-
-        const percentage = total
-
-            ? Math.min(100, count / total * 100)
-
-            : 0;
-
-        fill.style.width = percentage + "%";
-
-        track.append(fill);
-
-        wrapper.append(labelRow, track);
-
-        container.append(wrapper);
-
-    }
-
-
-    // ==========================================
-    // 8. OVERVIEW
-    // ==========================================
-
-    function renderOverview() {
-
-        const subscriptions = getSubscriptions();
-
-
-        const active = subscriptions.filter(item => {
-
-            return ["Active", "Expiring soon"].includes(
-                status(item)
-            );
-
-        });
-
-
-        const attention = subscriptions.filter(item => {
-
-            return status(item) !== "Active";
-
-        });
-
-
-        const revenue = active.reduce((total, item) => {
-
-            return total + (Number(item.price) || 0);
-
-        }, 0);
-
-
-        const cards = [
-
-            [
-                "Restaurants",
-                accounts().length,
-                "Registered business accounts"
-            ],
-
-            [
-                "Active subscriptions",
-                active.length,
-                "Paid and not expired"
-            ],
-
-            [
-                "Active monthly plan value",
-                money(revenue),
-                "Current subscription value"
-            ],
-
-            [
-                "Needs attention",
-                attention.length,
-                "Expiring, expired or unpaid"
-            ]
-
-        ];
-
-
-        // Render statistics cards
-
-        $("summary").replaceChildren();
-
-        cards.forEach(([label, value, description]) => {
-
-            const card = el(
-                "div",
-                undefined,
-                "sa-metric"
-            );
-
-            card.append(
-
-                el("small", label),
-                el("strong", value),
-                el("em", description)
-
-            );
-
-            $("summary").append(card);
-
-        });
-
-
-        // Subscription health chart
-
-        $("health").replaceChildren();
-
-        const statuses = [
-
-            "Active",
-            "Expiring soon",
-            "Expired",
-            "Pending payment"
-
-        ];
-
-        statuses.forEach(value => {
-
-            const count = subscriptions.filter(item => {
-
-                return status(item) === value;
-
-            }).length;
-
-            bar(
-
-                $("health"),
-                value,
-                count,
-                subscriptions.length
-
-            );
-
-        });
-
-
-        // Agent portfolio chart
-
-        $("portfolio").replaceChildren();
-
-        services.forEach(service => {
-
-            const count = active.filter(item => {
-
-                return item.service === service;
-
-            }).length;
-
-            bar(
-
-                $("portfolio"),
-                planName(service),
-                count,
-                active.length
-
-            );
-
-        });
-
-
-        // Needs attention table
-
-        const body = $("attention-body");
-
-        body.replaceChildren();
-
-        attention.forEach(subscription => {
-
-            row(body, [
-
-                nameOf(subscription.accountId),
-
-                planName(subscription.service),
-
-                badge(status(subscription)),
-
-                daysLeft(subscription),
-
-                subActions(subscription, true)
-
-            ]);
-
-        });
-
-        empty(
-
-            body,
-            5,
-            "Everything is up to date."
-
-        );
-
-    }
-
-
-    // ==========================================
-    // 9. SUBSCRIPTIONS PAGE
-    // ==========================================
-
-    function renderSubs() {
-
-        const body = $("subs-body");
-
-        body.replaceChildren();
-
-        const query = $("sub-search")
-            .value
-            .trim()
-            .toLowerCase();
-
-        const filter = $("sub-filter").value;
-
-
-        const subscriptions = getSubscriptions().filter(item => {
-
-            const searchText = (
-
-                nameOf(item.accountId) + " " +
-                planName(item.service)
-
-            ).toLowerCase();
-
-
-            const matchesFilter =
-
-                filter === "All" ||
-                status(item) === filter;
-
-
-            return matchesFilter &&
-                searchText.includes(query);
-
-        });
-
-
-        subscriptions.forEach(subscription => {
-
-            row(body, [
-
-                nameOf(subscription.accountId),
-
-                planName(subscription.service),
-
-                money(subscription.price),
-
-                `${subscription.method || "—"} · ${subscription.paid ? "Paid" : "Unpaid"
-                }`,
-
-                subscription.end,
-
-                daysLeft(subscription),
-
-                badge(status(subscription)),
-
-                subActions(subscription)
-
-            ]);
-
-        });
-
-
-        empty(
-
-            body,
-            8,
-            "No matching subscriptions."
-
-        );
-
-    }
-
-
-    // ==========================================
-    // 10. RESTAURANT ACCOUNT MANAGEMENT
-    // ==========================================
-
-    function updateAccount(id, fn) {
-
-        const list = getAccounts();
-
-        const account = list.find(item => {
-
-            return same(item.id, id);
-
-        });
-
-        if (!account) {
-
-            throw new Error("Account no longer exists.");
-
-        }
-
-        fn(account);
-
-        saveAccounts(list);
-
-        render();
-
-        notice("Account updated successfully.");
-
-    }
-
-
-    // Add AI agent service
-
-    function addService(account) {
-
-        const available = services.filter(service => {
-
-            return !getSubscriptions().some(item => {
-
-                return same(item.accountId, account.id) &&
-                    item.service === service;
-
+                });
             });
 
-        });
+        $("logout").addEventListener("click", logoutUser);
 
-
-        if (!available.length) {
-
-            notice(
-
-                "Both services already have subscriptions. " +
-                "Manage them from the Subscriptions page.",
-
-                true
-
-            );
-
-            return;
-
-        }
-
-
-        const key = prompt(
-
-            "Enter a service: " + available.join(" or "),
-
-            available[0]
-
-        );
-
-        if (key === null) return;
-
-
-        if (!available.includes(key)) {
-
-            notice("Invalid or existing service.", true);
-
-            return;
-
-        }
-
-
-        const subscriptions = getSubscriptions();
-
-        subscriptions.push({
-
-            id: nextId(),
-
-            accountId: account.id,
-
-            service: key,
-
-            price: getPlans()[key].price,
-
-            method: "admin",
-
-            paid: true,
-
-            start: daysFromNow(0),
-
-            end: daysFromNow(30)
-
-        });
-
-        commitSubs(subscriptions);
-
-        notice("Service added for 30 days.");
-
-    }
-
-
-    // Reset password
-
-    function resetPassword(account) {
-
-        const password = prompt(
-
-            "New password for " + account.name +
-            " (minimum 4 characters):"
-
-        );
-
-        if (password === null) return;
-
-
-        if (password.length < 4) {
-
-            notice(
-
-                "Password must have at least 4 characters.",
-
-                true
-
-            );
-
-            return;
-
-        }
-
-
-        updateAccount(account.id, item => {
-
-            item.password = password;
-
-        });
-
-        notice("Password updated successfully.");
-
-    }
-
-
-    // Delete restaurant
-
-    function deleteRestaurant(account) {
-
-        const confirmed = confirm(
-
-            "Delete " + account.name +
-            " and all its subscriptions?"
-
-        );
-
-        if (!confirmed) return;
-
-
-        const updatedAccounts = getAccounts().filter(item => {
-
-            return !same(item.id, account.id);
-
-        });
-
-        saveAccounts(updatedAccounts);
-
-
-        const updatedSubscriptions =
-
-            getSubscriptions().filter(item => {
-
-                return !same(item.accountId, account.id);
-
-            });
-
-
-        commitSubs(updatedSubscriptions);
-
-        notice("Restaurant deleted successfully.");
-
-    }
-
-
-    // Render all restaurant accounts
-
-    function renderAccounts() {
-
-        const body = $("accounts-body");
-
-        body.replaceChildren();
-
-
-        const query = $("account-search")
-            .value
-            .trim()
-            .toLowerCase();
-
-
-        accounts().filter(account => {
-
-            const searchText = (
-
-                account.name + " " + account.email
-
-            ).toLowerCase();
-
-            return searchText.includes(query);
-
-        }).forEach(account => {
-
-
-            const accountStatus = account.active === false
-
-                ? "Disabled"
-
-                : "Active";
-
-
-            const agentNames = (account.services || [])
-
-                .map(planName)
-
-                .join(", ") || "None";
-
-
-            const toggleButton = button(
-
-                account.active === false ? "Enable" : "Disable",
-
-                () => {
-
-                    updateAccount(account.id, item => {
-
-                        item.active = item.active === false;
-
-                    });
-
-                }
-
-            );
-
-
-            row(body, [
-
-                account.name,
-
-                account.email,
-
-                agentNames,
-
-                badge(accountStatus),
-
-                actions(
-
-                    toggleButton,
-
-                    button("Add service", () => {
-
-                        addService(account);
-
-                    }),
-
-                    button("Reset password", () => {
-
-                        resetPassword(account);
-
-                    }),
-
-                    button("Delete", () => {
-
-                        deleteRestaurant(account);
-
-                    }, true)
-
-                )
-
-            ]);
-
-        });
-
-
-        empty(body, 5, "No matching restaurants.");
-
-    }
-
-
-    // ==========================================
-    // 11. CREATE RESTAURANT ACCOUNT
-    // ==========================================
-
-    function createRestaurant(event) {
-
-        event.preventDefault();
-
-
-        const form = event.currentTarget;
-
-        const fields = form.elements;
-
-
-        const name = fields["name"].value.trim();
-
-        const email = fields["email"]
-            .value
-            .trim()
-            .toLowerCase();
-
-        const password = fields["password"].value;
-
-
-        if (!name || password.length < 4) {
-
-            notice(
-
-                "Enter a valid restaurant name and password.",
-
-                true
-
-            );
-
-            return;
-
-        }
-
-
-        const list = getAccounts();
-
-
-        const emailExists = list.some(account => {
-
-            return String(account.email).toLowerCase() === email;
-
-        });
-
-
-        if (emailExists) {
-
-            notice("This email already has an account.", true);
-
-            return;
-
-        }
-
-
-        const id = nextId();
-
-
-        const newAccount = {
-
-            id: id,
-
-            role: "business",
-
-            name: name,
-
-            email: email,
-
-            password: password,
-
-            services: [],
-
-            active: true
-
-        };
-
-
-        list.push(newAccount);
-
-        saveAccounts(list);
-
-
-        const subscriptions = getSubscriptions();
-
-
-        const selectedServices = services.filter(service => {
-
-            return fields[service].checked;
-
-        });
-
-
-        selectedServices.forEach((service, index) => {
-
-            subscriptions.push({
-
-                id: id + index + 1,
-
-                accountId: id,
-
-                service: service,
-
-                price: getPlans()[service].price,
-
-                method: "admin",
-
-                paid: true,
-
-                start: daysFromNow(0),
-
-                end: daysFromNow(30)
-
-            });
-
-        });
-
-
-        commitSubs(subscriptions);
-
-        form.reset();
-
-        notice(
-
-            "Account created successfully for " + name + "."
-
-        );
-
-    }
-
-
-    // ==========================================
-    // 12. ACTIVITY PAGE
-    // ==========================================
-
-    function renderActivity() {
-
-        const body = $("activity-body");
-
-        body.replaceChildren();
-
-
-        const orders = getOrders();
-
-        const requests = getRequests();
-
-
-        accounts().forEach(account => {
-
-
-            const restaurantOrders = orders.filter(order => {
-
-                return same(order.businessId, account.id);
-
-            });
-
-
-            const restaurantRequests = requests.filter(request => {
-
-                return same(request.businessId, account.id);
-
-            });
-
-
-            const totalValue = restaurantOrders.reduce(
-
-                (total, order) => {
-
-                    return total + (Number(order.total) || 0);
-
-                },
-
-                0
-
-            );
-
-
-            row(body, [
-
-                account.name,
-
-                restaurantOrders.length,
-
-                money(totalValue),
-
-                restaurantRequests.length
-
-            ]);
-
-        });
-
-
-        empty(
-
-            body,
-            4,
-            "No restaurant accounts yet."
-
-        );
-
-    }
-
-
-    // ==========================================
-    // 13. PLANS AND PRICING
-    // ==========================================
-
-    function fillPlans() {
-
-        const plans = getPlans();
-
-        const fields = $("plans-form").elements;
-
-
-        services.forEach(service => {
-
-            fields[service + "-price"].value =
-
-                plans[service]?.price ?? 0;
-
-
-            fields[service + "-description"].value =
-
-                plans[service]?.description ?? "";
-
-        });
-
-    }
-
-
-    function updatePlans(event) {
-
-        event.preventDefault();
-
-
-        const fields = event.currentTarget.elements;
-
-        const plans = getPlans();
-
-
-        for (const service of services) {
-
-
-            const price = Number(
-
-                fields[service + "-price"].value
-
-            );
-
-
-            const description =
-
-                fields[service + "-description"].value.trim();
-
-
-            if (
-
-                !Number.isFinite(price) ||
-                price < 0 ||
-                !description
-
-            ) {
-
-                notice(
-
-                    "Enter valid prices and descriptions.",
-
-                    true
-
-                );
-
+        $("refresh").addEventListener("click", function() {
+            if (!requireLogin("superadmin")) {
                 return;
-
             }
 
+            syncServices();
+            fillPlans();
+            renderAdmin();
 
-            plans[service] = {
-
-                ...plans[service],
-
-                name: planName(service),
-
-                price: price,
-
-                description: description
-
-            };
-
-        }
-
-
-        savePlans(plans);
-
-        render();
-
-        notice(
-
-            "Plans saved. New subscriptions use the updated prices."
-
-        );
-
-    }
-
-
-    // ==========================================
-    // 14. RENDER DASHBOARD
-    // ==========================================
-
-    function render() {
-
-        $("fatal").hidden = true;
-
-
-        const renderFunctions = [
-
-            renderOverview,
-
-            renderSubs,
-
-            renderAccounts,
-
-            renderActivity
-
-        ];
-
-
-        renderFunctions.forEach(fn => {
-
-            try {
-
-                fn();
-
-            }
-
-            catch (error) {
-
-                fail(error);
-
-            }
-
+            notice("Dashboard refreshed.");
         });
 
-    }
+        $("sub-search").addEventListener("input", renderSubscriptions);
 
+        $("sub-filter").addEventListener("change", renderSubscriptions);
 
-    // ==========================================
-    // 15. INITIALIZE APPLICATION
-    // ==========================================
+        $("account-search").addEventListener("input", renderAccounts);
 
-    try {
+        $("create-form").addEventListener("submit", createRestaurant);
 
+        $("plans-form").addEventListener("submit", updatePlans);
 
-        // Temporary test mode or real login
-
-        const user = TEST_MODE
-
-            ? { role: "superadmin" }
-
-            : JSON.parse(
-
-                sessionStorage.getItem("currentUser") || "null"
-
-            );
-
-
-        if (user?.role !== "superadmin") {
-
-            location.replace("login.html");
-
-            return;
-
-        }
-
-
-        // Development mode indicator
-
-        $("mode-label").textContent = TEST_MODE
-
-            ? "Development mode"
-
-            : "Admin session";
-
-        $("mode-label").hidden = !TEST_MODE;
-
-
-        // Activate sidebar navigation
-
-        document.querySelectorAll(
-
-            "[data-panel], [data-go]"
-
-        ).forEach(btn => {
-
-            btn.addEventListener("click", () => {
-
-                showPanel(
-
-                    btn.dataset.panel || btn.dataset.go
-
-                );
-
-            });
-
-        });
-
-
-        window.addEventListener("hashchange", () => {
-
+        window.addEventListener("hashchange", function() {
             showPanel(location.hash.slice(1));
-
         });
 
+        window.addEventListener("storage", function() {
+            if (requireLogin("superadmin")) {
+                fillPlans();
+                renderAdmin();
+            }
+        });
+
+        window.addEventListener("pageshow", function(event) {
+            if (event.persisted) {
+                location.reload();
+            }
+        });
 
         showPanel(location.hash.slice(1));
 
-
-        // Logout
-
-        $("logout").addEventListener("click", () => {
-
-            sessionStorage.removeItem("currentUser");
-
-            location.href = "login.html";
-
-        });
-
-
-        // Refresh dashboard
-
-        $("refresh").addEventListener("click", safe(() => {
-
-            syncServices();
-
-            fillPlans();
-
-            render();
-
-            notice("Dashboard refreshed.");
-
-        }));
-
-
-        // Subscriptions search and filters
-
-        $("sub-search").addEventListener(
-
-            "input",
-
-            safe(renderSubs)
-
-        );
-
-
-        $("sub-filter").addEventListener(
-
-            "change",
-
-            safe(renderSubs)
-
-        );
-
-
-        // Search restaurant accounts
-
-        $("account-search").addEventListener(
-
-            "input",
-
-            safe(renderAccounts)
-
-        );
-
-
-        // Create restaurant
-
-        $("create-form").addEventListener(
-
-            "submit",
-
-            safe(createRestaurant)
-
-        );
-
-
-        // Update plans
-
-        $("plans-form").addEventListener(
-
-            "submit",
-
-            safe(updatePlans)
-
-        );
-
-
-        // Update dashboard when data changes in another tab
-
-        window.addEventListener("storage", safe(() => {
-
-            fillPlans();
-
-            render();
-
-        }));
-
-
-        // Synchronize and load all data
-
-        syncServices();
-
         fillPlans();
+        renderAdmin();
 
-        render();
+    } catch (error) {
+        document.body.hidden = false;
 
-
+        $("fatal").textContent = "Dashboard error: " + error.message;
+        $("fatal").hidden = false;
     }
+}
 
-    catch (error) {
-
-        fail(error);
-
-    }
-
-
-})();
+startAdmin();

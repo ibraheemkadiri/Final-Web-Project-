@@ -648,7 +648,6 @@
 }
 
 @media (max-width: 420px) {
-
     .sa-metrics {
         grid-template-columns: 1fr;
     }
@@ -656,5 +655,28 @@
     .sofra-admin .sa-main {
         padding: 16px;
     }
+}
 
+body.sofra-admin[hidden] {
+    display: none !important;
+}
+
+.sa-status.new {
+    background: #fff1df;
+    color: #a65b00;
+}
+
+.sa-status.contacted {
+    background: #e2f4e9;
+    color: #247448;
+}
+
+.sa-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#inquiries-body td {
+    vertical-align: middle;
+    overflow-wrap: anywhere;
 }

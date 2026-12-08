@@ -1,38 +1,597 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Waiter | AI Service Hub</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/bilal.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover Sofra AI Waiter, an intelligent digital ordering assistant for modern restaurants.">
+    <title>Sofra · AI Waiter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ibrahim.css">
+    <link rel="stylesheet" href="../css/ai-waiter.css">
+
+    <script defer src="../js/data.js"></script>
+    <script defer src="../js/ai-waiter.js"></script>
 </head>
-<body>
-  <nav><a class="brand" href="../index.html">AI Service Hub</a><div class="links"><a href="services.html">Services</a><a href="demo.html">Demo</a><a href="pricing-contact.html">Pricing &amp; Contact</a><a href="login.html">Login</a></div></nav>
-  <main>
-    <section class="hero section-dark">
-      <h1>AI Waiter</h1>
-      <p>Let guests explore your menu, ask about prices and place an order from their table.</p>
-      <a class="btn" href="demo.html">Try the demo</a>
-      <a class="secondary" href="login.html?intent=subscribe">Log in to subscribe</a>
+
+<body class="waiter-page">
+
+<header>
+    <nav>
+        <a href="../index.html" class="logo">Sofra</a>
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="demo.html">Demo</a>
+        <a href="pricing-contact.html">Pricing &amp; Contact</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="aw-hero">
+        <div class="aw-container aw-hero-grid">
+
+            <div class="aw-hero-content">
+                <span class="aw-eyebrow">SOFRA DIGITAL HOSPITALITY</span>
+
+                <h1>
+                    A smarter table.
+                    <span>A better experience.</span>
+                </h1>
+
+                <p>
+                    Give every guest their own intelligent ordering
+                    assistant. Explore menus, customize meals and
+                    confirm orders through one seamless experience.
+                </p>
+
+                <div class="aw-actions">
+                    <a href="#waiter-experience" class="aw-btn">
+                        Try the AI Waiter →
+                    </a>
+
+                    <a href="pricing-contact.html" class="aw-btn aw-outline">
+                        Explore pricing
+                    </a>
+                </div>
+
+                <div class="aw-trust">
+                    <span>✓ Digital ordering</span>
+                    <span>✓ Lebanese Arabic</span>
+                    <span>✓ Easy customization</span>
+                </div>
+            </div>
+
+            <div class="aw-preview">
+
+                <div class="aw-preview-top">
+                    <span>● ● ●</span>
+                    <strong>Sofra · Table 04</strong>
+                    <span class="aw-online">● ONLINE</span>
+                </div>
+
+                <div class="aw-preview-body">
+
+                    <div class="aw-preview-menu">
+                        <small>DIGITAL MENU</small>
+                        <h3>What are you craving?</h3>
+
+                        <div class="aw-preview-item">
+                            <span class="aw-food-icon">🍔</span>
+                            <div>
+                                <strong>Chicken Burger</strong>
+                                <small>Freshly prepared</small>
+                            </div>
+                            <b>$6.00</b>
+                        </div>
+
+                        <div class="aw-preview-item">
+                            <span class="aw-food-icon">🍟</span>
+                            <div>
+                                <strong>French Fries</strong>
+                                <small>Golden and crispy</small>
+                            </div>
+                            <b>$2.50</b>
+                        </div>
+
+                        <div class="aw-preview-item">
+                            <span class="aw-food-icon">🍋</span>
+                            <div>
+                                <strong>Lemonade</strong>
+                                <small>Fresh lemon juice</small>
+                            </div>
+                            <b>$2.00</b>
+                        </div>
+                    </div>
+
+                    <div class="aw-preview-chat">
+                        <small>AI WAITER</small>
+
+                        <div class="aw-chat-bubble aw-guest" dir="rtl">
+                            مرحبا، بدي برغر دجاج.
+                        </div>
+
+                        <div class="aw-chat-bubble aw-agent" dir="rtl">
+                            أهلا وسهلا! بتحب تضيف بطاطا؟
+                        </div>
+
+                        <div class="aw-chat-bubble aw-guest" dir="rtl">
+                            إيه، ومعها ليموناضة.
+                        </div>
+
+                        <div class="aw-chat-bubble aw-agent" dir="rtl">
+                            تمام! مجموع طلبك 10.50 دولار.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="aw-preview-bottom">
+                    <div>
+                        <small>ORDER TOTAL</small>
+                        <strong>$10.50</strong>
+                    </div>
+                    <span>✓ Ready to confirm</span>
+                </div>
+
+            </div>
+
+        </div>
     </section>
-    <div class="grid">
-      <section class="card"><h2>How an order works</h2>
-        <ol><li>A guest opens the waiter and asks to see the menu.</li>
-          <li>They choose an item and confirm their order.</li>
-          <li>Your team sees the order in the dashboard and marks it done when ready.</li></ol>
-      </section>
-      <section class="card"><h2>At the table</h2>
-        <p class="bubble"><strong>Guest</strong> How much is the fattoush?</p>
-        <p class="bubble reply"><strong>AI Waiter</strong> One bowl is $5. Would you like one?</p>
-        <p class="bubble"><strong>Guest</strong> Yes, one please.</p>
-        <p class="bubble reply"><strong>AI Waiter</strong> One fattoush confirmed!</p>
-      </section>
+
+    <section class="aw-features">
+        <div class="aw-container">
+
+            <div class="aw-heading">
+                <span class="aw-eyebrow">BUILT FOR MODERN RESTAURANTS</span>
+                <h2>Hospitality meets intelligence.</h2>
+                <p>
+                    Everything your guests need to enjoy a smoother
+                    ordering experience.
+                </p>
+            </div>
+
+            <div class="aw-feature-grid">
+
+                <article class="aw-feature">
+                    <span class="aw-feature-icon">▤</span>
+                    <h3>Digital menu</h3>
+                    <p>Explore restaurant items, categories and prices in one place.</p>
+                </article>
+
+                <article class="aw-feature">
+                    <span class="aw-feature-icon">✦</span>
+                    <h3>Intelligent assistant</h3>
+                    <p>Help customers discover menu items and answer common questions.</p>
+                </article>
+
+                <article class="aw-feature">
+                    <span class="aw-feature-icon">☷</span>
+                    <h3>Personalized orders</h3>
+                    <p>Collect quantities, preferences and special meal instructions.</p>
+                </article>
+
+                <article class="aw-feature">
+                    <span class="aw-feature-icon">✓</span>
+                    <h3>Order management</h3>
+                    <p>Organize confirmed orders for review by restaurant staff.</p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="aw-experience" id="waiter-experience">
+
+        <div class="aw-container">
+
+            <div class="aw-heading">
+                <span class="aw-eyebrow">INTERACTIVE PRODUCT EXPERIENCE</span>
+                <h2>Take a seat. Try it yourself.</h2>
+                <p>
+                    Explore our sample restaurant menu and experience
+                    how digital ordering works.
+                </p>
+            </div>
+
+            <div class="aw-app">
+
+                <div class="aw-app-header">
+                    <div>
+                        <strong>Sofra</strong>
+                        <span>Restaurant ordering experience</span>
+                    </div>
+
+                    <span class="aw-table-badge">TABLE 04 · DEMO</span>
+                </div>
+
+                <div class="aw-app-grid">
+
+                    <section class="aw-menu-panel">
+
+                        <span class="aw-eyebrow">OUR MENU</span>
+                        <h3>Discover your favorites</h3>
+
+                        <div class="aw-categories" id="aw-categories">
+                            <button type="button" class="active" data-category="All" aria-pressed="true">All</button>
+                            <button type="button" data-category="Burgers" aria-pressed="false">Burgers</button>
+                            <button type="button" data-category="Sides" aria-pressed="false">Sides</button>
+                            <button type="button" data-category="Drinks" aria-pressed="false">Drinks</button>
+                            <button type="button" data-category="Salads" aria-pressed="false">Salads</button>
+                        </div>
+
+                        <div class="aw-menu-grid" id="aw-menu"></div>
+
+                    </section>
+
+                    <section class="aw-chat-panel">
+
+                        <div class="aw-chat-header">
+                            <div class="aw-avatar">✦</div>
+                            <div>
+                                <h3>AI Waiter</h3>
+                                <small>● Interactive simulation</small>
+                            </div>
+                        </div>
+
+                        <div class="aw-chat-messages" id="aw-chat-messages" aria-live="polite">
+                            <div class="aw-chat-bubble aw-agent">
+                                Welcome to Sofra! Ask me about the menu,
+                                prices or recommendations.
+                            </div>
+
+                            <div class="aw-chat-bubble aw-agent" dir="rtl">
+                                أهلا وسهلا! كيف فيني ساعدك اليوم؟
+                            </div>
+                        </div>
+
+                        <div class="aw-quick-questions">
+                            <button type="button" data-question="What do you recommend?">Recommend something</button>
+                            <button type="button" data-question="Show me the drinks">Drinks</button>
+                            <button type="button" data-question="What is my total?">My total</button>
+                        </div>
+
+                        <form id="aw-chat-form" class="aw-chat-form">
+                            <input
+                                type="text"
+                                id="aw-chat-input"
+                                placeholder="Ask your waiter..."
+                                aria-label="Message to AI Waiter"
+                                maxlength="200"
+                                required
+                            >
+                            <button type="submit" aria-label="Send message">➤</button>
+                        </form>
+
+                    </section>
+
+                    <section class="aw-cart-panel">
+
+                        <span class="aw-eyebrow">YOUR ORDER</span>
+                        <h3>Order summary</h3>
+
+                        <div id="aw-cart"></div>
+
+                        <label for="aw-notes" class="aw-notes-label">
+                            Special instructions
+                        </label>
+
+                        <textarea
+                            id="aw-notes"
+                            rows="3"
+                            maxlength="250"
+                            placeholder="No onions, extra cheese..."
+                        ></textarea>
+
+                        <div class="aw-total">
+                            <span>Total</span>
+                            <strong id="aw-total">$0.00</strong>
+                        </div>
+
+                        <button type="button" id="aw-confirm" class="aw-btn" disabled>
+                            Confirm demo order
+                        </button>
+
+                        <button type="button" id="aw-clear" class="aw-clear">
+                            Clear order
+                        </button>
+
+                        <p id="aw-order-status" role="status"></p>
+
+                    </section>
+
+                </div>
+
+                <div class="aw-app-footer">
+                    <span>✦ Powered by Sofra</span>
+                    <span>Demo only · No real orders or payments</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="aw-process">
+
+        <div class="aw-container">
+
+            <div class="aw-heading">
+                <span class="aw-eyebrow">HOW IT WORKS</span>
+                <h2>From the menu to the kitchen.</h2>
+                <p>Four simple steps for a better dining experience.</p>
+            </div>
+
+            <div class="aw-steps">
+
+                <article>
+                    <span>01</span>
+                    <div class="aw-step-icon">▤</div>
+                    <h3>Open the menu</h3>
+                    <p>Guests explore available meals and prices.</p>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <div class="aw-step-icon">✦</div>
+                    <h3>Ask the waiter</h3>
+                    <p>Get assistance with choices and menu questions.</p>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <div class="aw-step-icon">☷</div>
+                    <h3>Customize the order</h3>
+                    <p>Choose quantities and add special instructions.</p>
+                </article>
+
+                <article>
+                    <span>04</span>
+                    <div class="aw-step-icon">✓</div>
+                    <h3>Confirm</h3>
+                    <p>Complete the order for restaurant staff to review.</p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="aw-business">
+
+        <div class="aw-container aw-business-grid">
+
+            <div>
+                <span class="aw-eyebrow">DESIGNED FOR RESTAURANT OWNERS</span>
+
+                <h2>More hospitality. Less complexity.</h2>
+
+                <p>
+                    Give your staff more time to focus on guests
+                    while Sofra helps organize the ordering experience.
+                </p>
+
+                <ul class="aw-check-list">
+                    <li>Reduce repetitive menu questions</li>
+                    <li>Collect clear customer instructions</li>
+                    <li>Provide a consistent ordering experience</li>
+                    <li>Review orders through your restaurant dashboard</li>
+                    <li>Manage your subscription from one account</li>
+                </ul>
+
+                <a href="pricing-contact.html" class="aw-btn">
+                    Discover our plans →
+                </a>
+            </div>
+
+            <div class="aw-business-preview">
+
+                <div class="aw-business-header">
+                    <strong>Restaurant Dashboard</strong>
+                    <span>Sample activity</span>
+                </div>
+
+                <div class="aw-stats">
+                    <div>
+                        <small>Today's orders</small>
+                        <strong>24</strong>
+                    </div>
+                    <div>
+                        <small>Completed</small>
+                        <strong>19</strong>
+                    </div>
+                    <div>
+                        <small>Preparing</small>
+                        <strong>5</strong>
+                    </div>
+                </div>
+
+                <h3>Recent orders</h3>
+
+                <div class="aw-business-order">
+                    <div>
+                        <strong>Order #1042</strong>
+                        <small>Table 04 · $10.50</small>
+                    </div>
+                    <span class="aw-preparing">Preparing</span>
+                </div>
+
+                <div class="aw-business-order">
+                    <div>
+                        <strong>Order #1041</strong>
+                        <small>Table 02 · $18.00</small>
+                    </div>
+                    <span class="aw-completed">Completed</span>
+                </div>
+
+                <div class="aw-business-order">
+                    <div>
+                        <strong>Order #1040</strong>
+                        <small>Table 07 · $15.50</small>
+                    </div>
+                    <span class="aw-completed">Completed</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="aw-faq">
+
+        <div class="aw-container">
+
+            <div class="aw-heading">
+                <span class="aw-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+                <h2>Good questions. Simple answers.</h2>
+            </div>
+
+            <div class="aw-faq-list">
+
+                <details>
+                    <summary>What is Sofra AI Waiter?</summary>
+                    <p>
+                        A digital ordering assistant designed to help restaurant
+                        guests explore menus, ask questions and place orders.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Can customers customize their meals?</summary>
+                    <p>
+                        Yes. Customers can select quantities and include
+                        special instructions with their orders.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Does the assistant support Arabic?</summary>
+                    <p>
+                        The interactive demonstration includes English and
+                        Lebanese Arabic responses to supported menu questions.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Does the demo place real orders?</summary>
+                    <p>
+                        No. This public demonstration is a simulation.
+                        It does not send orders to a real restaurant.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Can I subscribe to both Sofra agents?</summary>
+                    <p>
+                        Yes. AI Waiter and AI Call Center are available
+                        as separate subscription services.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How much does AI Waiter cost?</summary>
+                    <p id="aw-faq-price">
+                        Visit our pricing page for current subscription details.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="aw-pricing">
+
+        <div class="aw-container aw-pricing-grid">
+
+            <div>
+                <span class="aw-eyebrow">YOUR NEXT DIGITAL TEAM MEMBER</span>
+
+                <h2>Upgrade every table.</h2>
+
+                <p>
+                    Discover a smarter ordering experience with Sofra AI Waiter.
+                </p>
+
+                <a href="demo.html?agent=waiter" class="aw-text-link">
+                    Explore the full demo →
+                </a>
+            </div>
+
+            <div class="aw-price-card">
+                <span>SOFRA AI WAITER</span>
+
+                <div class="aw-price">
+                    <strong id="aw-price">—</strong>
+                    <small>/ month</small>
+                </div>
+
+                <p id="aw-plan-description">
+                    Intelligent digital ordering for restaurants.
+                </p>
+
+                <a href="pricing-contact.html" class="aw-btn">
+                    View subscription plans →
+                </a>
+
+                <small>Flexible monthly subscription</small>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="sofra-footer">
+    <div class="sf-container">
+
+        <div class="sf-brand">
+            <a href="../index.html" class="sf-logo">Sofra<span>.</span></a>
+            <p>Intelligent AI agents for modern restaurants.</p>
+            <p>Better service. Smarter operations.</p>
+        </div>
+
+        <div class="sf-column">
+            <h4>Explore</h4>
+            <a href="../index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="demo.html">Live Demo</a>
+            <a href="pricing-contact.html">Pricing & Contact</a>
+        </div>
+
+        <div class="sf-column">
+            <h4>Our Solutions</h4>
+            <a href="ai-waiter.html">AI Waiter</a>
+            <a href="ai-call-center.html">AI Call Center</a>
+        </div>
+
+        <div class="sf-column">
+            <h4>Get Started</h4>
+            <a href="login.html">My Account</a>
+            <a href="pricing-contact.html">Contact Us</a>
+            <a href="demo.html">Try a Demo</a>
+        </div>
+
     </div>
-    <section class="card"><h2>For your restaurant</h2>
-      <p>Guests can check prices while your staff serves other tables. Your team can update the menu in one place and see which orders still need attention.</p>
-    </section>
-  </main>
-  <footer>© 2026 AI Service Hub</footer>
-</body>
+
+    <div class="sf-bottom">
+        <p>© 2026 Sofra. All rights reserved.</p>
+        <p>Built for the future of hospitality.</p>
+    </div>
+</footer>
+
+
+<script defer src="../js/main.js"></script></body>
 </html>

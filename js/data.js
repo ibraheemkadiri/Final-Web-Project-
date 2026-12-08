@@ -1,116 +1,303 @@
-const defaultAccounts = [
-  { id: 1, role: "superadmin", email: "admin@hub.com", password: "admin123" },
-  { id: 2, role: "business", name: "Beirut Grill", email: "grill@demo.com",
-    password: "1234", services: ["waiter"], active: true },
-  { id: 3, role: "business", name: "Zahle Clinic", email: "clinic@demo.com",
-    password: "1234", services: ["waiter", "callcenter"], active: true }
-];
+
+const dataPath = document.currentScript
+    .getAttribute("src")
+    .replace("js/data.js", "data/");
+
+let dataLoading;
+
+async function loadInitialData() {
+    if (localStorage.getItem("accounts") === null) {
+        const response = await fetch(dataPath + "accounts.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load accounts.");
+        }
+
+        const accounts = await response.json();
+        saveAccounts(accounts);
+    }
+
+    if (localStorage.getItem("plans") === null) {
+        const response = await fetch(dataPath + "plans.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load plans.");
+        }
+
+        const plans = await response.json();
+        savePlans(plans);
+    }
+}
+
+function initializeData() {
+    if (!dataLoading) {
+        dataLoading = loadInitialData();
+    }
+
+    return dataLoading;
+}
 
 function getAccounts() {
-  return JSON.parse(localStorage.getItem("accounts")) || defaultAccounts;
+    return JSON.parse(localStorage.getItem("accounts")) || [];
 }
 
 function saveAccounts(accounts) {
-  localStorage.setItem("accounts", JSON.stringify(accounts));
+    localStorage.setItem("accounts", JSON.stringify(accounts));
+}
+
+function getPlans() {
+    return JSON.parse(localStorage.getItem("plans")) || {};
+}
+
+function savePlans(plans) {
+    localStorage.setItem("plans", JSON.stringify(plans));
 }
 
 function getOrders() {
-  return JSON.parse(localStorage.getItem("orders")) || [];
+    return JSON.parse(localStorage.getItem("orders")) || [];
 }
+
 function saveOrders(orders) {
-  localStorage.setItem("orders", JSON.stringify(orders));
+    localStorage.setItem("orders", JSON.stringify(orders));
 }
+
 function getRequests() {
-  return JSON.parse(localStorage.getItem("requests")) || [];
+    return JSON.parse(localStorage.getItem("requests")) || [];
 }
+
 function saveRequests(requests) {
-  localStorage.setItem("requests", JSON.stringify(requests));
-}// ----- Plans (the super admin can edit them) -----
-const defaultPlans = {
-  waiter:     { name: "AI Waiter",      price: 49, description: "Takes dine-in and takeaway orders from your customers." },
-  callcenter: { name: "AI Call Center", price: 79, description: "Answers phone calls and records customer requests." }
-};
-function getPlans() {
-  return JSON.parse(localStorage.getItem("plans")) || defaultPlans;
-}
-function savePlans(plans) {
-  localStorage.setItem("plans", JSON.stringify(plans));
+    localStorage.setItem("requests", JSON.stringify(requests));
 }
 
-// ----- Dates -----
+function getInquiries() {
+    return JSON.parse(localStorage.getItem("sofraInquiries")) || [];
+}
+
+function saveInquiries(inquiries) {
+    localStorage.setItem("sofraInquiries", JSON.stringify(inquiries));
+}
+
 function addDays(dateString, days) {
-  const d = new Date(dateString);
-  d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+    const date = new Date(dateString);
+    date.setDate(date.getDate() + days);
+
+    return date.toISOString().slice(0, 10);
 }
+
 function daysFromNow(days) {
-  return addDays(new Date().toISOString().slice(0, 10), days);
+    const today = new Date().toISOString().slice(0, 10);
+
+    return addDays(today, days);
 }
+
 function daysLeft(sub) {
-  return Math.ceil((new Date(sub.end) - new Date()) / 86400000);
+    const end = new Date(sub.end);
+    const today = new Date(
+        new Date().toISOString().slice(0, 10)
+    );
+
+    return (end - today) / 86400000;
 }
 
-// ----- Subscriptions -----
-// { id, accountId, service: "waiter" | "callcenter", price, method: "card" | "cash" | "transfer", paid: true/false, start, end }
 const defaultSubscriptions = [
-  { id: 1, accountId: 2, service: "waiter",     price: 49, method: "card",     paid: true,  start: daysFromNow(-25), end: daysFromNow(5) },
-  { id: 2, accountId: 3, service: "waiter",     price: 49, method: "transfer", paid: true,  start: daysFromNow(-10), end: daysFromNow(20) },
-  { id: 3, accountId: 3, service: "callcenter", price: 79, method: "card",     paid: true,  start: daysFromNow(-40), end: daysFromNow(-10) },
-  { id: 4, accountId: 2, service: "callcenter", price: 79, method: "cash",     paid: false, start: daysFromNow(0),   end: daysFromNow(30) }
+    {
+        id: 1,
+        accountId: 2,
+        service: "waiter",
+        price: 49,
+        method: "card",
+        paid: true,
+        start: daysFromNow(-25),
+        end: daysFromNow(5)
+    },
+    {
+        id: 2,
+        accountId: 3,
+        service: "waiter",
+        price: 49,
+        method: "transfer",
+        paid: true,
+        start: daysFromNow(-10),
+        end: daysFromNow(20)
+    },
+    {
+        id: 3,
+        accountId: 3,
+        service: "callcenter",
+        price: 79,
+        method: "card",
+        paid: true,
+        start: daysFromNow(-40),
+        end: daysFromNow(-10)
+    },
+    {
+        id: 4,
+        accountId: 2,
+        service: "callcenter",
+        price: 79,
+        method: "cash",
+        paid: false,
+        start: daysFromNow(0),
+        end: daysFromNow(30)
+    }
 ];
+
 function getSubscriptions() {
-  return JSON.parse(localStorage.getItem("subscriptions")) || defaultSubscriptions;
-}
-function saveSubscriptions(subs) {
-  localStorage.setItem("subscriptions", JSON.stringify(subs));
+    const saved = localStorage.getItem("subscriptions");
+
+    if (saved === null) {
+        saveSubscriptions(defaultSubscriptions);
+        return defaultSubscriptions;
+    }
+
+    return JSON.parse(saved);
 }
 
-// Status of one subscription
+function saveSubscriptions(subscriptions) {
+    localStorage.setItem(
+        "subscriptions",
+        JSON.stringify(subscriptions)
+    );
+}
+
 function subscriptionStatus(sub) {
-  if (!sub.paid) return "Pending payment";
-  const days = daysLeft(sub);
-  if (days < 0) return "Expired";
-  if (days <= 7) return "Expiring soon";
-  return "Active";
+    if (!sub.paid) {
+        return "Pending payment";
+    }
+
+    const days = daysLeft(sub);
+
+    if (days < 0) {
+        return "Expired";
+    }
+
+    if (days <= 7) {
+        return "Expiring soon";
+    }
+
+    return "Active";
 }
 
-// A restaurant calls this when it subscribes (card = paid now, cash/transfer = waits for the admin)
 function addSubscription(accountId, service, method) {
-  const subs = getSubscriptions();
-  const sub = {
-    id: Date.now(), accountId, service, method,
-    price: getPlans()[service].price,
-    paid: method === "card",
-    start: daysFromNow(0), end: daysFromNow(30)
-  };
-  subs.push(sub);
-  saveSubscriptions(subs);
-  syncServices();
-  return sub;
+    const subscriptions = getSubscriptions();
+    const plans = getPlans();
+
+    const sub = {
+        id: Date.now(),
+        accountId: accountId,
+        service: service,
+        method: method,
+        price: plans[service].price,
+        paid: method === "card",
+        start: daysFromNow(0),
+        end: daysFromNow(30)
+    };
+
+    subscriptions.push(sub);
+    saveSubscriptions(subscriptions);
+    syncServices();
+
+    return sub;
 }
 
-// account.services = only the agents with a paid, not expired subscription
 function syncServices() {
-  const accounts = getAccounts();
-  const subs = getSubscriptions();
-  accounts.forEach(account => {
-    if (account.role !== "business") return;
-    account.services = subs
-      .filter(s => s.accountId === account.id && s.paid && daysLeft(s) >= 0)
-      .map(s => s.service);
-  });
-  saveAccounts(accounts);
+    const accounts = getAccounts();
+    const subscriptions = getSubscriptions();
+
+    accounts.forEach(function(account) {
+        if (account.role === "business") {
+            account.services = [];
+
+            subscriptions.forEach(function(sub) {
+                if (
+                    String(sub.accountId) === String(account.id) &&
+                    sub.paid &&
+                    daysLeft(sub) >= 0
+                ) {
+                    if (!account.services.includes(sub.service)) {
+                        account.services.push(sub.service);
+                    }
+                }
+            });
+        }
+    });
+
+    saveAccounts(accounts);
 }
 
 function getAccountName(id) {
-  const account = getAccounts().find(a => a.id === id);
-  return account ? account.name : "Unknown";
+    const account = getAccounts().find(function(item) {
+        return String(item.id) === String(id);
+    });
+
+    if (account) {
+        return account.name || account.email;
+    }
+
+    return "Unknown";
 }
 
-// Pages that need a logged-in user (for example AI Waiter / AI Call Center details)
-function requireLogin() {
-  if (!sessionStorage.getItem("currentUser")) {
-    sessionStorage.setItem("returnTo", window.location.href);
-    window.location.href = "login.html";
-  }
+function getCurrentUser() {
+    const saved = sessionStorage.getItem("currentUser");
+
+    if (!saved) {
+        return null;
+    }
+
+    if (localStorage.getItem("accounts") === null) {
+        return null;
+    }
+
+    try {
+        const user = JSON.parse(saved);
+
+        const account = getAccounts().find(function(item) {
+            return (
+                String(item.id) === String(user.id) &&
+                item.role === user.role &&
+                item.active !== false
+            );
+        });
+
+        if (!account) {
+            sessionStorage.removeItem("currentUser");
+            return null;
+        }
+
+        delete account.password;
+
+        return account;
+
+    } catch (error) {
+        sessionStorage.removeItem("currentUser");
+        return null;
+    }
+}
+
+function requireLogin(role) {
+    const user = getCurrentUser();
+
+    if (!user) {
+        location.replace("login.html");
+        return null;
+    }
+
+    if (role && user.role !== role) {
+        if (user.role === "superadmin") {
+            location.replace("super-admin.html");
+        } else {
+            location.replace("business-dashboard.html");
+        }
+
+        return null;
+    }
+
+    return user;
+}
+
+function logoutUser() {
+    sessionStorage.removeItem("currentUser");
+    sessionStorage.removeItem("returnTo");
+
+    location.replace("login.html");
 }

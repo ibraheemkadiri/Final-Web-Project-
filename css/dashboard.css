@@ -1,0 +1,359 @@
+
+.business-dashboard {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 100vh;
+    background: #f6f7fa;
+    color: #14213d;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.business-dashboard[hidden],
+.business-dashboard [hidden] {
+    display: none !important;
+}
+
+.bd-sidebar {
+    background: #14213d;
+    color: #f4ede0;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: auto;
+}
+
+.bd-logo {
+    color: #f4ede0;
+    font: bold 36px Georgia, serif;
+    text-decoration: none;
+    padding: 0 12px 24px;
+}
+
+.bd-logo span {
+    color: #ff6b58;
+}
+
+.bd-logo small {
+    display: block;
+    font: 11px "Segoe UI", sans-serif;
+    letter-spacing: 1.3px;
+    color: #a8b4ca;
+    margin-top: 6px;
+}
+
+.bd-label {
+    color: #a8b4ca;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 12px 12px 4px;
+}
+
+.bd-navigation {
+    display: grid;
+    gap: 5px;
+}
+
+.bd-sidebar button,
+.bd-sidebar > a:not(.bd-logo) {
+    border: none;
+    background: transparent;
+    color: #dce4f2;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: left;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bd-sidebar button:hover,
+.bd-sidebar > a:not(.bd-logo):hover {
+    background: #243452;
+    color: white;
+}
+
+.bd-navigation button[aria-pressed="true"] {
+    background: #33415d;
+    color: white;
+    box-shadow: inset 3px 0 #ff6b58;
+}
+
+.bd-sidebar .bd-logout {
+    margin-top: auto;
+    background: #243452;
+}
+
+.business-dashboard .bd-main {
+    max-width: none;
+    width: 100%;
+    min-width: 0;
+    padding: 32px;
+}
+
+.bd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+.bd-header h1 {
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 5px 0;
+}
+
+.bd-header p,
+.bd-description {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.bd-header p:first-child {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.bd-session {
+    background: #e5f6ed;
+    color: #176b43;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bd-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.business-dashboard .card {
+    background: white;
+    border: 1px solid #e5e9ef;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px #14213d08;
+    min-width: 0;
+}
+
+.bd-metrics .card {
+    border-top: 3px solid #ff6b58;
+    transition: 0.2s;
+}
+
+.bd-metrics .card:hover {
+    transform: translateY(-3px);
+}
+
+.bd-metrics p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.bd-metrics strong {
+    display: block;
+    font-size: 30px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.bd-metrics small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.bd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.bd-agent h3 {
+    margin-top: 15px;
+}
+
+.bd-agent p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.bd-active {
+    display: inline-block;
+    color: #176b43;
+    background: #e5f6ed;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bd-agent a {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 13px;
+}
+
+.business-dashboard .btn {
+    background: #ff6b58;
+    color: #14213d;
+    border: none;
+    font-weight: 700;
+}
+
+.bd-table {
+    overflow-x: auto;
+}
+
+.bd-table table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+}
+
+.bd-table th,
+.bd-table td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+.bd-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.bd-description {
+    margin-bottom: 20px;
+}
+
+.bd-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.bd-actions .btn {
+    margin-top: 0;
+}
+
+.business-dashboard input,
+.business-dashboard textarea {
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 5px;
+}
+
+.business-dashboard input:focus,
+.business-dashboard textarea:focus {
+    outline: none;
+    border-color: #ff6b58;
+    box-shadow: 0 0 0 3px #ff6b5820;
+}
+
+.business-dashboard .menu-row {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+}
+
+.business-dashboard .menu-row button {
+    color: #a62620;
+    background: #fde8e7;
+    border: none;
+}
+
+.business-dashboard .panel li {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.bd-empty {
+    padding: 24px;
+    background: #fff0d6;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.bd-empty p {
+    margin-bottom: 15px;
+}
+
+#feedback:not(:empty) {
+    padding: 12px;
+    background: #e5f6ed;
+    color: #176b43;
+    border-radius: 8px;
+}
+
+.bd-footer {
+    background: transparent;
+    color: #64748b;
+    text-align: left;
+    padding: 20px 0;
+    font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+    .bd-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .business-dashboard {
+        display: block;
+    }
+
+    .bd-sidebar {
+        position: static;
+        height: auto;
+        padding: 20px;
+    }
+
+    .bd-navigation {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .business-dashboard .bd-main {
+        padding: 20px;
+    }
+
+    .bd-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .bd-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .business-dashboard .menu-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bd-agent a {
+        display: block;
+        margin: 12px 0 0;
+    }
+}

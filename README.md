@@ -1,83 +1,88 @@
-# AI Service Hub
 
-A website where businesses can subscribe to AI assistants for customer service. Built for **COSC 333 - Web Programming** at Rafik Hariri University (RHU), Fall 2026, under Dr. Roaa Soloh.
+# Sofra — AI Service Hub
 
-## About the Project
+Sofra is a frontend platform that demonstrates AI-powered customer service solutions for businesses.
 
-AI Service Hub starts with two services:
+## Services
 
-- **AI Waiter:** helps restaurant customers ask about the menu and place orders.
-- **AI Call Center:** answers common questions and records customer requests.
+- AI Waiter
+- AI Call Center
 
-Visitors cannot create accounts. Only the **Super Admin** creates business accounts, assigns services, and disables access. Each business logs in to a private dashboard that shows only the services it subscribed to.
+## Features
 
-The assistants are text-based with scripted replies in JavaScript (no real AI backend).
-
-## Team
-
-| Name | Pages |
-|---|---|
-| Ibrahim Kadiri | Home, Pricing & Contact, Super Admin |
-| Bilal | Login, Business Dashboard, AI Waiter |
-| Fadi | Services Overview, Interactive Demo, AI Call Center |
-
-## Pages (9)
-
-| # | Page | File | Owner |
-|---|---|---|---|
-| 1 | Home | `index.html` | Ibrahim |
-| 2 | Pricing & Contact | `pages/pricing-contact.html` | Ibrahim |
-| 3 | Super Admin Dashboard | `pages/super-admin.html` | Ibrahim |
-| 4 | Secure Login | `pages/login.html` | Bilal |
-| 5 | Business Dashboard | `pages/business-dashboard.html` | Bilal |
-| 6 | AI Waiter | `pages/ai-waiter.html` | Bilal |
-| 7 | Services Overview | `pages/services.html` | Fadi |
-| 8 | Interactive Demo | `pages/demo.html` | Fadi |
-| 9 | AI Call Center | `pages/ai-call-center.html` | Fadi |
+- Interactive service demonstrations
+- Business dashboard
+- Super admin dashboard
+- Demo login and logout
+- Subscription management
+- Dynamic pricing
+- Custom restaurant menus
+- Custom knowledge base
+- Order and request management
+- Contact inquiries
+- Responsive design
 
 ## Technologies
 
-- HTML5 (semantic elements, forms, tables)
-- CSS3 (Flexbox, media queries, mobile-first)
-- Vanilla JavaScript (DOM, events)
-- `localStorage` and `sessionStorage` with JSON for client-side data
-
-## Design
-
-| Color | Hex |
-|---|---|
-| Navy | `#14213D` |
-| Cream | `#F4EDE0` |
-| Coral | `#FF6B58` |
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- JSON
+- Fetch API
+- LocalStorage
+- SessionStorage
+- Git and GitHub
 
 ## Project Structure
 
-```
-Final-Web-Project-/
-├── index.html
-├── pages/        # all other pages
-├── css/          # style.css (shared) + one CSS file per member
-├── js/           # data.js (shared data functions) + page scripts
-├── images/
-└── README.md
-```
+    index.html
+    pages/
+    css/
+    js/
+    data/
+        accounts.json
+        plans.json
+        demo-data.json
+    README.md
 
 ## Demo Accounts
 
 | Role | Email | Password |
 |---|---|---|
 | Super Admin | admin@hub.com | admin123 |
-| Restaurant (AI Waiter only) | grill@demo.com | 1234 |
-| Business (both services) | clinic@demo.com | 1234 |
+| Beirut Grill | grill@demo.com | 1234 |
+| Zahle Clinic | clinic@demo.com | 1234 |
+
+Service availability depends on the subscription status.
+
+## Team
+
+- Ibrahim Kadiri
+- Bilal
+- Fadi
 
 ## How to Run
 
-1. Clone the repository: `git clone https://github.com/ibraheemkadiri/Final-Web-Project-.git`
-2. Open the folder in VS Code.
-3. Open `index.html` in a browser (or use the Live Server extension).
+1. Clone the repository.
+2. Open the project in VS Code.
+3. Run index.html using Live Server.
 
-## Team Workflow
+## Data Management
 
-- Each member works on their own branch and edits only their own files.
-- Changes reach `main` through Pull Requests.
-- Shared files (`style.css`, `data.js`) are changed only after agreeing as a team.
+Initial data is loaded from JSON files using the Fetch API.
+
+LocalStorage stores accounts, subscriptions, plans, menus, orders, requests and inquiries.
+
+SessionStorage manages the current login session.
+
+## Limitations
+
+Sofra is a frontend demonstration.
+
+AI conversations are simulated using JavaScript.
+
+Authentication and data storage are client-side only.
+
+Data is not synchronized between different browsers or devices.
+
+Demo credentials are publicly accessible and must not be used for real accounts.

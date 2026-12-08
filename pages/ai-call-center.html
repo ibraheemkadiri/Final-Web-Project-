@@ -1,24 +1,652 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Call Center</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Sofra AI Call Center, your intelligent restaurant phone assistant.">
+    <title>Sofra · AI Call Center</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ibrahim.css">
+    <link rel="stylesheet" href="../css/ai-call-center.css">
+
+    <script defer src="../js/data.js"></script>
+    <script defer src="../js/ai-call-center.js"></script>
 </head>
-<body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="demo.html">Demo</a>
-    <a href="pricing-contact.html">Pricing & Contact</a>
-    <a href="login.html">Login</a>
-  </nav>
 
-  <main>
-    <h1>AI Call Center</h1>
-  </main>
+<body class="call-page">
 
-  <footer>© 2026 AI Service Hub</footer>
-</body>
+<header>
+    <nav>
+        <a href="../index.html" class="logo">Sofra</a>
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="demo.html">Demo</a>
+        <a href="pricing-contact.html">Pricing & Contact</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="cc-hero">
+
+        <div class="cc-container cc-hero-layout">
+
+            <div class="cc-hero-content">
+
+                <span class="cc-eyebrow">SOFRA VOICE INTELLIGENCE</span>
+
+                <h1>
+                    Every call matters.
+                    <span>Let AI answer.</span>
+                </h1>
+
+                <p>
+                    Meet your intelligent restaurant phone assistant.
+                    Sofra AI Call Center handles customer conversations,
+                    understands orders and organizes requests so your
+                    team can focus on serving customers.
+                </p>
+
+                <div class="cc-hero-buttons">
+
+                    <a href="demo.html?agent=callcenter" class="cc-btn">
+                        Experience the demo →
+                    </a>
+
+                    <a href="pricing-contact.html" class="cc-btn cc-btn-outline">
+                        View pricing
+                    </a>
+
+                </div>
+
+                <div class="cc-trust-points">
+                    <span>✓ Lebanese Arabic</span>
+                    <span>✓ Order understanding</span>
+                    <span>✓ Organized requests</span>
+                </div>
+
+            </div>
+
+            <div class="cc-hero-visual">
+
+                <div class="cc-call-window">
+
+                    <div class="cc-window-header">
+
+                        <div class="cc-dots">
+                            <i></i><i></i><i></i>
+                        </div>
+
+                        <strong>Sofra · Incoming Call</strong>
+
+                        <span class="cc-live">
+                            ● DEMO
+                        </span>
+
+                    </div>
+
+                    <div class="cc-call-body">
+
+                        <div class="cc-call-info">
+
+                            <div class="cc-phone-circle">
+                                <span>☎</span>
+                            </div>
+
+                            <h3>Restaurant Assistant</h3>
+
+                            <p>Customer call simulation</p>
+
+                            <div class="cc-timer" id="cc-timer">
+                                00:00
+                            </div>
+
+                            <div class="cc-waveform" id="cc-waveform"></div>
+
+                            <span class="cc-speaking" id="cc-call-status">
+                                Ready for demo
+                            </span>
+
+                        </div>
+
+                        <div class="cc-conversation">
+
+                            <div class="cc-conversation-header">
+                                <span>Conversation transcript</span>
+                                <span>AR</span>
+                            </div>
+
+                            <div class="cc-messages" id="cc-messages">
+
+                                <div class="cc-message customer-message" dir="rtl">
+                                    مرحبا، بدي أطلب بيتزا.
+                                </div>
+
+                                <div class="cc-message agent-message" dir="rtl">
+                                    أهلا وسهلا! أي نوع بيتزا بتحب؟
+                                </div>
+
+                                <div class="cc-message customer-message" dir="rtl">
+                                    بيبروني، ومعها ليموناضة.
+                                </div>
+
+                                <div class="cc-message agent-message" dir="rtl">
+                                    تمام! بدك الطلب توصيل أو استلام؟
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cc-window-footer">
+
+                        <button type="button" id="cc-demo-button" class="cc-demo-button">
+                            <span>▶</span> Play call simulation
+                        </button>
+
+                        <span>Sample interaction</span>
+
+                    </div>
+
+                </div>
+
+                <div class="cc-floating-tag">
+                    <span>✦</span>
+                    Intelligent conversations
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cc-intro">
+
+        <div class="cc-container">
+
+            <div class="cc-section-heading">
+
+                <span class="cc-eyebrow">MORE THAN ANSWERING CALLS</span>
+
+                <h2>Your restaurant's voice assistant.</h2>
+
+                <p>
+                    From the first greeting to the final order details,
+                    Sofra helps organize customer phone interactions.
+                </p>
+
+            </div>
+
+            <div class="cc-feature-grid">
+
+                <article class="cc-feature-card">
+
+                    <div class="cc-feature-icon">☎</div>
+
+                    <h3>Answer customer calls</h3>
+
+                    <p>
+                        Provide a consistent customer greeting
+                        and handle common restaurant inquiries.
+                    </p>
+
+                </article>
+
+                <article class="cc-feature-card">
+
+                    <div class="cc-feature-icon">◉</div>
+
+                    <h3>Understand conversations</h3>
+
+                    <p>
+                        Understand customer requests and collect
+                        important information during the conversation.
+                    </p>
+
+                </article>
+
+                <article class="cc-feature-card">
+
+                    <div class="cc-feature-icon">▤</div>
+
+                    <h3>Extract order details</h3>
+
+                    <p>
+                        Organize items, quantities, delivery details
+                        and special customer instructions.
+                    </p>
+
+                </article>
+
+                <article class="cc-feature-card">
+
+                    <div class="cc-feature-icon">◈</div>
+
+                    <h3>Support your team</h3>
+
+                    <p>
+                        Turn customer conversations into structured
+                        requests that restaurant staff can review.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cc-how">
+
+        <div class="cc-container cc-how-layout">
+
+            <div class="cc-how-content">
+
+                <span class="cc-eyebrow">HOW IT WORKS</span>
+
+                <h2>From hello to order confirmation.</h2>
+
+                <p>
+                    A simple process designed to make restaurant
+                    phone interactions more organized.
+                </p>
+
+                <div class="cc-process-list">
+
+                    <article class="cc-process-item">
+
+                        <span class="cc-number">01</span>
+
+                        <div>
+                            <h3>Customer calls</h3>
+
+                            <p>
+                                A customer contacts the restaurant
+                                to place an order or ask a question.
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <article class="cc-process-item">
+
+                        <span class="cc-number">02</span>
+
+                        <div>
+                            <h3>AI understands</h3>
+
+                            <p>
+                                The assistant follows the conversation,
+                                identifies the request and asks for
+                                missing information.
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <article class="cc-process-item">
+
+                        <span class="cc-number">03</span>
+
+                        <div>
+                            <h3>Request gets organized</h3>
+
+                            <p>
+                                Order items, customer details and
+                                delivery information are organized
+                                into a structured request.
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <article class="cc-process-item">
+
+                        <span class="cc-number">04</span>
+
+                        <div>
+                            <h3>Restaurant reviews</h3>
+
+                            <p>
+                                Your restaurant team can review
+                                the collected information and
+                                process the request.
+                            </p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+            <div class="cc-order-card">
+
+                <div class="cc-order-header">
+
+                    <div>
+                        <span>SOFRA</span>
+                        <h3>Extracted request</h3>
+                    </div>
+
+                    <span class="cc-order-status">
+                        DEMO
+                    </span>
+
+                </div>
+
+                <div class="cc-order-body">
+
+                    <div class="cc-order-row">
+                        <span>Customer</span>
+                        <strong>Demo Customer</strong>
+                    </div>
+
+                    <div class="cc-order-row">
+                        <span>Order type</span>
+                        <strong>Delivery</strong>
+                    </div>
+
+                    <div class="cc-order-row">
+                        <span>Language</span>
+                        <strong>Lebanese Arabic</strong>
+                    </div>
+
+                    <div class="cc-order-divider"></div>
+
+                    <h4>Order items</h4>
+
+                    <div class="cc-item">
+                        <span>🍕 Pepperoni Pizza × 1</span>
+                        <strong>$12.00</strong>
+                    </div>
+
+                    <div class="cc-item">
+                        <span>🥤 Lemonade × 1</span>
+                        <strong>$2.00</strong>
+                    </div>
+
+                    <div class="cc-order-divider"></div>
+
+                    <div class="cc-order-total">
+                        <span>Example total</span>
+                        <strong>$14.00</strong>
+                    </div>
+
+                    <div class="cc-order-note">
+                        <span>Customer request</span>
+                        <p>Delivery order. Confirm address before processing.</p>
+                    </div>
+
+                    <div class="cc-ready">
+                        ✓ Request organized for review
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cc-language">
+
+        <div class="cc-container cc-language-layout">
+
+            <div>
+
+                <span class="cc-eyebrow">MADE FOR LOCAL HOSPITALITY</span>
+
+                <h2>Speak your customers' language.</h2>
+
+                <p>
+                    Restaurant conversations should feel natural.
+                    Sofra's AI Call Center demonstration showcases
+                    customer interactions in Lebanese Arabic,
+                    helping make the experience familiar and accessible.
+                </p>
+
+                <a href="demo.html?agent=callcenter" class="cc-btn">
+                    Hear the experience →
+                </a>
+
+            </div>
+
+            <div class="cc-arabic-card" dir="rtl">
+
+                <span>SOFRA AI ASSISTANT</span>
+
+                <div class="cc-arabic-bubble">
+                    مرحبا! أهلا وسهلا فيكن بمطعمنا.
+                    كيف فيني ساعدكن اليوم؟
+                </div>
+
+                <div class="cc-arabic-bubble cc-arabic-reply">
+                    بدي أطلب وجبة برغر مع بطاطا.
+                </div>
+
+                <div class="cc-arabic-bubble">
+                    أكيد! بتحب تضيف شي تاني على طلبك؟
+                </div>
+
+                <div class="cc-arabic-status">
+                    <span>●</span> Sample conversation
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cc-benefits">
+
+        <div class="cc-container">
+
+            <div class="cc-section-heading">
+
+                <span class="cc-eyebrow">WHY SOFRA?</span>
+
+                <h2>More organized restaurant operations.</h2>
+
+            </div>
+
+            <div class="cc-benefit-grid">
+
+                <article>
+                    <span>01</span>
+                    <h3>Organized information</h3>
+                    <p>
+                        Collect important details in a structured format.
+                    </p>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <h3>Consistent experience</h3>
+                    <p>
+                        Give customers a clear and familiar interaction.
+                    </p>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <h3>Less repetitive work</h3>
+                    <p>
+                        Help staff spend less time organizing routine requests.
+                    </p>
+                </article>
+
+                <article>
+                    <span>04</span>
+                    <h3>Centralized management</h3>
+                    <p>
+                        Review restaurant activity through your private dashboard.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cc-faq">
+
+        <div class="cc-container">
+
+            <div class="cc-section-heading">
+
+                <span class="cc-eyebrow">HAVE QUESTIONS?</span>
+
+                <h2>Everything you need to know.</h2>
+
+            </div>
+
+            <div class="cc-faq-list">
+
+                <details>
+                    <summary>What does AI Call Center do?</summary>
+                    <p>
+                        It is an intelligent restaurant phone assistant
+                        designed to handle customer conversations,
+                        understand requests and organize order information.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Does it support Lebanese Arabic?</summary>
+                    <p>
+                        The Sofra demonstration showcases conversations
+                        in Lebanese Arabic to provide a familiar
+                        experience for local customers.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Can it collect delivery details?</summary>
+                    <p>
+                        The assistant is designed to identify delivery
+                        information and customer instructions as part
+                        of the order collection process.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Can restaurant staff review requests?</summary>
+                    <p>
+                        Yes. The service is designed to organize customer
+                        requests so restaurant staff can review and
+                        process the collected information.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Can I use AI Waiter and AI Call Center together?</summary>
+                    <p>
+                        Yes. Sofra offers both services, and restaurants
+                        can subscribe to both through their account.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How much does AI Call Center cost?</summary>
+                    <p id="cc-faq-price">
+                        Visit our Pricing & Contact page to explore
+                        the available subscription plans.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cc-final-cta">
+
+        <div class="cc-container">
+
+            <span class="cc-eyebrow">THE NEXT GENERATION OF HOSPITALITY</span>
+
+            <h2>
+                Let every conversation
+                <span>count.</span>
+            </h2>
+
+            <p>
+                Discover a smarter way to handle your restaurant's
+                customer phone interactions.
+            </p>
+
+            <div class="cc-hero-buttons">
+
+                <a href="demo.html?agent=callcenter" class="cc-btn">
+                    Try the live demo →
+                </a>
+
+                <a href="pricing-contact.html" class="cc-btn cc-btn-outline">
+                    Explore plans
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="sofra-footer">
+    <div class="sf-container">
+
+        <div class="sf-brand">
+            <a href="../index.html" class="sf-logo">Sofra<span>.</span></a>
+            <p>Intelligent AI agents for modern restaurants.</p>
+            <p>Better service. Smarter operations.</p>
+        </div>
+
+        <div class="sf-column">
+            <h4>Explore</h4>
+            <a href="../index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="demo.html">Live Demo</a>
+            <a href="pricing-contact.html">Pricing & Contact</a>
+        </div>
+
+        <div class="sf-column">
+            <h4>Our Solutions</h4>
+            <a href="ai-waiter.html">AI Waiter</a>
+            <a href="ai-call-center.html">AI Call Center</a>
+        </div>
+
+        <div class="sf-column">
+            <h4>Get Started</h4>
+            <a href="login.html">My Account</a>
+            <a href="pricing-contact.html">Contact Us</a>
+            <a href="demo.html">Try a Demo</a>
+        </div>
+
+    </div>
+
+    <div class="sf-bottom">
+        <p>© 2026 Sofra. All rights reserved.</p>
+        <p>Built for the future of hospitality.</p>
+    </div>
+</footer>
+
+
+<script defer src="../js/main.js"></script></body>
 </html>

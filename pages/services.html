@@ -1,24 +1,776 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover Sofra's intelligent restaurant solutions: AI Waiter and AI Call Center.">
+    <title>Sofra · Our Services</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ibrahim.css">
+    <link rel="stylesheet" href="../css/services.css">
+
+    <script defer src="../js/data.js"></script>
+    <script defer src="../js/services.js"></script>
 </head>
-<body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="demo.html">Demo</a>
-    <a href="pricing-contact.html">Pricing & Contact</a>
-    <a href="login.html">Login</a>
-  </nav>
 
-  <main>
-    <h1>Services</h1>
-  </main>
+<body class="services-page">
 
-  <footer>© 2026 AI Service Hub</footer>
-</body>
+<header>
+    <nav>
+        <a href="../index.html" class="logo">Sofra</a>
+        <a href="../index.html">Home</a>
+        <a href="services.html" class="sv-current" aria-current="page">Services</a>
+        <a href="demo.html">Demo</a>
+        <a href="pricing-contact.html">Pricing & Contact</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="sv-hero">
+
+        <div class="sv-container">
+
+            <span class="sv-eyebrow">
+                INTELLIGENCE BUILT FOR HOSPITALITY
+            </span>
+
+            <h1>
+                Your restaurant.
+                <span>Reimagined with AI.</span>
+            </h1>
+
+            <p>
+                Deliver better customer experiences, simplify
+                everyday operations and discover a smarter way
+                to manage your restaurant.
+            </p>
+
+            <div class="sv-actions">
+                <a href="#solutions" class="sv-btn">
+                    Explore our solutions ↓
+                </a>
+
+                <a href="demo.html" class="sv-btn sv-outline">
+                    Try interactive demo
+                </a>
+            </div>
+
+            <div class="sv-hero-features">
+                <span>✓ Restaurant focused</span>
+                <span>✓ Lebanese Arabic</span>
+                <span>✓ Flexible monthly plans</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="solutions" class="sv-solutions">
+
+        <div class="sv-container">
+
+            <div class="sv-heading">
+
+                <span class="sv-eyebrow">OUR SOLUTIONS</span>
+
+                <h2>Meet your AI workforce.</h2>
+
+                <p>
+                    Two specialized agents designed for different
+                    moments of the customer journey.
+                </p>
+
+            </div>
+
+            <div class="sv-service-grid">
+
+                <article class="sv-service-card">
+
+                    <div class="sv-preview sv-waiter-preview">
+
+                        <div class="sv-preview-header">
+
+                            <div class="sv-dots">
+                                <i></i><i></i><i></i>
+                            </div>
+
+                            <strong>Sofra · Digital Menu</strong>
+
+                            <span class="sv-preview-status">
+                                ● Demo
+                            </span>
+
+                        </div>
+
+                        <div class="sv-waiter-interface">
+
+                            <div class="sv-menu-preview">
+
+                                <span class="sv-mini-label">
+                                    TABLE 04
+                                </span>
+
+                                <h4>Explore the menu</h4>
+
+                                <div class="sv-mini-categories">
+                                    <span>Burgers</span>
+                                    <span>Sides</span>
+                                    <span>Drinks</span>
+                                </div>
+
+                                <div class="sv-food-row">
+                                    <span>🍔 Chicken Burger</span>
+                                    <strong>$6.00</strong>
+                                </div>
+
+                                <div class="sv-food-row">
+                                    <span>🍟 French Fries</span>
+                                    <strong>$2.50</strong>
+                                </div>
+
+                                <div class="sv-food-row">
+                                    <span>🍋 Lemonade</span>
+                                    <strong>$2.00</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="sv-mini-order">
+
+                                <span class="sv-mini-label">
+                                    YOUR ORDER
+                                </span>
+
+                                <h4>Order summary</h4>
+
+                                <p>Chicken Burger × 1</p>
+                                <small>No mayonnaise</small>
+
+                                <p>French Fries × 1</p>
+                                <p>Lemonade × 1</p>
+
+                                <div class="sv-mini-total">
+                                    <span>Total</span>
+                                    <strong>$10.50</strong>
+                                </div>
+
+                                <div class="sv-mini-confirm">
+                                    Order confirmed ✓
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="sv-mini-chat" dir="rtl">
+                            أهلا وسهلا! طلبك صار جاهز للتأكيد.
+                        </div>
+
+                    </div>
+
+                    <div class="sv-service-content">
+
+                        <span class="sv-eyebrow">
+                            01 / DIGITAL ORDERING
+                        </span>
+
+                        <h3>AI Waiter</h3>
+
+                        <p id="waiter-description">
+                            An intelligent ordering assistant designed
+                            to simplify the dining experience.
+                        </p>
+
+                        <div class="sv-price">
+                            <strong id="waiter-price">—</strong>
+                            <span>/ month</span>
+                        </div>
+
+                        <div class="sv-line"></div>
+
+                        <ul class="sv-feature-list">
+                            <li>Interactive digital restaurant menu</li>
+                            <li>Meal customization and preferences</li>
+                            <li>Automatic order total calculation</li>
+                            <li>Order confirmation and tracking</li>
+                            <li>Interactive customer assistant</li>
+                            <li>Centralized restaurant order management</li>
+                        </ul>
+
+                        <div class="sv-card-actions">
+
+                            <a href="ai-waiter.html" class="sv-btn sv-navy">
+                                Explore AI Waiter →
+                            </a>
+
+                            <a href="demo.html?agent=waiter" class="sv-text-link">
+                                Try demo
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="sv-service-card sv-dark-card">
+
+                    <div class="sv-preview sv-call-preview">
+
+                        <div class="sv-preview-header">
+
+                            <div class="sv-dots">
+                                <i></i><i></i><i></i>
+                            </div>
+
+                            <strong>Sofra · Call Center</strong>
+
+                            <span class="sv-preview-status">
+                                ● Simulation
+                            </span>
+
+                        </div>
+
+                        <div class="sv-call-interface">
+
+                            <div class="sv-caller">
+
+                                <span class="sv-mini-label">
+                                    INCOMING CALL
+                                </span>
+
+                                <div class="sv-phone-icon">☎</div>
+
+                                <h4>Demo Customer</h4>
+
+                                <strong class="sv-call-time">
+                                    01:24
+                                </strong>
+
+                                <div id="service-waveform"
+                                     class="sv-waveform"
+                                     aria-hidden="true"></div>
+
+                                <small>AI agent responding</small>
+
+                            </div>
+
+                            <div class="sv-transcript">
+
+                                <span class="sv-mini-label">
+                                    LIVE TRANSCRIPT
+                                </span>
+
+                                <div class="sv-chat-customer"
+                                     dir="rtl">
+                                    مرحبا، بدي اطلب بيتزا.
+                                </div>
+
+                                <div class="sv-chat-agent"
+                                     dir="rtl">
+                                    أهلا وسهلا! أي نوع بيتزا بتحب؟
+                                </div>
+
+                                <div class="sv-chat-customer"
+                                     dir="rtl">
+                                    بيبروني مع ليموناضة.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="sv-call-extracted">
+                            <span>Extracted request</span>
+                            <strong>Delivery order ✓</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="sv-service-content">
+
+                        <span class="sv-eyebrow">
+                            02 / VOICE AUTOMATION
+                        </span>
+
+                        <h3>AI Call Center</h3>
+
+                        <p id="callcenter-description">
+                            An intelligent customer communication
+                            assistant for restaurant phone requests.
+                        </p>
+
+                        <div class="sv-price">
+                            <strong id="callcenter-price">—</strong>
+                            <span>/ month</span>
+                        </div>
+
+                        <div class="sv-line"></div>
+
+                        <ul class="sv-feature-list">
+                            <li>Customer call handling experience</li>
+                            <li>Lebanese Arabic conversations</li>
+                            <li>Customer order and request extraction</li>
+                            <li>Delivery information collection</li>
+                            <li>Reservation request assistance</li>
+                            <li>Centralized customer request management</li>
+                        </ul>
+
+                        <div class="sv-card-actions">
+
+                            <a href="ai-call-center.html" class="sv-btn">
+                                Explore AI Call Center →
+                            </a>
+
+                            <a href="demo.html?agent=callcenter" class="sv-text-link">
+                                Try demo
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="sv-comparison">
+
+        <div class="sv-container">
+
+            <div class="sv-heading">
+
+                <span class="sv-eyebrow">
+                    FIND YOUR PERFECT FIT
+                </span>
+
+                <h2>Different roles. Shared intelligence.</h2>
+
+                <p>
+                    Choose the solution that matches your
+                    restaurant's needs.
+                </p>
+
+            </div>
+
+            <div class="sv-table-wrap">
+
+                <table class="sv-table">
+
+                    <thead>
+                        <tr>
+                            <th>Capabilities</th>
+                            <th>AI Waiter</th>
+                            <th>AI Call Center</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Primary interaction</td>
+                            <td>Digital ordering</td>
+                            <td>Phone conversations</td>
+                        </tr>
+
+                        <tr>
+                            <td>Interactive menu</td>
+                            <td class="sv-check">✓</td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td>Meal customization</td>
+                            <td class="sv-check">✓</td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td>Customer order collection</td>
+                            <td class="sv-check">✓</td>
+                            <td class="sv-check">✓</td>
+                        </tr>
+
+                        <tr>
+                            <td>Call transcript</td>
+                            <td>—</td>
+                            <td class="sv-check">✓</td>
+                        </tr>
+
+                        <tr>
+                            <td>Reservation requests</td>
+                            <td>—</td>
+                            <td class="sv-check">✓</td>
+                        </tr>
+
+                        <tr>
+                            <td>Lebanese Arabic experience</td>
+                            <td class="sv-check">✓</td>
+                            <td class="sv-check">✓</td>
+                        </tr>
+
+                        <tr>
+                            <td>Restaurant dashboard</td>
+                            <td class="sv-check">✓</td>
+                            <td class="sv-check">✓</td>
+                        </tr>
+
+                        <tr>
+                            <td>Monthly price</td>
+                            <td id="compare-waiter-price">—</td>
+                            <td id="compare-callcenter-price">—</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="sv-comparison-note">
+                Both agents can be combined in one restaurant account.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="sv-process">
+
+        <div class="sv-container">
+
+            <div class="sv-heading">
+
+                <span class="sv-eyebrow">GETTING STARTED</span>
+
+                <h2>Simple from day one.</h2>
+
+                <p>
+                    Everything you need to start your Sofra experience.
+                </p>
+
+            </div>
+
+            <div class="sv-process-grid">
+
+                <article class="sv-step">
+
+                    <span class="sv-step-number">01</span>
+
+                    <div class="sv-step-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.6">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                    </div>
+
+                    <h3>Choose your agent</h3>
+
+                    <p>
+                        Explore our services and select the agent
+                        that best fits your business.
+                    </p>
+
+                    <a href="demo.html">Experience the demo →</a>
+
+                </article>
+
+                <article class="sv-step">
+
+                    <span class="sv-step-number">02</span>
+
+                    <div class="sv-step-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.6">
+                            <rect x="2" y="5" width="20" height="14" rx="3"/>
+                            <path d="M2 10h20M6 15h4"/>
+                        </svg>
+                    </div>
+
+                    <h3>Activate your plan</h3>
+
+                    <p>
+                        Review the monthly plans and contact
+                        Sofra to set up your restaurant account.
+                    </p>
+
+                    <a href="pricing-contact.html">View pricing →</a>
+
+                </article>
+
+                <article class="sv-step">
+
+                    <span class="sv-step-number">03</span>
+
+                    <div class="sv-step-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.6">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18M9 9v12M13 13h4M13 17h4"/>
+                        </svg>
+                    </div>
+
+                    <h3>Manage your restaurant</h3>
+
+                    <p>
+                        Access your private dashboard to review
+                        orders, customer requests and active services.
+                    </p>
+
+                    <a href="login.html">Access your account →</a>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="sv-benefits">
+
+        <div class="sv-container sv-benefit-layout">
+
+            <div>
+
+                <span class="sv-eyebrow">THE SOFRA ADVANTAGE</span>
+
+                <h2>
+                    Built around
+                    <span>your business.</span>
+                </h2>
+
+                <p>
+                    Sofra brings restaurant ordering and customer
+                    communication into one organized digital experience.
+                </p>
+
+                <a href="pricing-contact.html" class="sv-btn">
+                    Discover our plans →
+                </a>
+
+            </div>
+
+            <div class="sv-benefit-grid">
+
+                <article>
+                    <span>01</span>
+                    <h3>Less repetitive work</h3>
+                    <p>
+                        Simplify routine ordering and customer interactions.
+                    </p>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <h3>Better organization</h3>
+                    <p>
+                        Keep customer orders and requests in one place.
+                    </p>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <h3>Local experience</h3>
+                    <p>
+                        Explore conversations designed around Lebanese Arabic.
+                    </p>
+                </article>
+
+                <article>
+                    <span>04</span>
+                    <h3>Flexible subscriptions</h3>
+                    <p>
+                        Choose one agent or combine both services.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="sv-faq">
+
+        <div class="sv-container">
+
+            <div class="sv-heading">
+
+                <span class="sv-eyebrow">
+                    FREQUENTLY ASKED QUESTIONS
+                </span>
+
+                <h2>Good questions. Clear answers.</h2>
+
+            </div>
+
+            <div class="sv-faq-list">
+
+                <details>
+                    <summary>
+                        Can I subscribe to both AI agents?
+                    </summary>
+
+                    <p>
+                        Yes. A restaurant account can have both
+                        AI Waiter and AI Call Center subscriptions.
+                        Each service has its own monthly plan.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Do I need an account to try the demo?
+                    </summary>
+
+                    <p>
+                        No. Both interactive demonstrations are
+                        available without creating an account.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        How do I manage my restaurant?
+                    </summary>
+
+                    <p>
+                        After your account is created, you can log in
+                        and access your restaurant dashboard to view
+                        your services and related activity.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Does Sofra support Lebanese Arabic?
+                    </summary>
+
+                    <p>
+                        Both demonstrations include Lebanese Arabic
+                        customer interactions designed for local
+                        restaurant experiences.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Are the demo calls and orders real?
+                    </summary>
+
+                    <p>
+                        No. The public demo uses simulated conversations
+                        and orders so you can explore the interface
+                        without processing real transactions.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        How much does Sofra cost?
+                    </summary>
+
+                    <p id="faq-price">
+                        Visit our Pricing & Contact page to see
+                        the available monthly plans.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="sv-cta">
+
+        <div class="sv-container">
+
+            <span class="sv-eyebrow">
+                YOUR NEXT STEP
+            </span>
+
+            <h2>
+                Better service
+                <span>starts here.</span>
+            </h2>
+
+            <p>
+                Experience the Sofra difference and find the
+                right solution for your restaurant.
+            </p>
+
+            <div class="sv-actions">
+
+                <a href="demo.html" class="sv-btn">
+                    Try interactive demo →
+                </a>
+
+                <a href="pricing-contact.html" class="sv-btn sv-outline">
+                    View pricing
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="sofra-footer">
+    <div class="sf-container">
+
+        <div class="sf-brand">
+            <a href="../index.html" class="sf-logo">Sofra<span>.</span></a>
+            <p>Intelligent AI agents for modern restaurants.</p>
+            <p>Better service. Smarter operations.</p>
+        </div>
+
+        <div class="sf-column">
+            <h4>Explore</h4>
+            <a href="../index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="demo.html">Live Demo</a>
+            <a href="pricing-contact.html">Pricing & Contact</a>
+        </div>
+
+        <div class="sf-column">
+            <h4>Our Solutions</h4>
+            <a href="ai-waiter.html">AI Waiter</a>
+            <a href="ai-call-center.html">AI Call Center</a>
+        </div>
+
+        <div class="sf-column">
+            <h4>Get Started</h4>
+            <a href="login.html">My Account</a>
+            <a href="pricing-contact.html">Contact Us</a>
+            <a href="demo.html">Try a Demo</a>
+        </div>
+
+    </div>
+
+    <div class="sf-bottom">
+        <p>© 2026 Sofra. All rights reserved.</p>
+        <p>Built for the future of hospitality.</p>
+    </div>
+</footer>
+
+
+<script defer src="../js/main.js"></script></body>
 </html>
