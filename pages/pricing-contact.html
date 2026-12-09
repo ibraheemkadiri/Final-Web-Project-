@@ -115,6 +115,13 @@
 
                 </div>
 
+                <section id="account-status" class="checkout-card" aria-live="polite" hidden>
+                    <h3 id="account-status-title"></h3>
+                    <p id="account-status-message"></p>
+                    <ul id="account-pending-list"></ul>
+                    <button type="button" id="refresh-account-status" class="pc-btn">Refresh status</button>
+                    <a href="business-dashboard.html" id="account-dashboard-link" class="pc-btn" hidden>Go to Dashboard</a>
+                </section>
                 <p id="pricing-error" class="pc-error" hidden></p>
 
                 <div class="pc-pricing-grid">
@@ -400,8 +407,8 @@
                        <p>
                           Choose your preferred AI agent, create an account
                           or sign in, and complete the checkout process.
-                          Your service becomes available after payment
-                          confirmation.
+                          Your service becomes available after administrator
+                          approval of payment.
                       </p>
                     </details>
 
@@ -472,13 +479,14 @@
         </section>
 
 
-<section id="checkout" hidden>
+<dialog id="checkout" aria-labelledby="checkout-heading">
 
     <div class="pc-container">
+        <button type="button" id="close-checkout" aria-label="Close checkout">×</button>
 
         <div class="pc-section-heading">
             <span class="pc-eyebrow">SUBSCRIPTION</span>
-            <h2>Complete your subscription.</h2>
+            <h2 id="checkout-heading">Complete your subscription.</h2>
             <p>Review your plan and choose your payment method.</p>
         </div>
 
@@ -517,29 +525,16 @@
                 </label>
 
                 <div id="payment-details">
-                    <div class="demo-credit-card">
-                        <strong>SOFRA</strong>
-                        <p>4242 4242 4242 4242</p>
-                        <span>DEMO CARD</span>
-                    </div>
-
-                    <label for="demo-result">
-                        Simulated payment result
-                    </label>
-
-                    <select id="demo-result">
-                        <option value="success">
-                            Successful payment
-                        </option>
-                        <option value="failed">
-                            Declined payment
-                        </option>
-                    </select>
-
-                    <p class="checkout-note">
-                        This is a simulation. No real money
-                        or card information is required.
+                    <label for="demo-card-number">Test card number</label>
+                    <input type="text" id="demo-card-number" inputmode="numeric"
+                        maxlength="19" autocomplete="off" placeholder="Enter test card number"
+                        aria-describedby="demo-card-help">
+                    <p class="checkout-note" id="demo-card-help">
+                        Demo only. Do not enter real card details.<br>
+                        Accepted: 4242 4242 4242 4242<br>
+                        Declined: 4000 0000 0000 0002
                     </p>
+                    <p class="checkout-note">No real charge is made. Administrator approval is required.</p>
                 </div>
 
                 <p id="cash-details" hidden>
@@ -563,9 +558,9 @@
 
                 <div id="receipt-details"></div>
 
-                <a href="business-dashboard.html"
-                    class="pc-btn pc-full">
-                    Go to Dashboard
+                <a href="pricing-contact.html#account-status"
+                    id="receipt-link" class="pc-btn pc-full">
+                    View subscription status
                 </a>
 
             </div>
@@ -574,7 +569,7 @@
 
     </div>
 
-</section>
+</dialog>
 
         <!-- CONTACT SECTION -->
 
